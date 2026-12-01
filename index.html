@@ -742,7 +742,7 @@ body:not(.tv-on) #tvSair{display:none;}
 .mm-leg{display:flex;gap:14px;flex-wrap:wrap;font-size:.7rem;font-weight:700;color:var(--mu);padding:0 14px 12px;}
 .mm-leg i{display:inline-block;width:12px;height:10px;border-radius:2px;margin-right:5px;vertical-align:middle;}
 .mm-leg b{display:inline-block;width:14px;border-top:3px solid #1A1F2E;margin-right:5px;vertical-align:middle;}
-.mm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(600px,1fr));gap:12px;}
+.mm-grid{display:flex;flex-direction:column;gap:12px;}
 @media(max-width:560px){.mm-grid{grid-template-columns:1fr;}}
 .mm-p{font-weight:900;font-variant-numeric:tabular-nums;}
 .mm-ok{color:#15803d;}.mm-q{color:#b45309;}.mm-r{color:#b91c1c;}
@@ -7375,17 +7375,9 @@ function renderMesMes(){
   h+=`<div class="card mm-sec"><div class="mm-h"><h3>2 · Vendas mês a mês por canal x meta</h3><span>meta do canal = soma das metas diárias do canal no mês</span></div><div class="mm-grid" style="padding:12px">`;
   CANAIS.forEach(n=>{
     const cor=COR[n]||'#94a3b8';
-    h+=`<div style="border:1px solid var(--bd);border-radius:10px;overflow:hidden"><div class="mm-h" style="padding:9px 12px"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${cor}"></span><h3 style="font-size:.85rem">${n}</h3></div><div class="mm-chart" style="overflow-x:auto">${mmGrafico(meses,o=>o.canal[n].f,o=>o.metaC[n],o=>o.espC[n],cor,220)}</div></div>`;
+    h+=`<div style="border:1px solid var(--bd);border-radius:10px;overflow:hidden"><div class="mm-h" style="padding:9px 12px"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${cor}"></span><h3 style="font-size:.95rem">${n}</h3></div><div class="mm-chart" style="overflow-x:auto">${mmGrafico(meses,o=>o.canal[n].f,o=>o.metaC[n],o=>o.espC[n],cor,300)}</div></div>`;
   });
-  h+=`</div>${leg('var(--mu)')}`;
-  h+=`<div style="overflow-x:auto"><table class="fr-tbl mm-mx"><thead><tr><th>Mês</th>${CANAIS.map(n=>`<th class="r">${n==='Magazine Luiza'?'Magalu':n}</th>`).join('')}<th class="r">Total</th></tr></thead><tbody>`;
-  meses.slice().reverse().forEach(o=>{
-    h+=`<tr><td class="name">${o.lbl}${o.atual?'<span class="mm-tag">parcial</span>':''}</td>`+CANAIS.map(n=>{
-      const v=o.canal[n].f,mt=o.metaC[n],p=mmPct(v,mt),pe=o.atual?mmPct(v,o.espC[n]):p;
-      return `<td class="c">${mmMoeda(v)}<small class="${mmCls(pe)}">${mt?mmPTxt(p)+' de '+mmCurto(mt):'sem meta'}</small></td>`;}).join('')
-      +`<td class="c"><b>${mmMoeda(o.fat)}</b><small class="${mmCls(o.atual?mmPct(o.fat,o.esp):mmPct(o.fat,o.meta))}">${o.meta?mmPTxt(mmPct(o.fat,o.meta))+' de '+mmCurto(o.meta):'sem meta'}</small></td></tr>`;
-  });
-  h+=`</tbody></table></div><div style="font-size:.68rem;color:var(--mu);font-weight:700;padding:10px 14px">O total pode ser maior que a soma dos canais: inclui pedidos de outros canais (venda direta, etc.). 📦 = mês arquivado (histórico congelado). Cores do %: verde ≥ 100%, laranja ≥ 90%, vermelho abaixo de 90%; no mês atual a cor compara com o esperado até hoje.</div></div>`;
+  h+=`</div>${leg('var(--mu)')}</div>`;
   wrap.innerHTML=h;
 }
 </script>
