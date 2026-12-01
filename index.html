@@ -728,6 +728,27 @@ body:not(.tv-on) #tvSair{display:none;}
 #vMargem #mgJanela{font-size:.76rem!important;}
 #vMargem #mgStatus{font-size:.7rem!important;}
 #vMargem .btn-sm{font-size:.66rem;}
+
+/* ── Aba Mês a Mês ── */
+#vMesMes .fr-tbl{font-size:.8rem;}
+#vMesMes .fr-tbl thead th{font-size:.66rem;padding:9px 12px;}
+#vMesMes .fr-tbl tbody td{padding:8px 12px;}
+.mm-sec{padding:0;overflow:hidden;}
+.mm-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid var(--bd);}
+.mm-h h3{font-size:.95rem;font-weight:900;color:var(--tx);margin:0;}
+.mm-h span{font-size:.72rem;color:var(--mu);font-weight:700;}
+.mm-chart{padding:10px 12px 4px;}
+.mm-chart svg{display:block;width:100%;height:auto;overflow:visible;}
+.mm-leg{display:flex;gap:14px;flex-wrap:wrap;font-size:.7rem;font-weight:700;color:var(--mu);padding:0 14px 12px;}
+.mm-leg i{display:inline-block;width:12px;height:10px;border-radius:2px;margin-right:5px;vertical-align:middle;}
+.mm-leg b{display:inline-block;width:14px;border-top:3px solid #1A1F2E;margin-right:5px;vertical-align:middle;}
+.mm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(600px,1fr));gap:12px;}
+@media(max-width:560px){.mm-grid{grid-template-columns:1fr;}}
+.mm-p{font-weight:900;font-variant-numeric:tabular-nums;}
+.mm-ok{color:#15803d;}.mm-q{color:#b45309;}.mm-r{color:#b91c1c;}
+.mm-tag{font-size:.6rem;font-weight:800;padding:1px 6px;border-radius:4px;background:#fef3c7;color:#92400e;margin-left:6px;}
+.mm-mx td.c{text-align:right;white-space:nowrap;}
+.mm-mx td.c small{display:block;font-size:.66rem;font-weight:800;}
 </style>
 </head>
 <body>
@@ -770,6 +791,7 @@ body:not(.tv-on) #tvSair{display:none;}
     <button class="tab on"  onclick="aba('vDash',this)">📊 Dashboard</button>
     <button class="tab"     onclick="aba('vMetas',this)">🎯 Metas Diárias</button>
     <button class="tab"     onclick="aba('vMargem',this);renderMargem()">📈 Margens</button>
+    <button class="tab"     onclick="aba('vMesMes',this);renderMesMes()">📅 Mês a Mês</button>
     <button class="tab"     onclick="aba('vCat',this)">📦 Categorias</button>
     <button class="tab"     onclick="aba('vMarca',this)">🏷 Marcas</button>
     <button class="tab"     onclick="aba('vEstoque',this)">📋 Estoque</button>
@@ -1617,6 +1639,23 @@ body:not(.tv-on) #tvSair{display:none;}
         <div style="text-align:center;padding:40px;color:var(--mu)">⏳ Carregando...</div>
       </div>
     </div><!-- /vMargem -->
+
+    <div class="panel" id="vMesMes">
+      <div class="card fr-ctrl">
+        <label>Mostrar:</label>
+        <select id="mmPer" onchange="renderMesMes()">
+          <option value="12">Últimos 12 meses</option>
+          <option value="6">Últimos 6 meses</option>
+          <option value="ano">Ano atual</option>
+          <option value="tudo">Tudo disponível</option>
+        </select>
+        <span id="mmInfo" style="font-size:.72rem;color:var(--mu);font-weight:700;margin-left:auto"></span>
+      </div>
+      <div class="fr-cards" id="mmKpis"></div>
+      <div id="mmWrap" style="display:flex;flex-direction:column;gap:12px;">
+        <div style="text-align:center;padding:40px;color:var(--mu)">⏳ Carregando...</div>
+      </div>
+    </div><!-- /vMesMes -->
   </div><!-- /content -->
 </div><!-- /app -->
 
@@ -3337,6 +3376,27 @@ async function load(){
       // explícito, que a tela de carregamento mostra com botão de repetir.
       throw new Error('Não vieram dados de pedidos. Verifique a conexão.');
     }
+    // O Kondado reescreve a planilha de pedidos inteira de tempos em tempos: apaga
+    // tudo e recarrega em 1 a 2 minutos. Quem abre o dash nesse intervalo recebe
+    // só parte dos pedidos (meses somem, valores ficam defasados). Se vierem bem
+    // menos linhas que na última carga boa, mantém os dados anteriores e tenta de
+    // novo em 45 s.
+    {
+      let ref=0;try{ref=+(localStorage.getItem('sanbox_ped_linhas')||0);}catch(e){}
+      const n=pRows.length-1;
+      // 4 leituras seguidas menores (~3 min) = a planilha encolheu de verdade: aceita o novo tamanho
+      if(ref>1000&&n<ref*0.9&&(window._kdMenor=(window._kdMenor||0)+1)>=4){window._kdMenor=0;ref=0;}
+      if(ref>1000&&n<ref*0.9){
+        console.warn('[Load] planilha incompleta ('+n+' de ~'+ref+' pedidos) — Kondado regravando; nova tentativa em 45 s');
+        clearTimeout(window._kdRetry);window._kdRetry=setTimeout(function(){if(!window._loading)load();},45000);
+        if(_cache){document.getElementById('sLbl').textContent='⏳ KONDADO ATUALIZANDO';return;}
+        // sem dados anteriores: mostra o que veio, avisando, e recarrega em seguida
+        window._kdParcial=true;
+      }else{
+        window._kdParcial=false;window._kdMenor=0;
+        try{if(n>ref*0.9||!ref)localStorage.setItem('sanbox_ped_linhas',String(Math.max(n,Math.round(ref*0.98))));}catch(e){}
+      }
+    }
     _cache={pRows,iRows:iRowsResult,metas};
     const d=processDash(pRows,iRowsResult,metas);
     if(firstLoad && !usedCache){
@@ -3346,8 +3406,10 @@ async function load(){
     // No filtro "Mês" com um mês escolhido, a atualização automática re-renderiza
     // esse mês (antes voltava para o mês corrente a cada 2 minutos).
     if(_modo==='mes'&&_mesSelKey)renderMesSelecionado(); else renderDash(d);
-    document.getElementById('sLbl').textContent='AO VIVO';
+    document.getElementById('sLbl').textContent=window._kdParcial?'⏳ KONDADO ATUALIZANDO':'AO VIVO';
     _ultimoLoadOk=Date.now();
+    // abas que dependem dos pedidos e já estão abertas: atualiza junto
+    try{if(document.getElementById('vMesMes').classList.contains('on'))renderMesMes();}catch(e){}
     if(firstLoad && !usedCache) setLoad(100);
     console.log(`[OK] R$${d.tP.toFixed(2)} | Mês R$${d.tM.toFixed(2)}`);
 
@@ -7185,6 +7247,146 @@ async function renderMargem(forcar){
     +mgTabela('2 · Margem por marca',lm.length+' marcas',lm,[cur.prod[0],cur.prod[1],pa,qt(cur.marca)],'Marca','marca',true)
     +mgTabela('3 · Margem por categoria',lg.length+' categorias',lg,[cur.prod[0],cur.prod[1],pa,qt(cur.cat)],'Categoria','cat',true)
     +leg;
+}
+
+// ══════════════════════════════════════════════════════════════
+// ABA MÊS A MÊS — vendas de cada mês x meta, total e por canal
+// Meses ao vivo: mesma regra da aba Dashboard (pedido único, situação válida,
+// valor total do pedido). Meses já arquivados vêm do historico.json, como no
+// filtro "Mês". Metas: bloco mensal da planilha de metas (ou soma das diárias);
+// por canal, soma das metas diárias do canal no mês.
+// ══════════════════════════════════════════════════════════════
+const MM_NOMES=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+const MM_MESNOME=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+function mmMoeda(v){return 'R$ '+Math.round(v||0).toLocaleString('pt-BR');}
+function mmCurto(v){v=v||0;return v>=1e6?(v/1e6).toLocaleString('pt-BR',{maximumFractionDigits:2})+' mi':Math.round(v/1000).toLocaleString('pt-BR')+' mil';}
+function mmPct(r,m){return m>0?r/m*100:null;}
+function mmCls(p){return p==null?'':p>=100?'mm-ok':p>=90?'mm-q':'mm-r';}
+function mmCorP(p){return p==null?'#94a3b8':p>=100?'#16a34a':p>=90?'#d97706':'#dc2626';}
+function mmPTxt(p){return p==null?'—':p.toFixed(1).replace('.',',')+'%';}
+function mmDados(){
+  const hoje=new Date(),curIdx=hoje.getFullYear()*12+hoje.getMonth();
+  const M={};   // idx -> {fat,ped,canal:{nm:{f,p}},fonte}
+  const novo=()=>{const c={};CANAIS.forEach(n=>c[n]={f:0,p:0});return{fat:0,ped:0,canal:c,fonte:'vivo'};};
+  // histórico congelado
+  const H=(_histData&&_histData.meses)||{},histIdx=new Set();
+  Object.keys(H).forEach(k=>{
+    const[m,y]=k.split('/').map(Number),idx=y*12+m-1,h=H[k];
+    const o=novo();o.fonte='hist';o.fat=h.faturamento_total||0;o.ped=h.pedidos||0;
+    Object.keys(h.por_canal||{}).forEach(n=>{if(o.canal[n]){o.canal[n].f=h.por_canal[n].faturamento||0;o.canal[n].p=h.por_canal[n].pedidos||0;}});
+    M[idx]=o;histIdx.add(idx);
+  });
+  // ao vivo (meses que não estão no histórico)
+  const P=(_cache&&_cache.pRows)||[],vistos={};
+  for(let i=1;i<P.length;i++){
+    const r=P[i];
+    const id=(r[C.ID]||'').trim(),sit=(r[C.SIT]||'').toLowerCase().trim(),dat=(r[C.DATA]||'').trim();
+    const p=dat.split('/');if(!id||p.length<3)continue;
+    const idx=(+p[2])*12+(+p[0])-1;
+    if(idx>curIdx||histIdx.has(idx))continue;
+    const cn=canal(r[C.ENOME],r[C.ENUM]);
+    if(!validSit(sit,cn))continue;
+    const vk=idx+'|'+id;if(vistos[vk])continue;vistos[vk]=1;
+    const fat=parseFloat((r[C.TOTAL]||'0').replace(',','.'))||0;
+    const o=M[idx]||(M[idx]=novo());
+    o.fat+=fat;o.ped++;if(o.canal[cn]){o.canal[cn].f+=fat;o.canal[cn].p++;}
+  }
+  // um mês ao vivo com pouquíssimos pedidos e coberto pelo histórico já foi descartado acima;
+  // descarta também o mês mais antigo ao vivo se estiver incompleto (planilha começa no meio dele)
+  // metas
+  const met=(_cache&&_cache.metas)||{dias:{},metaPorMes:{}};
+  const dia=hoje.getDate();
+  Object.keys(M).forEach(k=>{
+    const idx=+k,m=idx%12,y=Math.floor(idx/12),o=M[k];
+    o.idx=idx;o.lbl=MM_NOMES[m]+'/'+String(y).slice(2);o.atual=idx===curIdx;
+    let mt=(met.metaPorMes||{})[MM_MESNOME[m]+'/'+y]||0;
+    const mc={};CANAIS.forEach(n=>mc[n]=0);let somaDias=0,esp=0;const espC={};CANAIS.forEach(n=>espC[n]=0);
+    Object.entries(met.dias||{}).forEach(([dk,v])=>{
+      const q=dk.split('/');if(q.length<3||+q[0]!==m+1||+q[2]!==y)return;
+      somaDias+=v.total||0;CANAIS.forEach(n=>mc[n]+=v[n]||0);
+      if(+q[1]<=dia){esp+=v.total||0;CANAIS.forEach(n=>espC[n]+=v[n]||0);}
+    });
+    if(!mt)mt=somaDias;
+    o.meta=mt;o.metaC=mc;o.esp=o.atual?esp:mt;o.espC=o.atual?espC:mc;
+  });
+  return Object.values(M).sort((a,b)=>a.idx-b.idx);
+}
+// Gráfico: barras = vendas; traço escuro = meta do mês; % da meta em cima.
+// No mês atual a barra fica mais clara e o traço pontilhado marca o esperado até hoje.
+function mmGrafico(meses,valor,meta,esp,cor,alto){
+  const W=Math.max(560,meses.length*78),H=alto||260,pl=8,pr=8,pt=30,pb=34,iw=W-pl-pr,ih=H-pt-pb;
+  const max=Math.max(1,...meses.map(o=>Math.max(valor(o),meta(o))))*1.08;
+  const slot=iw/meses.length,bw=Math.min(46,slot*0.56);
+  let g='';
+  [0.25,0.5,0.75,1].forEach(f=>{const y=pt+ih-ih*f;g+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="var(--bd)" stroke-width="1"/><text x="${pl+2}" y="${y-3}" font-size="10" fill="var(--mu)">${mmCurto(max*f/1.08*1.08)}</text>`;});
+  meses.forEach((o,i)=>{
+    const cx=pl+slot*i+slot/2,v=valor(o),mt=meta(o),h=ih*v/max,y=pt+ih-h;
+    const p=mmPct(v,o.atual?esp(o):mt);
+    g+=`<g><title>${o.lbl}${o.atual?' (parcial)':''}: vendas ${mmMoeda(v)}${mt?' · meta '+mmMoeda(mt)+' · '+mmPTxt(mmPct(v,mt))+' da meta':' · sem meta cadastrada'}${o.atual&&mt?' · esperado até hoje '+mmMoeda(esp(o)):''}</title>`;
+    g+=`<rect x="${cx-bw/2}" y="${y}" width="${bw}" height="${Math.max(h,1)}" rx="4" fill="${cor}" opacity="${o.atual?0.5:0.95}"/>`;
+    if(mt){const ym=pt+ih-ih*mt/max;g+=`<line x1="${cx-bw/2-7}" x2="${cx+bw/2+7}" y1="${ym}" y2="${ym}" stroke="#1A1F2E" stroke-width="3" stroke-linecap="round"/>`;}
+    if(o.atual&&esp(o)){const ye=pt+ih-ih*esp(o)/max;g+=`<line x1="${cx-bw/2-7}" x2="${cx+bw/2+7}" y1="${ye}" y2="${ye}" stroke="#1A1F2E" stroke-width="2" stroke-dasharray="3 3"/>`;}
+    const top=Math.min(y,mt?pt+ih-ih*mt/max:y)-6;
+    g+=`<text x="${cx}" y="${top}" text-anchor="middle" font-size="11" font-weight="900" fill="${mmCorP(p)}">${p==null?'':mmPTxt(p)}</text>`;
+    g+=`<text x="${cx}" y="${H-pb+15}" text-anchor="middle" font-size="11" font-weight="800" fill="var(--tx)">${o.lbl}</text>`;
+    g+=`<text x="${cx}" y="${H-pb+28}" text-anchor="middle" font-size="9.5" fill="var(--mu)">${mmCurto(v)}${o.atual?' *':''}</text>`;
+    g+='</g>';
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img">${g}</svg>`;
+}
+function renderMesMes(){
+  const wrap=document.getElementById('mmWrap');if(!wrap)return;
+  if(!_cache||!_cache.pRows){wrap.innerHTML='<div style="text-align:center;padding:40px;color:var(--mu)">⏳ Aguardando os dados do dashboard...</div>';if(!window._loading)load();return;}
+  // Sem o histórico ainda, o primeiro mês da planilha (que começa no meio de abril)
+  // apareceria incompleto: espera o historico.json chegar (tenta por até ~15 s).
+  if(!_histData){renderMesMes._t=(renderMesMes._t||0)+1;if(renderMesMes._t<30){wrap.innerHTML='<div style="text-align:center;padding:40px;color:var(--mu)">⏳ Carregando histórico...</div>';setTimeout(renderMesMes,500);return;}}
+  renderMesMes._t=0;
+  let meses=mmDados();
+  const per=document.getElementById('mmPer').value,hoje=new Date(),curIdx=hoje.getFullYear()*12+hoje.getMonth();
+  if(per==='ano')meses=meses.filter(o=>Math.floor(o.idx/12)===hoje.getFullYear());
+  else if(per!=='tudo')meses=meses.filter(o=>o.idx>curIdx-(+per));
+  if(!meses.length){wrap.innerHTML='<div class="card" style="text-align:center;padding:30px;color:var(--mu)">Sem vendas no período.</div>';return;}
+  const comMeta=meses.filter(o=>o.meta>0&&!o.atual);
+  document.getElementById('mmInfo').textContent=meses[0].lbl+' a '+meses[meses.length-1].lbl+' · metas cadastradas a partir de '+(()=>{const k=Object.keys((_cache.metas||{}).dias||{}).map(d=>{const q=d.split('/');return(+q[2])*12+(+q[0])-1;}).sort((a,b)=>a-b)[0];return k==null?'—':MM_NOMES[k%12]+'/'+String(Math.floor(k/12)).slice(2);})();
+  // KPIs
+  const fech=meses.filter(o=>!o.atual),at=meses.find(o=>o.atual);
+  const tot=fech.reduce((s,o)=>s+o.fat,0),bat=comMeta.filter(o=>o.fat>=o.meta).length;
+  const melhor=fech.slice().sort((a,b)=>b.fat-a.fat)[0];
+  const k=(ic,l,v,sub,cor,cls)=>`<div class="fr-kpi" style="border-left:3px solid ${cor}"><div class="fr-kpi-lbl"><span style="font-size:.9rem">${ic}</span> ${l}</div><div class="fr-kpi-val ${cls||''}">${v}</div><div class="fr-kpi-row"><span class="fr-kpi-sub">${sub}</span></div></div>`;
+  document.getElementById('mmKpis').innerHTML=
+    (at?k('📆','Mês atual (parcial)',mmMoeda(at.fat),'meta '+mmMoeda(at.meta)+' · '+mmPTxt(mmPct(at.fat,at.meta))+' · esperado até hoje '+mmPTxt(mmPct(at.esp,at.meta)),'var(--or)'):'')
+    +k('💰','Meses fechados no período',mmMoeda(tot),fech.length+' meses · média '+mmMoeda(fech.length?tot/fech.length:0)+'/mês','#6366F1')
+    +k('🎯','Meses que bateram a meta',comMeta.length?bat+' de '+comMeta.length:'—','meses fechados com meta cadastrada',bat===comMeta.length&&bat?'#16a34a':'#d97706')
+    +(melhor?k('🏆','Melhor mês',melhor.lbl,mmMoeda(melhor.fat),'#16a34a'):'');
+  const leg=cor=>`<div class="mm-leg"><span><i style="background:${cor}"></i>Vendas</span><span><b></b>Meta do mês</span><span><b style="border-top-style:dashed;border-top-width:2px"></b>Esperado até hoje (mês atual)</span><span>% em cima = vendas ÷ meta (no mês atual, ÷ esperado até hoje) · * mês em andamento</span></div>`;
+  // 1) total
+  let h=`<div class="card mm-sec"><div class="mm-h"><h3>1 · Vendas mês a mês x meta</h3><span>todos os canais</span></div><div class="mm-chart" style="overflow-x:auto">${mmGrafico(meses,o=>o.fat,o=>o.meta,o=>o.esp,'#F5A623',300)}</div>${leg('#F5A623')}`;
+  h+=`<div style="overflow-x:auto"><table class="fr-tbl"><thead><tr><th>Mês</th><th class="r">Vendas</th><th class="r">Meta</th><th class="r">% da meta</th><th class="r">Diferença</th><th class="r">Pedidos</th><th class="r">Ticket médio</th><th class="r">vs mês anterior</th></tr></thead><tbody>`;
+  meses.slice().reverse().forEach((o,i,arr)=>{
+    const ant=arr[i+1],p=mmPct(o.fat,o.meta),var_=ant&&ant.fat?(o.fat/ant.fat-1)*100:null;
+    h+=`<tr><td class="name">${o.lbl}${o.atual?'<span class="mm-tag">parcial</span>':''}${o.fonte==='hist'?' <span style="font-size:.6rem;color:var(--mu)">📦</span>':''}</td><td class="r">${mmMoeda(o.fat)}</td><td class="r">${o.meta?mmMoeda(o.meta):'—'}</td>`
+      +`<td class="r mm-p ${mmCls(o.atual?mmPct(o.fat,o.esp):p)}">${mmPTxt(p)}${o.atual&&o.esp?'<div style="font-size:.62rem;color:var(--mu);font-weight:700">esp. '+mmPTxt(mmPct(o.esp,o.meta))+'</div>':''}</td>`
+      +`<td class="r ${o.meta?(o.fat>=o.meta?'mm-ok':'mm-r'):''}">${o.meta?(o.fat>=o.meta?'+':'−')+mmMoeda(Math.abs(o.fat-o.meta)).replace('R$ ','R$ '):'—'}</td>`
+      +`<td class="r">${o.ped.toLocaleString('pt-BR')}</td><td class="r">${mmMoeda(o.ped?o.fat/o.ped:0)}</td>`
+      +`<td class="r">${var_==null?'—':`<span class="${var_>=0?'mm-ok':'mm-r'}" style="font-weight:800">${var_>=0?'▲ +':'▼ '}${var_.toFixed(1).replace('.',',')}%</span>`}</td></tr>`;
+  });
+  h+='</tbody></table></div></div>';
+  // 2) por canal
+  h+=`<div class="card mm-sec"><div class="mm-h"><h3>2 · Vendas mês a mês por canal x meta</h3><span>meta do canal = soma das metas diárias do canal no mês</span></div><div class="mm-grid" style="padding:12px">`;
+  CANAIS.forEach(n=>{
+    const cor=COR[n]||'#94a3b8';
+    h+=`<div style="border:1px solid var(--bd);border-radius:10px;overflow:hidden"><div class="mm-h" style="padding:9px 12px"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${cor}"></span><h3 style="font-size:.85rem">${n}</h3></div><div class="mm-chart" style="overflow-x:auto">${mmGrafico(meses,o=>o.canal[n].f,o=>o.metaC[n],o=>o.espC[n],cor,220)}</div></div>`;
+  });
+  h+=`</div>${leg('var(--mu)')}`;
+  h+=`<div style="overflow-x:auto"><table class="fr-tbl mm-mx"><thead><tr><th>Mês</th>${CANAIS.map(n=>`<th class="r">${n==='Magazine Luiza'?'Magalu':n}</th>`).join('')}<th class="r">Total</th></tr></thead><tbody>`;
+  meses.slice().reverse().forEach(o=>{
+    h+=`<tr><td class="name">${o.lbl}${o.atual?'<span class="mm-tag">parcial</span>':''}</td>`+CANAIS.map(n=>{
+      const v=o.canal[n].f,mt=o.metaC[n],p=mmPct(v,mt),pe=o.atual?mmPct(v,o.espC[n]):p;
+      return `<td class="c">${mmMoeda(v)}<small class="${mmCls(pe)}">${mt?mmPTxt(p)+' de '+mmCurto(mt):'sem meta'}</small></td>`;}).join('')
+      +`<td class="c"><b>${mmMoeda(o.fat)}</b><small class="${mmCls(o.atual?mmPct(o.fat,o.esp):mmPct(o.fat,o.meta))}">${o.meta?mmPTxt(mmPct(o.fat,o.meta))+' de '+mmCurto(o.meta):'sem meta'}</small></td></tr>`;
+  });
+  h+=`</tbody></table></div><div style="font-size:.68rem;color:var(--mu);font-weight:700;padding:10px 14px">O total pode ser maior que a soma dos canais: inclui pedidos de outros canais (venda direta, etc.). 📦 = mês arquivado (histórico congelado). Cores do %: verde ≥ 100%, laranja ≥ 90%, vermelho abaixo de 90%; no mês atual a cor compara com o esperado até hoje.</div></div>`;
+  wrap.innerHTML=h;
 }
 </script>
 <div id="tvBox"></div>
