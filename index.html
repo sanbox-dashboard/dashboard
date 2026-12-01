@@ -1774,7 +1774,7 @@ let _mkPromise=null;
 function garantirCadastroMarcas(){
   if(_mkPorSku)return Promise.resolve();
   if(!_mkPromise){
-    _mkPromise=fetchSheet(KOND_ID,'A:AZ','tinyerp_produtos')
+    _mkPromise=fetchCatalogo()
       .then(pR=>{marcaRegistrar(pR);marcaSincronizarSelects();})
       .catch(e=>{console.warn('[Marcas] cadastro indisponível, usando descrição',e);_mkPorSku=_mkPorSku||{};});
   }
@@ -1972,6 +1972,53 @@ async function fetchPedidos(){
     out.push(row);
   }
   return out;
+}
+
+
+// ── CADASTRO DE PRODUTOS: só as colunas usadas, uma vez só ───
+// A aba tinyerp_produtos tem 49 colunas (descrição complementar, obs, SEO…) e
+// A:AZ passa de 8 MB. Cinco pontos do dash baixavam isso cada um por conta
+// própria. Aqui vêm só as 7 colunas usadas, remontadas nos índices originais
+// (o código continua achando as colunas pelo nome do cabeçalho), e o
+// resultado fica guardado por 10 min para todas as abas.
+const CAT_FAIXAS=[
+  {r:'A:A',  i:0,  h:'id'},
+  {r:'C:C',  i:2,  h:'categoria'},
+  {r:'H:H',  i:7,  h:'codigo'},
+  {r:'Y:Y',  i:24, h:'marca'},
+  {r:'AA:AA',i:26, h:'nome'},
+  {r:'AF:AF',i:31, h:'preco'},
+  {r:'AH:AH',i:33, h:'preco_custo_medio'}
+];
+let _catalogoP=null,_catalogoEm=0;
+function fetchCatalogo(){
+  if(_catalogoP&&Date.now()-_catalogoEm<10*60*1000)return _catalogoP;
+  _catalogoEm=Date.now();
+  const p=(async()=>{
+    try{
+      const q=CAT_FAIXAS.map(f=>'ranges='+encodeURIComponent('tinyerp_produtos!'+f.r)).join('&');
+      const d=await fetchJSON(`https://sheets.googleapis.com/v4/spreadsheets/${KOND_ID}/values:batchGet?${q}&key=${KEY}`);
+      if(d.error)throw new Error(d.error.message);
+      const bl=(d.valueRanges||[]).map(v=>v.values||[]);
+      if(bl.length!==CAT_FAIXAS.length)throw new Error('cadastro incompleto');
+      // se alguma coluna mudou de lugar na planilha, não confia: usa a leitura completa
+      CAT_FAIXAS.forEach((f,b)=>{if(((bl[b][0]||[])[0]||'').trim()!==f.h)throw new Error('coluna '+f.h+' mudou de posição');});
+      const n=Math.max.apply(null,bl.map(b=>b.length)),out=[];
+      for(let i=0;i<n;i++){
+        const row=[];
+        for(let c=0;c<34;c++)row[c]='';
+        for(let b=0;b<CAT_FAIXAS.length;b++){const v=(bl[b][i]||[])[0];row[CAT_FAIXAS[b].i]=v!==undefined?v:'';}
+        out.push(row);
+      }
+      return out;
+    }catch(e){
+      console.warn('[Cadastro] leitura enxuta falhou, usando a completa:',e.message||e);
+      return fetchSheet(KOND_ID,'A:AZ','tinyerp_produtos');
+    }
+  })();
+  _catalogoP=p;
+  p.catch(()=>{if(_catalogoP===p){_catalogoP=null;}});
+  return p;
 }
 
 
@@ -2907,32 +2954,30 @@ const DEPOS_OK=new Set(['deposito amazonfull','novo galpao']);
 async function loadEstoque(){
   document.getElementById('estTbWrap').innerHTML='<div class="lt" style="padding:30px;text-align:center">⏳ Carregando estoque...</div>';
   try{
+    // Tudo em paralelo e só com as colunas usadas. As duas fontes de OC (KOND e
+    // planilha de notas) são pedidas juntas — antes a segunda só começava depois
+    // de a primeira voltar vazia.
+    const ocAlt=Promise.all([
+      fetchSheet(NOTAS_ID,'A:D','tinyerp_ordem_compra_detalhes'),
+      fetchSheet(NOTAS_ID,'A:F','tinyerp_ordem_compra_detalhes_itens')
+    ]).catch(e=>{console.warn('[OC] fallback indisponível',e);return null;});
     const[depoRows,prodRows,estProdRows,ocDetRows0,ocItRows0]=await Promise.all([
-      fetchSheet(EST_ID,'A:H','tinyerp_estoque_produto_depo'),
-      fetchSheet(EST_ID,'A:AZ','tinyerp_produtos'),
-      fetchSheet(EST_ID,'A:Z','tinyerp_estoque_produto'),
+      fetchSheet(EST_ID,'A:E','tinyerp_estoque_produto_depo'),
+      fetchCatalogo(),
+      fetchSheet(EST_ID,'A:D','tinyerp_estoque_produto'),
       fetchSheet(EST_ID,'A:D','tinyerp_ordem_compra_detalhes'),
       fetchSheet(EST_ID,'A:F','tinyerp_ordem_compra_detalhes_itens'),
     ]);
-    // FONTE DE OC — cabeçalho e itens têm que sair da MESMA planilha.
-    // A aba de itens no KOND vem zerada pelo Kondado; antes só os itens
-    // caíam no fallback e o cabeçalho continuava vindo do KOND, que está
-    // congelado: OC já recebida seguia marcada como situação 3 (quantidade
-    // fantasma) e OC nova nem existia lá (quantidade faltando). Agora as
-    // duas abas vêm juntas da planilha que de fato tem os itens.
+    // FONTE DE OC — cabeçalho e itens têm que sair da MESMA planilha (a aba de
+    // itens no KOND vem zerada pelo Kondado e o cabeçalho de lá está congelado).
     let ocDetRows=ocDetRows0, ocItRows=ocItRows0, _ocFonte='KOND';
     if(!ocItRows||ocItRows.length<2){
-      try{
-        const [altDet,altIt]=await Promise.all([
-          fetchSheet(NOTAS_ID,'A:D','tinyerp_ordem_compra_detalhes'),
-          fetchSheet(NOTAS_ID,'A:F','tinyerp_ordem_compra_detalhes_itens')
-        ]);
-        if(altIt&&altIt.length>1&&altDet&&altDet.length>1){
-          ocDetRows=altDet; ocItRows=altIt; _ocFonte='ALT';
-          console.warn('[OC] itens vazios no KOND — cabeçalho e itens vindo da planilha de notas ('
-            +(altDet.length-1)+' OCs / '+(altIt.length-1)+' itens)');
-        }
-      }catch(e){console.warn('[OC] fallback indisponível',e);}
+      const alt=await ocAlt;
+      if(alt&&alt[1]&&alt[1].length>1&&alt[0]&&alt[0].length>1){
+        ocDetRows=alt[0]; ocItRows=alt[1]; _ocFonte='ALT';
+        console.warn('[OC] itens vazios no KOND — cabeçalho e itens vindo da planilha de notas ('
+          +(alt[0].length-1)+' OCs / '+(alt[1].length-1)+' itens)');
+      }
     }
     _ocInfo={fonte:_ocFonte,linhas:(ocItRows?ocItRows.length-1:0),ocs:(ocDetRows?ocDetRows.length-1:0)};
     // SKU, marca, nome, custo e preço por id
@@ -3194,7 +3239,7 @@ function aba(id,btn){
 
   if(id==='vCat'&&!_catC&&_cache){
     document.getElementById('catTbWrap').innerHTML='<div class="lt" style="padding:20px;text-align:center">⏳ Processando categorias...</div>';
-    fetchSheet(KOND_ID,'A:AZ','tinyerp_produtos').then(pRows=>{
+    fetchCatalogo().then(pRows=>{
       marcaRegistrar(pRows);
       _catC=processarCat(_cache.pRows,_cache.iRows,pRows);
       // Inicia inputs de mês com padrão: últimos 7 meses
@@ -3641,7 +3686,7 @@ async function loadMetas(){
     } else if(_cache && !_catMesLoading){
       _catMesLoading = true;
       document.getElementById('catMesTbWrap').innerHTML='<div class="lt" style="padding:16px;text-align:center">⏳ Carregando categorias em background...</div>';
-      fetchSheet(KOND_ID,'A:AZ','tinyerp_produtos').then(pR=>{
+      fetchCatalogo().then(pR=>{
         marcaRegistrar(pR);
         _catC=processarCat(_cache.pRows,_cache.iRows,pR);
         renderCatMesTb();
@@ -5778,7 +5823,7 @@ async function loadGiroParc(){
   try{
     // Cadastro precisa de índice por nome de coluna → leitura direta
     const [prodRows,depoRows,pitRows,resvRows]=await Promise.all([
-      fetchSheet(KOND_ID,'A:AZ','tinyerp_produtos'),
+      fetchCatalogo(),
       fetchSheet(KOND_ID,'A:E','tinyerp_estoque_produto_depo'),
       fetchSheet(KOND_ID,'A:L','tinyerp_pedidos_detalhes_itens'),
       fetchSheet(KOND_ID,'A:D','tinyerp_estoque_produto'),
