@@ -1678,6 +1678,18 @@ const N=s=>parseFloat((s||'0').toString().replace(/\./g,'').replace(',','.'))||0
 const pD=s=>{const p=(s||'').split('/');return p.length<3?new Date(0):new Date(+p[2],+p[0]-1,+p[1]);};
 
 function isMes(s){const p=(s||'').split('/'),n=new Date();return p.length>=3&&+p[0]===n.getMonth()+1&&+p[2]===n.getFullYear();}
+// Mês escolhido no filtro "Mês" da aba Dashboard (dropdown). Fora do modo mês,
+// ou sem escolha, é o mês corrente. Antes o filtro ignorava a escolha e sempre
+// calculava o mês corrente — por isso trocar o mês não mudava nada na tela.
+function mesAlvo(){
+  if(_modo==='mes'&&_mesSelKey){
+    const p=_mesSelKey.split('/').map(Number);
+    if(p.length===2&&p[0]>=1&&p[0]<=12&&p[1]>2000)return new Date(p[1],p[0]-1,1);
+  }
+  return new Date();
+}
+function mesAlvoEhAtual(){const a=mesAlvo(),n=new Date();return a.getMonth()===n.getMonth()&&a.getFullYear()===n.getFullYear();}
+function isMesSel(s){const p=(s||'').split('/'),n=mesAlvo();return p.length>=3&&+p[0]===n.getMonth()+1&&+p[2]===n.getFullYear();}
 function isRange(s){
   if(!_ini||!_fim||!s)return false;
   const ymd=toYMD(s),ymdI=toYMD(_ini),ymdF=toYMD(_fim);
@@ -1685,7 +1697,7 @@ function isRange(s){
 }
 function toYMD(s){const p=(s||'').split('/');if(p.length<3)return'';return p[2]+p[0].padStart(2,'0')+p[1].padStart(2,'0');}
 function toISO(s){const p=(s||'').split('/');if(p.length<3)return'';return`${p[2]}-${p[0].padStart(2,'0')}-${p[1].padStart(2,'0')}`;}
-function isPer(s){return _modo==='dia'?s===_dRef:_modo==='ontem'?s===_ontemRef:_modo==='mes'?isMes(s):isRange(s);}
+function isPer(s){return _modo==='dia'?s===_dRef:_modo==='ontem'?s===_ontemRef:_modo==='mes'?isMesSel(s):isRange(s);}
 
 function validSit(sit,cn){
   if(cn==='Mercado Livre') return VALIDAS_ML.has(sit);
@@ -2088,8 +2100,8 @@ async function getMetas(){
     }
     console.log('[Metas] Mês:',mesCorrente,'=',metaMes,'| Dias com meta:',Object.keys(dias).length);
     if(Object.keys(dias).length>0) console.log('[Metas] Exemplo:',Object.entries(dias)[0]);
-    return{metaMes,dias};
-  }catch(e){console.warn('[Metas]',e.message);return{metaMes:0,dias:{}};}
+    return{metaMes,dias,metaPorMes};
+  }catch(e){console.warn('[Metas]',e.message);return{metaMes:0,dias:{},metaPorMes:{}};}
 }
 
 // ── PROCESS DASH ─────────────────────────────────────────────
@@ -2133,7 +2145,7 @@ function processDash(pRows,iRows,metas){
     if(!id||!validSit(sit,cn))continue;
     const fat=parseFloat((r[C.TOTAL]||'0').replace(',','.'))||0;
     if(isPer(dat)&&!idsPer.has(id)){idsPer.add(id);tP+=fat;nP++;if(cPer[cn]){cPer[cn].f+=fat;cPer[cn].p++;}}
-    if(isMes(dat)&&!idsMes.has(id)){idsMes.add(id);tM+=fat;nM++;if(cMes[cn]){cMes[cn].f+=fat;cMes[cn].p++;}}
+    if(isMesSel(dat)&&!idsMes.has(id)){idsMes.add(id);tM+=fat;nM++;if(cMes[cn]){cMes[cn].f+=fat;cMes[cn].p++;}}
     if(dat===_ontRef&&!idsOnt.has(id)){idsOnt.add(id);tO+=fat;nO++;}
   }
 
@@ -2176,7 +2188,7 @@ function processDash(pRows,iRows,metas){
     if(_modo==='dia') return metaDia[campo]||0;
     if(_modo==='ontem') return metaOntem[campo]||0;
     if(_modo==='mes'){
-      const n=new Date();
+      const n=mesAlvo();
       return Object.entries(metas.dias)
         .filter(([k])=>{const p=k.split('/');return +p[0]===n.getMonth()+1&&+p[2]===n.getFullYear();})
         .reduce((s,[,v])=>s+(v[campo]||0),0);
@@ -2190,9 +2202,17 @@ function processDash(pRows,iRows,metas){
     return 0;
   }
 
-  const metaTot=_modo==='mes'?metas.metaMes:(getMetaPeriodo('total')||CANAIS.reduce((s,c)=>s+getMetaPeriodo(c),0));
+  // Meta do mês: a do mês escolhido no filtro (bloco mensal da planilha; se não
+  // houver bloco, soma das metas diárias daquele mês).
+  let metaMesSel=metas.metaMes;
+  if(!mesAlvoEhAtual()){
+    const a=mesAlvo(),NM=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+    metaMesSel=(metas.metaPorMes||{})[NM[a.getMonth()]+'/'+a.getFullYear()]||0;
+    if(!metaMesSel)metaMesSel=Object.entries(metas.dias||{}).reduce((acc,[k,v])=>{const p=k.split('/');return(+p[0]===a.getMonth()+1&&+p[2]===a.getFullYear())?acc+(v.total||0):acc;},0);
+  }
+  const metaTot=_modo==='mes'?metaMesSel:(getMetaPeriodo('total')||CANAIS.reduce((s,c)=>s+getMetaPeriodo(c),0));
   const pctP=metaTot>0?Math.min(tP/metaTot*100,999).toFixed(1):0;
-  const pctM=metas.metaMes>0?Math.min(tM/metas.metaMes*100,999).toFixed(1):0;
+  const pctM=metaMesSel>0?Math.min(tM/metaMesSel*100,999).toFixed(1):0;
 
   // Meta por canal: no modo dia usa meta do dia ref, no modo mês divide meta mensal proporcionalmente
   const diasNoMes=new Date(new Date().getFullYear(),new Date().getMonth()+1,0).getDate();
@@ -2233,7 +2253,7 @@ function processDash(pRows,iRows,metas){
     c.pctOnt=c.mOnt>0?(c.fOnt/c.mOnt*100):null;
   });
 
-  return{tP,nP,tM,nM,tO,nO,metaTot,metaMes:metas.metaMes,pctP:+pctP,pctM:+pctM,canais,canaisMes,canaisOnt,topP,topF};
+  return{tP,nP,tM,nM,tO,nO,metaTot,metaMes:metaMesSel,pctP:+pctP,pctM:+pctM,canais,canaisMes,canaisOnt,topP,topF};
 }
 
 // ── RENDER DASH ───────────────────────────────────────────────
@@ -2243,7 +2263,7 @@ function dLbl(p){return p>=100?'✓ Meta!':p>=70?`→${(100-p).toFixed(0)}%`:`�
 const perLbl=()=>{
   if(_modo==='dia')return (_diaRef||_dRef)?pD(_diaRef||_dRef).toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'}).toUpperCase():'Dia';
   if(_modo==='ontem')return _ontemRef?pD(_ontemRef).toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'}).toUpperCase():'Ontem';
-  if(_modo==='mes'){const n=new Date();return n.toLocaleDateString('pt-BR',{month:'long',year:'numeric'}).toUpperCase();}
+  if(_modo==='mes'){const n=mesAlvo();return n.toLocaleDateString('pt-BR',{month:'long',year:'numeric'}).toUpperCase();}
   if(_ini&&_fim)return`${_ini.split('/').reverse().join('/')} → ${_fim.split('/').reverse().join('/')}`;
   return'';
 };
@@ -2266,8 +2286,9 @@ function renderDash(d){
   const pk=document.getElementById('kPct');pk.textContent=`${d.pctP}%`;pk.className=pCls(d.pctP);
   document.getElementById('kMes').textContent=R(d.tM);
   {
+    const n=mesAlvo();   // mês escolhido no filtro (ou o corrente)
     const _diasMes=new Date(n.getFullYear(),n.getMonth()+1,0).getDate();
-    const _diaAtual=n.getDate();
+    const _diaAtual=mesAlvoEhAtual()?new Date().getDate():_diasMes;  // mês passado: esperado = mês inteiro
     let _metaAcum=0;
     for(const[_k,_v] of Object.entries(_cache?.metas?.dias||{})){
       const _pp=_k.split('/');if(_pp.length<3)continue;
@@ -2473,13 +2494,22 @@ function popularDropdownMes(){
   const opts=[];
   const hoje=new Date();
   const curIdx=hoje.getFullYear()*12+hoje.getMonth();
-  // Meses ao vivo: corrente e 2 anteriores
-  for(let k=0;k<3;k++){
-    const idx=curIdx-k;
-    const mm=idx%12, yy=Math.floor(idx/12);
-    const key=`${mm+1}/${yy}`;
-    opts.push({key,label:`${NOMES[mm]}/${yy} ${k===0?'(atual)':''}`.trim(),vivo:true});
+  // Meses ao vivo: todos os meses que têm pedidos na planilha do Kondado e que
+  // não estão no histórico congelado (antes eram só o corrente e os 2 anteriores,
+  // e de junho a setembro não aparecia nada).
+  const hist=new Set(Object.keys((_histData&&_histData.meses)||{}).map(k=>{const[m,y]=k.split('/').map(Number);return y*12+m-1;}));
+  const vivos=new Set([curIdx]);
+  if(_cache&&_cache.pRows){
+    for(let i=1;i<_cache.pRows.length;i++){
+      const p=(_cache.pRows[i][C.DATA]||'').split('/');
+      if(p.length<3)continue;const idx=(+p[2])*12+(+p[0])-1;
+      if(idx<=curIdx&&idx>curIdx-24)vivos.add(idx);
+    }
   }
+  [...vivos].filter(idx=>idx===curIdx||!hist.has(idx)).sort((a,b)=>b-a).forEach(idx=>{
+    const mm=idx%12, yy=Math.floor(idx/12);
+    opts.push({key:`${mm+1}/${yy}`,label:`${NOMES[mm]}/${yy}${idx===curIdx?' (atual)':''}`,vivo:true});
+  });
   // Meses do histórico (já congelados) — usa a chave EXATA do arquivo (com zero à esquerda)
   if(_histData&&_histData.meses){
     Object.keys(_histData.meses).sort((a,b)=>{
@@ -2490,8 +2520,10 @@ function popularDropdownMes(){
       opts.push({key:k,label:`${NOMES[mm-1]}/${yy}`,vivo:false}); // key=k mantém "05/2026"
     });
   }
+  const atual=sel.value;
   sel.innerHTML=opts.map(o=>`<option value="${o.key}">${o.label}</option>`).join('');
-  sel._populado=true;
+  if(atual&&opts.some(o=>o.key===atual))sel.value=atual;
+  sel._populado=!!(_cache&&_cache.pRows&&_histData);   // refaz a lista se os dados ainda não tinham chegado
 }
 
 function selecionarMes(){
@@ -2505,7 +2537,8 @@ function renderMesSelecionado(){
   _mesSelKey=key;
   // Procura no histórico tolerando zero à esquerda (ex: "5/2026" acha "05/2026")
   const hist=buscarMesHistorico(key);
-  if(hist){
+  const _vivo=[...(document.getElementById('fMesSel')?.options||[])].some(o=>o.value===key&&!/^0\d\//.test(o.value)&&!(_histData&&_histData.meses&&_histData.meses[o.value]));
+  if(hist&&!_vivo){
     renderDashHistorico(hist.dados,hist.chave);
     return;
   }
@@ -3251,7 +3284,9 @@ async function load(){
       document.getElementById('ov').style.display='none';
       document.getElementById('app').style.display='flex';
     }
-    renderDash(d);
+    // No filtro "Mês" com um mês escolhido, a atualização automática re-renderiza
+    // esse mês (antes voltava para o mês corrente a cada 2 minutos).
+    if(_modo==='mes'&&_mesSelKey)renderMesSelecionado(); else renderDash(d);
     document.getElementById('sLbl').textContent='AO VIVO';
     _ultimoLoadOk=Date.now();
     if(firstLoad && !usedCache) setLoad(100);
