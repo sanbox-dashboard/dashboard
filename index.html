@@ -4334,6 +4334,8 @@ function renderCompTabela(cfg){
   const wrap=document.getElementById(wrapEl);
   if(!wrap)return;
   renderTop15(scope,canal,byDia);
+  {const cd=wrap.closest('.card');if(cd)cd.style.display='none';}
+  return;
   if(!blocos.some(b=>b.id!=='apostas'&&b.linhas.length)){
     wrap.innerHTML='<div class="lt" style="padding:20px;text-align:center">Sem dados para os filtros selecionados</div>';
     return;
@@ -4421,7 +4423,7 @@ function renderTop15(scope,canal,byDia){
   else if(dr.getTime()>new Date(2026,11,31).getTime())ref=99;
   const cur=TOP15_SEMANAS.findIndex(w=>ref>=w.a&&ref<=w.b);
   const open=!!_top15Open[scope]&&cur>=0;
-  const key=d=>'12/'+String(d).padStart(2,'0')+'/2026';
+  const key=d=>'12/'+d+'/2026';
   const qd=(sku,d)=>d>ref?0:(byDia[key(d)]?.[sku]?.qtd||0);
   const soma=(sku,a,b)=>{let s=0;for(let d=a;d<=b;d++)s+=qd(sku,d);return s;};
   const cor=p=>p>=.8?'#16a34a':p>=.5?'#d97706':'#dc2626';
@@ -7127,7 +7129,7 @@ function canalUltimosDias(n, refStr) {
   var datas = [], base = pD(refStr);
   for(var i=0;i<n;i++) {
     var d=new Date(base); d.setDate(base.getDate()-i);
-    datas.push((d.getMonth()+1).toString().padStart(2,'0')+'/'+d.getDate().toString().padStart(2,'0')+'/'+d.getFullYear());
+    datas.push((d.getMonth()+1)+'/'+d.getDate()+'/'+d.getFullYear());
   }
   return datas;
 }
@@ -7149,7 +7151,7 @@ function canalAtalho(vid, dias) {
 
   var datasA=canalUltimosDias(dias,ref);
   var dIni=pD(datasA[datasA.length-1]); dIni.setDate(dIni.getDate()-1);
-  var dIniStr=(dIni.getMonth()+1).toString().padStart(2,'0')+'/'+dIni.getDate().toString().padStart(2,'0')+'/'+dIni.getFullYear();
+  var dIniStr=(dIni.getMonth()+1)+'/'+dIni.getDate()+'/'+dIni.getFullYear();
   var datasB=canalUltimosDias(dias,dIniStr);
 
   var keyA='__p'+dias+'a', keyB='__p'+dias+'b';
