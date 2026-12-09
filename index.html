@@ -4288,8 +4288,7 @@ function renderCompTabela(cfg){
   const nAp=Object.keys(fix.apostas).length;
   const tit=document.getElementById(titEl);
   if(tit)tit.textContent=`Comparativo — Top 5 ${lblPrev} + Top 10 ${lblAtual} · ${fmtDia(diaA)} vs ${fmtDia(diaB)}`
-    +(nFix?` · ${nFix} SKU fixado${nFix>1?'s':''}`:'')
-    +(nAp?` · ${nAp} aposta${nAp>1?'s':''}`:'');
+    +(nFix?` · ${nFix} SKU fixado${nFix>1?'s':''}`:'');
 
   // datalist de SKUs conhecidos (para a troca manual)
   const todos={};
@@ -4326,10 +4325,7 @@ function renderCompTabela(cfg){
     {id:'prev', tit:`Top 5 — ${lblPrev} (mês anterior)`, c:'#0052A5',
      skus:Array.from({length:5 },(_,i)=>fix.prev[i] ||autoPrev[i] ||null)},
     {id:'atual',tit:`Top 10 — ${lblAtual} (mês atual)`,  c:'var(--od)',
-     skus:Array.from({length:10},(_,i)=>fix.atual[i]||autoAtual[i]||null)},
-    // Bloco livre: sem Top automático, só o que for escolhido à mão.
-    {id:'apostas',tit:`Apostas ${canal}`, c:'#7C3AED', add:true,
-     skus:Array.from({length:COMP_APOSTAS},(_,i)=>fix.apostas[i]||null)}
+     skus:Array.from({length:10},(_,i)=>fix.atual[i]||autoAtual[i]||null)}
   ].map(bl=>({...bl,linhas:bl.skus.map((s,i)=>s?{...linha(s),_i:i,_b:bl.id,_fix:!!fix[bl.id][i]}:null).filter(Boolean)}));
 
   if(filt==='up')blocos=blocos.map(b=>({...b,linhas:b.linhas.filter(d=>d.qtdB>d.qtdA)}));
@@ -4337,6 +4333,7 @@ function renderCompTabela(cfg){
 
   const wrap=document.getElementById(wrapEl);
   if(!wrap)return;
+  renderTop15(scope,canal,byDia);
   if(!blocos.some(b=>b.id!=='apostas'&&b.linhas.length)){
     wrap.innerHTML='<div class="lt" style="padding:20px;text-align:center">Sem dados para os filtros selecionados</div>';
     return;
@@ -4399,6 +4396,100 @@ function renderCompTabela(cfg){
     }
   });
   wrap.innerHTML=h+'</tbody></table>';
+}
+
+// ── TOP 15 APOSTAS por canal (metas de dezembro/2026) ─────────
+const TOP15_METAS={"ml":[{"sku":"TI1565","nome":"Cooktop a Gas Mueller 5 bocas Ultra Cham","frete":"Cobre","pix":"3+3","m":[78,49,23,12]},{"sku":"TI1571","nome":"Fogao a Gas Mueller MFI5BC 5 Bocas Preto","frete":"Não cobre","pix":"5+5","m":[157,97,45,24]},{"sku":"TI1667","nome":"Fogao a Gas Mueller MFI5BC 5 Bocas Titan","frete":"Não cobre","pix":"5+5","m":[54,34,16,8]},{"sku":"TI1529","nome":"Maquina De Lavar Mueller Energy Ciclo Ra","frete":"Não cobre","pix":"5+5","m":[82,51,24,13]},{"sku":"TI1562","nome":"Fogao a Gas Mueller 5 bocas Decorato Vet","frete":"Cobre","pix":"5+5","m":[24,15,7,4]},{"sku":"TI1881","nome":"Maquina de Lavar Midea Wave Agitador 14k","frete":"Cobre","pix":"3+3","m":[7,4,2,1]},{"sku":"TI1514","nome":"Fogao a Gas Mueller 5 bocas Decorato Vet","frete":"Cobre","pix":"5+5","m":[42,26,12,6]},{"sku":"TI1602","nome":"Fogao a Gas Dako Magister Inox Style 4 B","frete":"Não cobre","pix":"5+5","m":[23,14,7,4]},{"sku":"TI1276","nome":"Caixa de Som Pulse Sp512 Flamebox DJ Tor","frete":"Fora","pix":"5+5","m":[8,5,2,1]},{"sku":"TI1705","nome":"Forno Eletrico de Embutir Mueller 70 Lit","frete":"Não cobre","pix":"3+3","m":[23,14,7,4]},{"sku":"TI1633","nome":"Fogao a Gas Mueller Decorato 5 Bocas Ino","frete":"Cobre","pix":"5+5","m":[16,10,5,2]},{"sku":"TI1758","nome":"Caixa de Som  Amplificada Torre Philco P","frete":"Cobre","pix":"—","m":[8,5,2,1]},{"sku":"TI1773-1","nome":"Maquina de Lavar Midea Wave Agitador 15K","frete":"Cobre","pix":"5+5","m":[7,4,2,1]},{"sku":"TI1454","nome":"Cervejeira Vertical Imbera CCV355 Porta","frete":"Cobre","pix":"3+3","m":[2,1,1,0]},{"sku":"TI1456","nome":"Expositor Vertical Imbera VR08 Porta de","frete":"Cobre","pix":"5+5","m":[14,9,4,2]}],"vCB":[{"sku":"TI1565","nome":"Cooktop a Gas Mueller 5 bocas Ultra Cham","frete":"Cobre","pix":"3+3","m":[0,0,0,0]},{"sku":"TI1571","nome":"Fogao a Gas Mueller MFI5BC 5 Bocas Preto","frete":"Não cobre","pix":"5+5","m":[17,11,5,3]},{"sku":"TI1667","nome":"Fogao a Gas Mueller MFI5BC 5 Bocas Titan","frete":"Não cobre","pix":"5+5","m":[0,0,0,0]},{"sku":"TI1529","nome":"Maquina De Lavar Mueller Energy Ciclo Ra","frete":"Não cobre","pix":"5+5","m":[9,6,3,1]},{"sku":"TI1562","nome":"Fogao a Gas Mueller 5 bocas Decorato Vet","frete":"Cobre","pix":"5+5","m":[16,10,5,2]},{"sku":"TI1881","nome":"Maquina de Lavar Midea Wave Agitador 14k","frete":"Cobre","pix":"3+3","m":[0,0,0,0]},{"sku":"TI1514","nome":"Fogao a Gas Mueller 5 bocas Decorato Vet","frete":"Cobre","pix":"5+5","m":[0,0,0,0]},{"sku":"TI1602","nome":"Fogao a Gas Dako Magister Inox Style 4 B","frete":"Não cobre","pix":"5+5","m":[0,0,0,0]},{"sku":"TI1276","nome":"Caixa de Som Pulse Sp512 Flamebox DJ Tor","frete":"Fora","pix":"5+5","m":[1,1,0,0]},{"sku":"TI1705","nome":"Forno Eletrico de Embutir Mueller 70 Lit","frete":"Não cobre","pix":"3+3","m":[0,0,0,0]},{"sku":"TI1633","nome":"Fogao a Gas Mueller Decorato 5 Bocas Ino","frete":"Cobre","pix":"5+5","m":[3,2,1,0]},{"sku":"TI1758","nome":"Caixa de Som  Amplificada Torre Philco P","frete":"Cobre","pix":"—","m":[7,4,2,1]},{"sku":"TI1773-1","nome":"Maquina de Lavar Midea Wave Agitador 15K","frete":"Cobre","pix":"5+5","m":[0,0,0,0]},{"sku":"TI1454","nome":"Cervejeira Vertical Imbera CCV355 Porta","frete":"Cobre","pix":"3+3","m":[1,0,0,0]},{"sku":"TI1456","nome":"Expositor Vertical Imbera VR08 Porta de","frete":"Cobre","pix":"5+5","m":[0,0,0,0]}],"vMG":[{"sku":"TI1565","nome":"Cooktop a Gas Mueller 5 bocas Ultra Cham","frete":"Cobre","pix":"3+3","m":[1,1,0,0]},{"sku":"TI1571","nome":"Fogao a Gas Mueller MFI5BC 5 Bocas Preto","frete":"Não cobre","pix":"5+5","m":[4,2,1,1]},{"sku":"TI1667","nome":"Fogao a Gas Mueller MFI5BC 5 Bocas Titan","frete":"Não cobre","pix":"5+5","m":[11,7,3,2]},{"sku":"TI1529","nome":"Maquina De Lavar Mueller Energy Ciclo Ra","frete":"Não cobre","pix":"5+5","m":[12,8,3,2]},{"sku":"TI1562","nome":"Fogao a Gas Mueller 5 bocas Decorato Vet","frete":"Cobre","pix":"5+5","m":[6,3,2,1]},{"sku":"TI1881","nome":"Maquina de Lavar Midea Wave Agitador 14k","frete":"Cobre","pix":"3+3","m":[0,0,0,0]},{"sku":"TI1514","nome":"Fogao a Gas Mueller 5 bocas Decorato Vet","frete":"Cobre","pix":"5+5","m":[19,12,6,3]},{"sku":"TI1602","nome":"Fogao a Gas Dako Magister Inox Style 4 B","frete":"Não cobre","pix":"5+5","m":[4,3,1,1]},{"sku":"TI1276","nome":"Caixa de Som Pulse Sp512 Flamebox DJ Tor","frete":"Fora","pix":"5+5","m":[2,1,1,0]},{"sku":"TI1705","nome":"Forno Eletrico de Embutir Mueller 70 Lit","frete":"Não cobre","pix":"3+3","m":[2,1,1,0]},{"sku":"TI1633","nome":"Fogao a Gas Mueller Decorato 5 Bocas Ino","frete":"Cobre","pix":"5+5","m":[0,0,0,0]},{"sku":"TI1758","nome":"Caixa de Som  Amplificada Torre Philco P","frete":"Cobre","pix":"—","m":[8,5,2,1]},{"sku":"TI1773-1","nome":"Maquina de Lavar Midea Wave Agitador 15K","frete":"Cobre","pix":"5+5","m":[0,0,0,0]},{"sku":"TI1454","nome":"Cervejeira Vertical Imbera CCV355 Porta","frete":"Cobre","pix":"3+3","m":[0,0,0,0]},{"sku":"TI1456","nome":"Expositor Vertical Imbera VR08 Porta de","frete":"Cobre","pix":"5+5","m":[0,0,0,0]}],"vSH":[{"sku":"TI1565","nome":"Cooktop a Gas Mueller 5 bocas Ultra Cham","frete":"Cobre","pix":"3+3","m":[0,0,0,0]},{"sku":"TI1571","nome":"Fogao a Gas Mueller MFI5BC 5 Bocas Preto","frete":"Não cobre","pix":"5+5","m":[44,27,13,7]},{"sku":"TI1667","nome":"Fogao a Gas Mueller MFI5BC 5 Bocas Titan","frete":"Não cobre","pix":"5+5","m":[17,11,5,3]},{"sku":"TI1529","nome":"Maquina De Lavar Mueller Energy Ciclo Ra","frete":"Não cobre","pix":"5+5","m":[14,9,4,2]},{"sku":"TI1562","nome":"Fogao a Gas Mueller 5 bocas Decorato Vet","frete":"Cobre","pix":"5+5","m":[22,14,6,3]},{"sku":"TI1881","nome":"Maquina de Lavar Midea Wave Agitador 14k","frete":"Cobre","pix":"3+3","m":[1,0,0,0]},{"sku":"TI1514","nome":"Fogao a Gas Mueller 5 bocas Decorato Vet","frete":"Cobre","pix":"5+5","m":[13,8,4,2]},{"sku":"TI1602","nome":"Fogao a Gas Dako Magister Inox Style 4 B","frete":"Não cobre","pix":"5+5","m":[0,0,0,0]},{"sku":"TI1276","nome":"Caixa de Som Pulse Sp512 Flamebox DJ Tor","frete":"Fora","pix":"5+5","m":[2,1,1,0]},{"sku":"TI1705","nome":"Forno Eletrico de Embutir Mueller 70 Lit","frete":"Não cobre","pix":"3+3","m":[4,3,1,1]},{"sku":"TI1633","nome":"Fogao a Gas Mueller Decorato 5 Bocas Ino","frete":"Cobre","pix":"5+5","m":[5,3,1,1]},{"sku":"TI1758","nome":"Caixa de Som  Amplificada Torre Philco P","frete":"Cobre","pix":"—","m":[9,6,3,1]},{"sku":"TI1773-1","nome":"Maquina de Lavar Midea Wave Agitador 15K","frete":"Cobre","pix":"5+5","m":[0,0,0,0]},{"sku":"TI1454","nome":"Cervejeira Vertical Imbera CCV355 Porta","frete":"Cobre","pix":"3+3","m":[0,0,0,0]},{"sku":"TI1456","nome":"Expositor Vertical Imbera VR08 Porta de","frete":"Cobre","pix":"5+5","m":[0,0,0,0]}],"vAMZ":[{"sku":"TI1565","nome":"Cooktop a Gas Mueller 5 bocas Ultra Cham","frete":"Cobre","pix":"3+3","m":[0,0,0,0]},{"sku":"TI1571","nome":"Fogao a Gas Mueller MFI5BC 5 Bocas Preto","frete":"Não cobre","pix":"5+5","m":[29,18,8,4]},{"sku":"TI1667","nome":"Fogao a Gas Mueller MFI5BC 5 Bocas Titan","frete":"Não cobre","pix":"5+5","m":[25,16,7,4]},{"sku":"TI1529","nome":"Maquina De Lavar Mueller Energy Ciclo Ra","frete":"Não cobre","pix":"5+5","m":[16,10,5,2]},{"sku":"TI1562","nome":"Fogao a Gas Mueller 5 bocas Decorato Vet","frete":"Cobre","pix":"5+5","m":[13,8,4,2]},{"sku":"TI1881","nome":"Maquina de Lavar Midea Wave Agitador 14k","frete":"Cobre","pix":"3+3","m":[46,29,13,7]},{"sku":"TI1514","nome":"Fogao a Gas Mueller 5 bocas Decorato Vet","frete":"Cobre","pix":"5+5","m":[6,3,2,1]},{"sku":"TI1602","nome":"Fogao a Gas Dako Magister Inox Style 4 B","frete":"Não cobre","pix":"5+5","m":[9,6,3,1]},{"sku":"TI1276","nome":"Caixa de Som Pulse Sp512 Flamebox DJ Tor","frete":"Fora","pix":"5+5","m":[0,0,0,0]},{"sku":"TI1705","nome":"Forno Eletrico de Embutir Mueller 70 Lit","frete":"Não cobre","pix":"3+3","m":[2,1,1,0]},{"sku":"TI1633","nome":"Fogao a Gas Mueller Decorato 5 Bocas Ino","frete":"Cobre","pix":"5+5","m":[8,5,2,1]},{"sku":"TI1758","nome":"Caixa de Som  Amplificada Torre Philco P","frete":"Cobre","pix":"—","m":[0,0,0,0]},{"sku":"TI1773-1","nome":"Maquina de Lavar Midea Wave Agitador 15K","frete":"Cobre","pix":"5+5","m":[11,7,3,2]},{"sku":"TI1454","nome":"Cervejeira Vertical Imbera CCV355 Porta","frete":"Cobre","pix":"3+3","m":[10,6,3,2]},{"sku":"TI1456","nome":"Expositor Vertical Imbera VR08 Porta de","frete":"Cobre","pix":"5+5","m":[3,2,1,0]}]};
+const TOP15_SEMANAS=[{l:'09–14',a:9,b:14},{l:'15–21',a:15,b:21},{l:'22–28',a:22,b:28},{l:'29–31',a:29,b:31}];
+const TOP15_DS=['dom','seg','ter','qua','qui','sex','sáb'];
+const _top15Open={},_top15Last={};
+function top15Toggle(scope){_top15Open[scope]=!_top15Open[scope];top15Render(scope);}
+function top15Render(scope){const L=_top15Last[scope];if(L)renderTop15(scope,L.canal,L.byDia);}
+function renderTop15(scope,canal,byDia){
+  const metas=TOP15_METAS[scope];if(!metas)return;
+  _top15Last[scope]={canal,byDia};
+  const wrap=document.getElementById(scope+'CompWrap');if(!wrap)return;
+  let box=document.getElementById('top15_'+scope);
+  if(!box){
+    const card=wrap.closest('.card');if(!card)return;
+    box=document.createElement('div');box.className='card';box.id='top15_'+scope;
+    card.insertAdjacentElement('afterend',box);
+  }
+  // dia de referência dentro de dezembro/2026
+  const dr=pD(_dRef);let ref=0;
+  if(dr.getFullYear()===2026&&dr.getMonth()===11)ref=dr.getDate();
+  else if(dr.getTime()>new Date(2026,11,31).getTime())ref=99;
+  const cur=TOP15_SEMANAS.findIndex(w=>ref>=w.a&&ref<=w.b);
+  const open=!!_top15Open[scope]&&cur>=0;
+  const key=d=>'12/'+String(d).padStart(2,'0')+'/2026';
+  const qd=(sku,d)=>d>ref?0:(byDia[key(d)]?.[sku]?.qtd||0);
+  const soma=(sku,a,b)=>{let s=0;for(let d=a;d<=b;d++)s+=qd(sku,d);return s;};
+  const cor=p=>p>=.8?'#16a34a':p>=.5?'#d97706':'#dc2626';
+  const MC='#7C3AED';
+  const td='padding:6px 8px;text-align:center;border-bottom:1px solid var(--bg);';
+  const cel=(real,meta,hl)=>{
+    const bg=hl?'background:rgba(245,166,35,.06);':'';
+    if(meta>0){const p=real/meta;
+      return `<td style="${td}${bg}font-weight:800;color:${cor(p)}">${real}<div style="font-size:.54rem;font-weight:700;color:var(--mu)">${Math.round(p*100)}%</div></td>`;}
+    return `<td style="${td}${bg}font-weight:800;color:var(--tx)">${real}</td>`;};
+  const mcel=(m,hl)=>`<td style="${td}${hl?'background:rgba(245,166,35,.06);':''}font-weight:700;color:${MC}">${m||'—'}</td>`;
+  const na=hl=>`<td style="${td}${hl?'background:rgba(245,166,35,.06);':''}color:var(--dm)">—</td>`;
+  const th='padding:5px 8px;font-size:.58rem;font-weight:900;border-bottom:2px solid var(--bd);text-align:center;white-space:nowrap;color:var(--mu);text-transform:uppercase;';
+  const nd=cur>=0?TOP15_SEMANAS[cur].b-TOP15_SEMANAS[cur].a+1:0;
+  // cabeçalho
+  let h1=`<th rowspan="2" style="${th}text-align:left;min-width:230px">SKU / Produto</th><th rowspan="2" style="${th}">01–08<br>realizado</th>`;
+  let h2='';
+  TOP15_SEMANAS.forEach((w,i)=>{
+    const isC=i===cur;
+    const btn=isC?` <button onclick="top15Toggle('${scope}')" style="background:var(--or);color:#fff;border:0;border-radius:4px;padding:0 6px;font:800 .62rem 'Nunito';cursor:pointer">${open?'[−]':'[+]'}</button>`:'';
+    h1+=`<th colspan="${2+(isC&&open?nd:0)}" style="${th}${isC?'background:rgba(245,166,35,.12);color:var(--or);':''}">${w.l}${isC?' · atual':''}${btn}</th>`;
+    h2+=`<th style="${th}color:${MC}">Meta</th><th style="${th}color:#16a34a">Real</th>`;
+    if(isC&&open)for(let d=w.a;d<=w.b;d++){const dt=new Date(2026,11,d);
+      h2+=`<th style="${th}background:rgba(245,166,35,.12)">${TOP15_DS[dt.getDay()]} ${String(d).padStart(2,'0')}</th>`;}
+  });
+  h1+=`<th colspan="2" style="${th}background:var(--bg)">Total Dez</th>`;
+  h2+=`<th style="${th}color:${MC};background:var(--bg)">Meta</th><th style="${th}color:#16a34a;background:var(--bg)">Real</th>`;
+  // linhas
+  const tot={r0:0,m:TOP15_SEMANAS.map(()=>0),r:TOP15_SEMANAS.map(()=>0),dia:{},tm:0,tr:0};
+  let body='';
+  metas.forEach(it=>{
+    const cad=(typeof _prodPorSku!=='undefined'&&_prodPorSku[it.sku])?_prodPorSku[it.sku].nome:'';
+    const nome=(cad||it.nome).substring(0,44);
+    const fr=it.frete==='Cobre'?'<span style="background:#dcfce7;color:#166534;border-radius:4px;padding:0 4px;font-size:.52rem;font-weight:800">Cobre frete</span>':
+             it.frete==='Fora'?'':'<span style="background:#e0f2fe;color:#075985;border-radius:4px;padding:0 4px;font-size:.52rem;font-weight:800">Não cobre frete</span>';
+    const px=(it.pix&&it.pix!=='—')?`<span style="background:#f3e8ff;color:#6b21a8;border-radius:4px;padding:0 4px;font-size:.52rem;font-weight:800">Pix ${it.pix}</span>`:'';
+    const r0=ref>=1?soma(it.sku,1,8):0;
+    tot.r0+=r0;
+    let row=`<td style="${td}text-align:left"><b style="color:var(--od)">${it.sku}</b> <span style="font-size:.64rem">${nome}</span><div style="margin-top:2px;display:flex;gap:4px">${fr}${px}</div></td>
+      <td style="${td}font-weight:800">${ref>=1?r0:'—'}</td>`;
+    let rMes=r0,mMes=r0;
+    TOP15_SEMANAS.forEach((w,i)=>{
+      const m=it.m[i],isC=i===cur,started=ref>=w.a;
+      const r=started?soma(it.sku,w.a,w.b):0;
+      tot.m[i]+=m;tot.r[i]+=r;mMes+=m;rMes+=r;
+      row+=mcel(m,isC);
+      row+=started?cel(r,m,isC):na(isC);
+      if(isC&&open)for(let d=w.a;d<=w.b;d++){
+        const v=qd(it.sku,d);tot.dia[d]=(tot.dia[d]||0)+v;
+        row+=`<td style="${td}background:rgba(245,166,35,.1);font-weight:800;color:${d>ref?'var(--dm)':'var(--tx)'}">${d>ref?'—':v}</td>`;}
+    });
+    tot.tm+=mMes;tot.tr+=rMes;
+    row+=`<td style="${td}background:var(--bg);font-weight:700;color:${MC}">${mMes}</td>`+cel(rMes,mMes,false).replace('<td style="','<td style="background:var(--bg);');
+    body+=`<tr>${row}</tr>`;
+  });
+  // total
+  const tt='padding:7px 8px;text-align:center;border-top:2px solid var(--or);font-weight:900;background:var(--bg);';
+  let foot=`<td style="${tt}text-align:left">TOTAL</td><td style="${tt}">${ref>=1?tot.r0:'—'}</td>`;
+  TOP15_SEMANAS.forEach((w,i)=>{
+    const started=ref>=w.a,p=tot.m[i]?tot.r[i]/tot.m[i]:0;
+    foot+=`<td style="${tt}color:${MC}">${tot.m[i]}</td><td style="${tt}color:${started?cor(p):'var(--dm)'}">${started?tot.r[i]+`<div style="font-size:.54rem;color:var(--mu)">${Math.round(p*100)}%</div>`:'—'}</td>`;
+    if(i===cur&&open)for(let d=w.a;d<=w.b;d++)foot+=`<td style="${tt}">${d>ref?'—':(tot.dia[d]||0)}</td>`;
+  });
+  const pt=tot.tm?tot.tr/tot.tm:0;
+  foot+=`<td style="${tt}color:${MC}">${tot.tm}</td><td style="${tt}color:${cor(pt)}">${tot.tr}<div style="font-size:.54rem;color:var(--mu)">${Math.round(pt*100)}%</div></td>`;
+  box.innerHTML=`<div class="atitle"><div class="atit"><div class="pdot"></div><span>🎯 Top 15 Apostas ${canal} — Dezembro/2026 (unidades)</span></div>
+    <span style="font-size:.6rem;color:var(--mu)">Meta = Excel de metas · Real = vendas do canal · [+] abre o diário da semana atual</span></div>
+    <div class="tscroll"><table style="border-collapse:collapse;font-size:.68rem;width:100%"><thead><tr>${h1}</tr><tr>${h2}</tr></thead><tbody>${body}<tr>${foot}</tr></tbody></table></div>`;
 }
 
 function processarCanal(pRows, iRows, canalNome){
