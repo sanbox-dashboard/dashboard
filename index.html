@@ -77,6 +77,7 @@ body::before{content:'';position:fixed;top:0;left:0;right:0;height:4px;backgroun
 
 /* CANAIS */
 .cr{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;}
+@media(min-width:769px){.cr.n6{grid-template-columns:repeat(6,1fr);}.cr.n7{grid-template-columns:repeat(7,1fr);}}
 .cn{background:var(--wh);border:1px solid var(--bd);border-radius:11px;padding:10px 12px;display:flex;flex-direction:column;gap:5px;box-shadow:var(--sh);}
 .ct{display:flex;align-items:center;justify-content:space-between;}
 .clogo{display:flex;align-items:center;justify-content:center;background:var(--bg);border:1px solid var(--bd);border-radius:6px;padding:3px 7px;height:28px;min-width:68px;}
@@ -1675,7 +1676,20 @@ let _ocInfo={fonte:'KOND',linhas:0};   // origem efetiva dos itens de OC
 const VALIDAS = new Set(['aprovado','preparando envio','faturado','pronto para envio','enviando','enviado','entregue'])
 const VALIDAS_ML = new Set([...VALIDAS,'em aberto']); // ML inclui 'em aberto';
 const CANAIS  = ['Mercado Livre','Casas Bahia','Magazine Luiza','Shopee','Amazon'];
-const COR     = {'Mercado Livre':'#C8A000','Casas Bahia':'#0052A5','Magazine Luiza':'#CC0066','Shopee':'#EE4D2D','Amazon':'#E47911','Amazon Fulfillment':'#FF9900'};
+// Canais novos: só entram na lista (cards, gráficos, tabelas) quando aparecer o
+// primeiro pedido deles na planilha — antes disso não mostram cards zerados.
+// Sem meta cadastrada, aparecem com vendas e "sem meta".
+const CANAIS_NOVOS=['Carrefour','TikTok Shop'];
+function canaisAtivarNovos(pRows){
+  if(!pRows)return;
+  const falta=CANAIS_NOVOS.filter(c=>CANAIS.indexOf(c)<0);if(!falta.length)return;
+  const achou={};
+  for(let i=1;i<pRows.length&&Object.keys(achou).length<falta.length;i++){
+    const cn=canal(pRows[i][C.ENOME],pRows[i][C.ENUM]);if(falta.indexOf(cn)>=0)achou[cn]=1;
+  }
+  CANAIS_NOVOS.forEach(c=>{if(achou[c]&&CANAIS.indexOf(c)<0){CANAIS.push(c);console.log('[Canais] '+c+' ativado (primeiro pedido encontrado)');}});
+}
+const COR     = {'Carrefour':'#1E5BC6','TikTok Shop':'#111111','Mercado Livre':'#C8A000','Casas Bahia':'#0052A5','Magazine Luiza':'#CC0066','Shopee':'#EE4D2D','Amazon':'#E47911','Amazon Fulfillment':'#FF9900'};
 
 // Cols: tinyerp_pedidos_detalhes
 const C={ID:0,ENOME:26,ENUM:28,TOTAL:56,FRETE:59,SIT:62,DATA:64,TRANSP:42,TRANSP2:51,FENVIO:41,DEPOSITO:22,ESTADO:17,DFAT:21,DENV:20};
@@ -1744,6 +1758,9 @@ function validSit(sit,cn){
 }
 function canal(nome,num){
   const n=(nome||'').toLowerCase();
+  // Canais novos (integração no Tiny com os nomes "Carrefour" e "TikTok Shop")
+  if(n.includes('carrefour'))return 'Carrefour';
+  if(n.includes('tiktok')||n.includes('tik tok'))return 'TikTok Shop';
   if(n.includes('mercado livre'))return 'Mercado Livre';
   if(n.includes('shopee'))return 'Shopee';
   if(n.includes('amazon'))return 'Amazon';
@@ -2369,6 +2386,8 @@ const perLbl=()=>{
 };
 
 const LOGOS={
+  'Carrefour':`<svg height="18" viewBox="0 0 110 20"><rect x="0" y="1" width="18" height="18" rx="4" fill="#1E5BC6"/><text x="4.5" y="14.5" font-family="Arial" font-weight="900" font-size="11" fill="white">C</text><text x="22" y="14" font-family="Arial" font-weight="900" font-size="11" fill="#1E5BC6">Carrefour</text></svg>`,
+  'TikTok Shop':`<svg height="18" viewBox="0 0 110 20"><rect x="0" y="1" width="18" height="18" rx="4" fill="#111"/><text x="5" y="14.5" font-family="Arial" font-weight="900" font-size="11" fill="#25F4EE">♪</text><text x="22" y="14" font-family="Arial" font-weight="900" font-size="11" fill="#111">TikTok Shop</text></svg>`,
   'Mercado Livre':`<svg height="18" viewBox="0 0 110 20"><ellipse cx="9" cy="10" rx="9" ry="9" fill="#FFE600"/><path d="M4 8l5 4 5-4" fill="none" stroke="#333399" stroke-width="1.8" stroke-linecap="round"/><text x="22" y="8" font-family="Arial" font-weight="700" font-size="7.5" fill="#333399">Mercado</text><text x="22" y="17" font-family="Arial" font-weight="700" font-size="7.5" fill="#333399">Livre</text></svg>`,
   'Casas Bahia':`<svg height="18" viewBox="0 0 110 20"><rect x="0" y="1" width="18" height="18" rx="4" fill="#0052A5"/><text x="2" y="14" font-family="Arial" font-weight="900" font-size="10" fill="white">CB</text><text x="22" y="8" font-family="Arial" font-weight="700" font-size="7.5" fill="#0052A5">Casas</text><text x="22" y="17" font-family="Arial" font-weight="700" font-size="7.5" fill="#0052A5">Bahia</text></svg>`,
   'Magazine Luiza':`<svg height="18" viewBox="0 0 110 20"><rect x="0" y="1" width="18" height="18" rx="4" fill="#CC0066"/><text x="1" y="14" font-family="Arial" font-weight="900" font-size="10" fill="white">ML</text><text x="22" y="8" font-family="Arial" font-weight="700" font-size="7.5" fill="#CC0066">Magazine</text><text x="22" y="17" font-family="Arial" font-weight="700" font-size="7.5" fill="#CC0066">Luiza</text></svg>`,
@@ -2434,14 +2453,16 @@ function renderDash(d){
   const _corPct=c.pctOnt!=null?(c.pctOnt>=100?'#16a34a':c.pctOnt>=70?'#d97706':'#dc2626'):'#999';
   const _ontemLinha=`<div class="cm" style="margin-top:3px"><span class="cml">Ontem</span>
     <span class="cmv">${R(c.fOnt)} · <span style="color:${_corPct};font-weight:800">${_pctOntTxt}</span></span></div>`;
+  const _semMeta=!(c.m>0);
   return`<div class="cn">
-    <div class="ct"><div class="clogo">${LOGOS[c.nm]||c.nm}</div><span class="cpct" style="color:${cor}">${c.pct}%</span></div>
+    <div class="ct"><div class="clogo">${LOGOS[c.nm]||c.nm}</div><span class="cpct" style="color:${_semMeta?'var(--mu)':cor}">${_semMeta?'sem meta':c.pct+'%'}</span></div>
     <div class="cv" style="color:${cor}">${R(c.f)}</div>
-    <div class="cm cm-meta"><span class="cml">Meta Dia</span><span class="cmv">${R(c.m)}</span></div>
+    <div class="cm cm-meta"><span class="cml">Meta Dia</span><span class="cmv">${_semMeta?'—':R(c.m)}</span></div>
     <div class="pt"><div class="pf" style="width:${Math.min(c.pct,100)}%;background:${cor}"></div></div>
     ${_ontemLinha}
-    <div class="cf"><span class="cpe">${c.p} pedidos</span><span class="dl ${dCls(c.pct)}">${dLbl(c.pct)}</span></div>
+    <div class="cf"><span class="cpe">${c.p} pedidos</span>${_semMeta?'':`<span class="dl ${dCls(c.pct)}">${dLbl(c.pct)}</span>`}</div>
   </div>`;}).join('');
+  {const _cr=document.getElementById('canaisEl');_cr.classList.remove('n6','n7');if(d.canais.length>5)_cr.classList.add('n'+Math.min(d.canais.length,7));}
 
   document.getElementById('tProd').textContent=`Top Produtos — ${lbl}`;
   const mP=d.topP[0]?.f||1;
@@ -3397,6 +3418,7 @@ async function load(){
         try{if(n>ref*0.9||!ref)localStorage.setItem('sanbox_ped_linhas',String(Math.max(n,Math.round(ref*0.98))));}catch(e){}
       }
     }
+    canaisAtivarNovos(pRows);
     _cache={pRows,iRows:iRowsResult,metas};
     const d=processDash(pRows,iRowsResult,metas);
     if(firstLoad && !usedCache){
@@ -5458,6 +5480,12 @@ var COM_VEND_HIST = [
   { desde:'2026-09', vends:[
     { nome:'Julia Costa',  ini:'JC', cor:'#7c3aed', bg:'#ede9fe', canais:['Amazon','Casas Bahia','Shopee'], eqMin:2 },
     { nome:'Julia Aguiar', ini:'JA', cor:'#0369a1', bg:'#e0f2fe', canais:['Mercado Livre','Magazine Luiza'], eqMin:2 }
+  ]},
+  // A partir de dezembro/2026: Carrefour com Julia Costa e TikTok Shop com Julia Aguiar.
+  // Sem meta e sem comissão por enquanto (semComissao): aparecem só como informação.
+  { desde:'2026-12', vends:[
+    { nome:'Julia Costa',  ini:'JC', cor:'#7c3aed', bg:'#ede9fe', canais:['Amazon','Casas Bahia','Shopee'], semComissao:['Carrefour'], eqMin:2 },
+    { nome:'Julia Aguiar', ini:'JA', cor:'#0369a1', bg:'#e0f2fe', canais:['Mercado Livre','Magazine Luiza'], semComissao:['TikTok Shop'], eqMin:2 }
   ]}
 ];
 // Divisão vigente no mês selecionado (chaves YYYY-MM comparam direto como texto).
@@ -5746,6 +5774,7 @@ function renderComissao(){
           +'<div>'
             +'<div style="font-size:.88rem;font-weight:900;color:var(--tx)">'+v.nome+'</div>'
             +'<div style="font-size:.6rem;color:var(--mu)">'+v.canais.join(' · ')+'</div>'
+            +((v.semComissao&&v.semComissao.length)?'<div style="font-size:.6rem;color:var(--mu)">Também: '+v.semComissao.map(function(c){var x=(dados[c]||{}).vend||0;return c+(x?' ('+comR(x)+')':'');}).join(' · ')+' — sem meta e sem comissão</div>':'')
           +'</div>'
         +'</div>'
         +'<div style="text-align:right">'

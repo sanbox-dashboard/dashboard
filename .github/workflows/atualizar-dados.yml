@@ -65,11 +65,13 @@ jobs:
           const dmy = s => { const p=(s||'').split('/'); return p.length<3?s:p[1].padStart(2,'0')+'/'+p[0].padStart(2,'0')+'/'+p[2]; };
           const VALIDAS = new Set(['aprovado','preparando envio','faturado','pronto para envio','enviando','enviado','entregue']);
           const DEPOS = new Set(['deposito amazonfull','novo galpao']);
-          const CANAIS = ['Mercado Livre','Casas Bahia','Magazine Luiza','Shopee','Amazon','Amazon Fulfillment'];
+          const CANAIS = ['Mercado Livre','Casas Bahia','Magazine Luiza','Shopee','Amazon','Amazon Fulfillment','Carrefour','TikTok Shop'];
           const EXCLUIR = new Set(['TI1287','TI1287-1','TI1287-2','TI1287-3','TI1287-4','TI1287-5','TI733','TI733-1','TI733-2','TI733-3','TI733-4']);
 
           function canal(n, u) {
             const nm=(n||'').toLowerCase(), nu=u||'';
+            if(nm.includes('carrefour')) return 'Carrefour';
+            if(nm.includes('tiktok')||nm.includes('tik tok')) return 'TikTok Shop';
             if(nm.includes('mercado livre')) return 'Mercado Livre';
             if(nm.includes('amazon fulfillment')) return 'Amazon Fulfillment';
             if(nm.includes('amazon')) return 'Amazon';
