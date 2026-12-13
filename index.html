@@ -5664,9 +5664,21 @@ function comRs(v){ return 'R$ '+(v||0).toLocaleString('pt-BR',{maximumFractionDi
 // Regra de Margem de Contribuição (informativa — ver bloco .cv2-mc).
 // O painel não tem dados de margem desde que o GE Finance foi desativado,
 // então a condição é exibida, não calculada.
-var COM_MC_MIN_TXT   = '11%';
-var COM_MC_EXTRA_TXT = '12,5%';
+var COM_MC_MIN_TXT   = '10,5%';
+var COM_MC_EXTRA_TXT = '13%';
 var COM_MC_EXTRA_VAL = 500;
+// Regra de margem aplicada automaticamente a partir de dez/2026 (meses já fechados
+// não mudam). Margem = %Venda do Ge por canal no mês (ge_margens.json: Enviado,
+// Pronto para envio, Envio agendado e Entregue; sem custo faltante).
+//  - margem < 10,5%: canal não recebe bônus de meta e não conta para o Equilíbrio
+//  - margem >= 13% e meta 100%: + R$ 500 no canal
+var COM_MC_DESDE = '2026-12', COM_MC_MIN = 10.5, COM_MC_EXTRA = 13;
+function comMargemMes(canal, mes){
+  if(typeof _mgData==='undefined'||!_mgData||!_mgData.dias)return null;
+  var p=mes.split('-'),y=+p[0],m=+p[1],ini=mes+'-01',ult=new Date(y,m,0).getDate();
+  var fim=mes+'-'+String(ult).padStart(2,'0'),hoje=mgIso(new Date());if(fim>hoje)fim=hoje;
+  var o=cmgSoma(canal,ini,fim);return o.f>0?o.p:null;
+}
 
 var COM_ARRED = [
   { de:89.01, para:90  },
@@ -5697,20 +5709,24 @@ function comThermoColor(pct){
   return '#dc2626';
 }
 
-function comCalc(v, dados){
+function comCalc(v, dados, mes){
+  var regraMg = (mes||comMesKey()) >= COM_MC_DESDE;
   var cd = v.canais.map(function(cn){
     var d   = dados[cn] || {vend:0,meta:0};
     var pct = d.meta>0 ? d.vend/d.meta*100 : 0;
+    var mg  = regraMg ? comMargemMes(cn, mes||comMesKey()) : null;
+    var base= comBonBase(comPctBonus(pct));
+    var bloq= regraMg && mg!=null && mg<COM_MC_MIN;
     return {
       canal:cn, meta:d.meta, vend:d.vend, pct:pct,
-      base: comBonBase(comPctBonus(pct)),
+      base: bloq?0:base, baseCheia: base, bloq: bloq, mg: mg, regraMg: regraMg,
       pctEf: comPctBonus(pct),
       arred: comPctBonus(pct)!==pct,
-      extra: 0
+      extra: (regraMg && mg!=null && mg>=COM_MC_EXTRA && comPctBonus(pct)>=100) ? COM_MC_EXTRA_VAL : 0
     };
   });
-  // Bônus equilíbrio: 2+ canais batendo 100%+ (sem exigir CMV)
-  var ok  = cd.filter(function(c){ return c.pctEf>=100; }).length;
+  // Bônus equilíbrio: 2+ canais batendo 100%+ (canal com margem abaixo do mínimo não conta)
+  var ok  = cd.filter(function(c){ return c.pctEf>=100 && !c.bloq; }).length;
   var bonEq = ok>=v.eqMin ? 500 : 0;
   var total = cd.reduce(function(s,c){ return s+c.base+c.extra; },0) + bonEq;
   return {cd:cd, bonEq:bonEq, ok:ok, total:total};
@@ -5728,9 +5744,13 @@ function renderComissao(){
   var ehAtual = mes === comMesKey();
 
   var dados = comGetDados();
+  if(mes>=COM_MC_DESDE && (typeof _mgData==='undefined'||!_mgData) && !renderComissao._mg){
+    renderComissao._mg=1;
+    mgCarregar().then(function(){renderComissao._mg=0;renderComissao();}).catch(function(){renderComissao._mg=0;});
+  }
 
   var out = comVendedores(mes).map(function(v){
-    var res = comCalc(v, dados);
+    var res = comCalc(v, dados, mes);
 
     var chHtml = res.cd.map(function(c){
       var pct    = c.pct;
@@ -5757,8 +5777,12 @@ function renderComissao(){
         +'<div style="font-size:.9rem;font-weight:900;color:var(--tx)">'+comR(c.vend)+'</div>'
         +'<div style="font-size:.65rem;color:var(--mu);margin-bottom:2px">Meta: '+comR(c.meta)+'</div>'
         +thermoHtml
+        +(c.regraMg?'<div style="font-size:.66rem;font-weight:800;color:var(--mu);margin:2px 0 3px">Margem Ge: '
+            +(c.mg==null?'<span>sem dados</span>':'<span class="'+mgCls(c.mg)+'" style="font-weight:900">'+mgPctTxt(c.mg)+'</span>')+'</div>':'')
         +'<div class="cv2-bonuses">'
-          +'<span class="'+baseClass+'">'+baseTxt+'</span>'
+          +(c.bloq?'<span class="cv2-badge cv2-badge-zero" title="Bônus de '+comR(c.baseCheia)+' bloqueado: margem abaixo de '+COM_MC_MIN_TXT+'">🔒 Base '+comR(0)+' · margem &lt; '+COM_MC_MIN_TXT+'</span>'
+                  :'<span class="'+baseClass+'">'+baseTxt+'</span>')
+          +(c.extra>0?'<span class="cv2-badge cv2-badge-base">+ '+comR(c.extra)+' margem ≥ '+COM_MC_EXTRA_TXT+'</span>':'')
         +'</div>'
       +'</div>';
     }).join('');
@@ -5803,12 +5827,13 @@ function renderComissao(){
             +'<span class="cv2-mc-val">+ '+comR(COM_MC_EXTRA_VAL)+' *</span>'
           +'</div>'
           +'<div class="cv2-mc-nota">* desde que o canal bata <b>100% da meta de vendas</b>.<br>'
-            +'Valor informativo: o painel não recebe os dados de margem, então o total abaixo não aplica esta regra.</div>'
+            +(mes>=COM_MC_DESDE?'Aplicado automaticamente por canal com a margem do Ge do mês (%Venda; Enviado, Pronto para envio, Envio agendado e Entregue; sem custo faltante). Canal abaixo do mínimo também não conta para o Equilíbrio.'
+                               :'Regra aplicada a partir de dezembro/2026; este mês não usa a margem.')+'</div>'
         +'</div>'
         +'<div class="cv2-grand">'
           +'<div>'
             +'<div style="font-size:.75rem;font-weight:800;color:var(--tx)">💰 Total Comissão</div>'
-            +'<div style="font-size:.62rem;color:var(--mu)">Base + Equilíbrio</div>'
+            +'<div style="font-size:.62rem;color:var(--mu)">Base + Margem + Equilíbrio</div>'
           +'</div>'
           +'<div style="font-size:1.15rem;font-weight:900;color:'+(res.total>0?'var(--gr)':'var(--mu)')+'">'+comR(res.total)+'</div>'
         +'</div>'
@@ -7212,7 +7237,7 @@ function canalAtalho(vid, dias) {
 // ══════════════════════════════════════════════════════════════
 const MG_URL='https://sanbox-dashboard.github.io/dashboard/ge_margens.json';
 const MG_CANAIS=['Mercado Livre','Casas Bahia','Magazine Luiza','Shopee','Amazon','Amazon Fulfillment'];
-const MG_MIN=11, MG_EXTRA=12.5;      // mesmas faixas da regra de comissão (MC mínima e MC do bônus extra)
+const MG_MIN=10.5, MG_EXTRA=13;      // mesmas faixas da regra de comissão (MC mínima e MC do bônus extra)
 let _mgData=null,_mgEm=0,_mgBusy=null,_mgOrd={marca:'fat',cat:'fat'};
 function mgEsc(t){return String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function mgIso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
