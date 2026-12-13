@@ -7503,6 +7503,50 @@ function renderMesMes(){
   h+=`</div>${leg('var(--mu)')}</div>`;
   wrap.innerHTML=h;
 }
+
+// ══════════════════════════════════════════════════════════════
+// MARGEM NAS ABAS DE CANAL (cards "Mês atual" e "Vendas hoje")
+// Fonte: ge_margens.json (script GE Finance Sync, de hora em hora), com os
+// filtros fixos do Davi: situação Enviado, Pronto para envio, Envio agendado e
+// Entregue; condições todas menos "Com custo faltante". Margem = %Venda do Ge
+// (margem ÷ venda sem o frete recebido — mesma conta da tela do Ge).
+// Amazon = Amazon + Amazon Fulfillment. Vendas Outlet fica fora.
+// ══════════════════════════════════════════════════════════════
+const CMG_ALVOS=[['Mercado Livre','mlProjMes','mlQtdHoje'],['Casas Bahia','vCBProjMes','vCBQtdHoje'],
+  ['Magazine Luiza','vMGProjMes','vMGQtdHoje'],['Shopee','vSHProjMes','vSHQtdHoje'],['Amazon','vAMZProjMes','vAMZQtdHoje']];
+const CMG_GE={'Amazon':['Amazon','Amazon Fulfillment']};
+function cmgSoma(canal,ini,fim){
+  const D=(_mgData&&_mgData.dias)||{},nomes=CMG_GE[canal]||[canal];let f=0,m=0;
+  for(let d=ini;d<=fim;d=mgAdd(d,1)){const x=D[d];if(!x||!x.c)continue;nomes.forEach(n=>{if(x.c[n]){f+=x.c[n][0];m+=x.c[n][1];}});}
+  return {f,m,p:f?m/f*100:null};
+}
+function cmgLinha(rot,o,parcial){
+  if(o.p==null)return `<div class="cmg" style="margin-top:5px;font-size:.72rem;line-height:1.35;color:var(--mu);font-weight:700">${rot}: ainda sem vendas enviadas no Ge</div>`;
+  return `<div class="cmg" style="margin-top:5px;font-size:.72rem;line-height:1.35;font-weight:700;color:var(--mu)">${rot}: <span class="${mgCls(o.p)}" style="font-weight:900;font-size:1.08em">${mgPctTxt(o.p)}</span> · ${mgMoeda(o.m)}${parcial?' <span style="opacity:.8">(parcial)</span>':''}</div>`;
+}
+function cmgPor(el,id,html){
+  if(!el)return;let x=document.getElementById(id);
+  if(!x){x=document.createElement('div');x.id=id;el.insertAdjacentElement('afterend',x);}
+  x.innerHTML=html;
+}
+let _cmgBusy=false;
+async function cmgRender(){
+  if(_cmgBusy)return;_cmgBusy=true;
+  try{
+    try{await mgCarregar();}catch(e){console.warn('[Margem canal] ge_margens.json indisponível',e&&e.message||e);return;}
+    const hoje=mgIso(new Date()),ini=hoje.slice(0,8)+'01';
+    const ger=new Date(_mgData.gerado_em),hh=isNaN(ger)?'':' · Ge '+ger.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+    CMG_ALVOS.forEach(([canal,idMes,idHoje])=>{
+      cmgPor(document.getElementById(idMes),idMes+'Mg',cmgLinha('Margem mês',cmgSoma(canal,ini,hoje),false).replace('</div>',hh+'</div>'));
+      cmgPor(document.getElementById(idHoje),idHoje+'Mg',cmgLinha('Margem do dia',cmgSoma(canal,hoje,hoje),true));
+    });
+  }finally{_cmgBusy=false;}
+}
+// Atualiza a margem sempre que os cards dos canais são redesenhados
+(function(){
+  const a=renderCanalKpis;renderCanalKpis=function(){const r=a.apply(this,arguments);try{cmgRender();}catch(e){}return r;};
+  const b=renderMLKpis;renderMLKpis=function(){const r=b.apply(this,arguments);try{cmgRender();}catch(e){}return r;};
+})();
 </script>
 <div id="tvBox"></div>
 <button id="tvSair" onclick="tvSair()" title="Voltar ao modo normal (Esc)">✕ Sair do Modo TV</button>
