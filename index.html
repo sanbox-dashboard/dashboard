@@ -5744,9 +5744,10 @@ function renderComissao(){
   var ehAtual = mes === comMesKey();
 
   var dados = comGetDados();
-  if(mes>=COM_MC_DESDE && (typeof _mgData==='undefined'||!_mgData) && !renderComissao._mg){
+  if(mes>=COM_MC_DESDE && ((typeof _mgData==='undefined'||!_mgData)||(!_aj&&!renderComissao._ajTent)) && !renderComissao._mg){
+    renderComissao._ajTent=1;
     renderComissao._mg=1;
-    mgCarregar().then(function(){renderComissao._mg=0;renderComissao();}).catch(function(){renderComissao._mg=0;});
+    mgCarregar().then(function(){return ajCarregar().then(ajCalcular).catch(function(){});}).then(function(){renderComissao._mg=0;renderComissao();}).catch(function(){renderComissao._mg=0;});
   }
 
   var out = comVendedores(mes).map(function(v){
@@ -7529,6 +7530,85 @@ function renderMesMes(){
   wrap.innerHTML=h;
 }
 
+
+// ══════════════════════════════════════════════════════════════
+// AJUSTES DA MARGEM: rebate de frete estimado da Amazon + verbas aplicadas
+// (regras do Davi, 13/12/2026). Somados à margem em R$ do Ge, sem mudar a base.
+//  • Rebate Amazon: planilha "Regras_frete_fixo_Amazon" (SKU × UF, início/fim,
+//    fim vale até o final do dia). Entra em todo pedido Amazon (fora FBA) com
+//    frete recebido = 0, dentro do período do SKU, × unidades.
+//  • Verbas: aba "Aplicações de Verba" (planilha Verbas). Verba por unidade ×
+//    unidades vendidas no canal (canal vazio = todos), da data da aplicação até
+//    a data de encerramento, respeitando a quantidade da aplicação.
+//  Pedidos contados: situação válida do dashboard (sem cancelado, aberto ou
+//  dados incompletos) — equivale ao filtro do Ge (Enviado, Pronto para envio,
+//  Envio agendado, Entregue).
+// ══════════════════════════════════════════════════════════════
+const AJ_REBATE_ID='1JW5DeVCJKEYQzGOcdHDplFMvjr_dI3JdtKCmUoFWj6g';
+const AJ_VERBA_ID='1qXc13_1Om1doX5exy6TCvAJxoRgELjxoTyd-mi_Hf8I';
+const AJ_DESDE='2026-12-01';
+const AJ_CANAL={'meli':'Mercado Livre','mercado livre':'Mercado Livre','ml':'Mercado Livre','amazon':'Amazon','casas bahia':'Casas Bahia','via varejo':'Casas Bahia','magalu':'Magazine Luiza','magazine luiza':'Magazine Luiza','shopee':'Shopee','carrefour':'Carrefour','tiktok':'TikTok Shop','tiktok shop':'TikTok Shop'};
+let _ajRegras=null,_ajVerbas=null,_ajEm=0,_ajBusy=null,_aj=null,_ajChave='';
+function ajNum(x){x=String(x==null?'':x).replace(/R\$/g,'').replace(/\s/g,'');if(!x)return 0;if(x.indexOf(',')>=0)x=x.replace(/\./g,'').replace(',','.');const v=parseFloat(x);return isNaN(v)?0:v;}
+function ajDataBR(x){const p=String(x||'').trim().split('/');return p.length===3?p[2]+'-'+p[1].padStart(2,'0')+'-'+p[0].padStart(2,'0'):'';}
+async function ajCarregar(){
+  if(_ajRegras&&Date.now()-_ajEm<10*60*1000)return;
+  if(_ajBusy)return _ajBusy;
+  _ajBusy=(async()=>{
+    try{
+      const[rg,vb]=await Promise.all([
+        fetchSheet(AJ_REBATE_ID,'A:G','Regras frete fixo Amazon'),
+        fetchSheet(AJ_VERBA_ID,'A:M','Aplicações de Verba')]);
+      _ajRegras=(rg||[]).slice(1).filter(r=>r&&r[0]&&r[5]&&r[6]).map(r=>({sku:String(r[0]).trim().toUpperCase(),
+        uf:{SP:ajNum(r[1]),MG:ajNum(r[2]),ES:ajNum(r[3]),RJ:ajNum(r[4])},ini:ajDataBR(r[5]),fim:ajDataBR(r[6])})).filter(r=>r.ini&&r.fim);
+      _ajVerbas=(vb||[]).slice(1).filter(r=>r&&r[0]&&r[5]).map(r=>{const c=String(r[4]||'').trim().toLowerCase();return{
+        id:String(r[1]||''),canal:c?(AJ_CANAL[c]||String(r[4]).trim()):'',sku:String(r[5]).trim().toUpperCase(),
+        qtd:ajNum(r[7]),ini:ajDataBR(r[0]),fim:ajDataBR(r[9]),vu:ajNum(r[12])};}).filter(v=>v.ini&&v.vu>0&&v.qtd>0);
+      _ajEm=Date.now();_aj=null;
+    }finally{_ajBusy=null;}
+  })();
+  return _ajBusy;
+}
+// Calcula {canal:{AAAA-MM-DD:{reb, verba}}} a partir dos pedidos do Kondado já carregados
+function ajCalcular(){
+  if(!_cache||!_cache.pRows||!_ajRegras)return null;
+  const chave=_cache.pRows.length+'|'+_ajEm;if(_aj&&_ajChave===chave)return _aj;
+  const P=_cache.pRows,IT=_cache.iRows||[],itens={};
+  for(let i=1;i<IT.length;i++){const r=IT[i];const id=String(r[I.ID]||'').trim();if(!id)continue;(itens[id]||(itens[id]=[])).push([String(r[1]||'').trim().toUpperCase(),parseFloat(String(r[I.QTD]||'0').replace(',','.'))||1]);}
+  const ped=[],vistos={};
+  for(let i=1;i<P.length;i++){
+    const r=P[i],id=String(r[C.ID]||'').trim();if(!id||vistos[id])continue;
+    const p=String(r[C.DATA]||'').split('/');if(p.length<3)continue;
+    const dia=p[2]+'-'+p[0].padStart(2,'0')+'-'+p[1].padStart(2,'0');if(dia<AJ_DESDE)continue;
+    const cn=canal(r[C.ENOME],r[C.ENUM]),sit=String(r[C.SIT]||'').toLowerCase().trim();
+    if(!(cn==='Mercado Livre'?VALIDAS_ML:VALIDAS).has(sit)||sit==='em aberto')continue;
+    vistos[id]=1;ped.push({id,dia,cn,uf:String(r[C.ESTADO]||'').trim().toUpperCase(),
+      fbaa:/full/i.test(String(r[C.DEPOSITO]||'')),frete:parseFloat(String(r[C.FRETE]||'0').replace(',','.'))||0,it:itens[id]||[]});
+  }
+  ped.sort((a,b)=>a.dia<b.dia?-1:a.dia>b.dia?1:0);
+  const out={},add=(c,d,k,v)=>{const o=(out[c]||(out[c]={}));const x=(o[d]||(o[d]={reb:0,verba:0}));x[k]+=v;};
+  const usado=_ajVerbas.map(()=>0);
+  ped.forEach(o=>{
+    o.it.forEach(([sku,q])=>{
+      // rebate Amazon (frete recebido = 0, fora FBA)
+      if(o.cn==='Amazon'&&!o.fbaa&&o.frete===0){
+        let v=0;_ajRegras.forEach(g=>{if(g.sku===sku&&g.ini<=o.dia&&o.dia<=g.fim&&g.uf[o.uf])v=g.uf[o.uf];});
+        if(v)add(o.cn,o.dia,'reb',v*q);
+      }
+      // verbas
+      _ajVerbas.forEach((vb,k)=>{
+        if(vb.sku!==sku||(vb.canal&&vb.canal!==o.cn)||o.dia<vb.ini||(vb.fim&&o.dia>vb.fim))return;
+        const u=Math.min(q,vb.qtd-usado[k]);if(u<=0)return;usado[k]+=u;add(o.cn,o.dia,'verba',vb.vu*u);
+      });
+    });
+  });
+  _aj=out;_ajChave=chave;return out;
+}
+function ajSoma(canal,ini,fim){
+  const A=_aj&&_aj[canal];let reb=0,verba=0;if(!A)return{reb,verba};
+  Object.keys(A).forEach(d=>{if(d>=ini&&d<=fim){reb+=A[d].reb;verba+=A[d].verba;}});return{reb,verba};
+}
+
 // ══════════════════════════════════════════════════════════════
 // MARGEM NAS ABAS DE CANAL (cards "Mês atual" e "Vendas hoje")
 // Fonte: ge_margens.json (script GE Finance Sync, de hora em hora), com os
@@ -7543,11 +7623,14 @@ const CMG_GE={'Amazon':['Amazon','Amazon Fulfillment']};
 function cmgSoma(canal,ini,fim){
   const D=(_mgData&&_mgData.dias)||{},nomes=CMG_GE[canal]||[canal];let f=0,m=0;
   for(let d=ini;d<=fim;d=mgAdd(d,1)){const x=D[d];if(!x||!x.c)continue;nomes.forEach(n=>{if(x.c[n]){f+=x.c[n][0];m+=x.c[n][1];}});}
-  return {f,m,p:f?m/f*100:null};
+  const mGe=m,aj=ajSoma(canal,ini,fim);m+=aj.reb+aj.verba;
+  return {f,m,p:f?m/f*100:null,pGe:f?mGe/f*100:null,reb:aj.reb,verba:aj.verba};
 }
 function cmgLinha(rot,o,parcial){
   if(o.p==null)return `<div class="cmg" style="margin-top:5px;font-size:.72rem;line-height:1.35;color:var(--mu);font-weight:700">${rot}: ainda sem vendas enviadas no Ge</div>`;
-  return `<div class="cmg" style="margin-top:5px;font-size:.72rem;line-height:1.35;font-weight:700;color:var(--mu)">${rot}: <span class="${mgCls(o.p)}" style="font-weight:900;font-size:1.08em">${mgPctTxt(o.p)}</span> · ${mgMoeda(o.m)}${parcial?' <span style="opacity:.8">(parcial)</span>':''}</div>`;
+  const aj=[];if(o.reb>0.5)aj.push('rebate '+mgMoeda(o.reb));if(o.verba>0.5)aj.push('verba '+mgMoeda(o.verba));
+  return `<div class="cmg" style="margin-top:5px;font-size:.72rem;line-height:1.35;font-weight:700;color:var(--mu)">${rot}: <span class="${mgCls(o.p)}" style="font-weight:900;font-size:1.08em">${mgPctTxt(o.p)}</span> · ${mgMoeda(o.m)}${parcial?' <span style="opacity:.8">(parcial)</span>':''}`
+    +(aj.length?`<div style="font-size:.92em;opacity:.9">Ge ${mgPctTxt(o.pGe)} + ${aj.join(' + ')}</div>`:'')+`</div>`;
 }
 function cmgPor(el,id,html){
   if(!el)return;let x=document.getElementById(id);
@@ -7556,16 +7639,17 @@ function cmgPor(el,id,html){
 }
 let _cmgBusy=false;
 async function cmgRender(){
-  if(_cmgBusy)return;_cmgBusy=true;
+  if(_cmgBusy){cmgRender._de_novo=1;return;}_cmgBusy=true;
   try{
     try{await mgCarregar();}catch(e){console.warn('[Margem canal] ge_margens.json indisponível',e&&e.message||e);return;}
+    try{await ajCarregar();ajCalcular();}catch(e){console.warn('[Margem canal] rebate/verba indisponível',e&&e.message||e);}
     const hoje=mgIso(new Date()),ini=hoje.slice(0,8)+'01';
     const ger=new Date(_mgData.gerado_em),hh=isNaN(ger)?'':' · Ge '+ger.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
     CMG_ALVOS.forEach(([canal,idMes,idHoje])=>{
       cmgPor(document.getElementById(idMes),idMes+'Mg',cmgLinha('Margem mês',cmgSoma(canal,ini,hoje),false).replace('</div>',hh+'</div>'));
       cmgPor(document.getElementById(idHoje),idHoje+'Mg',cmgLinha('Margem do dia',cmgSoma(canal,hoje,hoje),true));
     });
-  }finally{_cmgBusy=false;}
+  }finally{_cmgBusy=false;if(cmgRender._de_novo){cmgRender._de_novo=0;setTimeout(cmgRender,0);}}
 }
 // Atualiza a margem sempre que os cards dos canais são redesenhados
 (function(){
