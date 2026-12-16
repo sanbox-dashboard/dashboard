@@ -2,13 +2,13 @@
 // planilha "Pedidos Fluxo de Caixa" (aba tinyerp_pedidos_detalhes).
 // A planilha do Kondado continua sendo a fonte principal do dashboard; ela só
 // atualiza a situação dos pedidos dos últimos 3 dias, e este arquivo corrige a
-// situação dos 30 dias anteriores. Usado SOMENTE para situação.
+// situação dos 60 dias anteriores (D-63 a D-3). Usado SOMENTE para situação.
 //   coluna B = situação (código) · C = número do pedido · D = data · K = número do pedido no e-commerce
 const fs = require('fs');
 const KEY = 'AIzaSyCpFaibN_ct8r2ywjIlKByvZkxok5ytqXI';
 const SHEET = '178VTXiUXmzqKjt3PHEwr0iJmC4Y1C79TeeJ1v7JZnFA';
 const ABA = 'tinyerp_pedidos_detalhes';
-const DIAS_RECENTES = 3, DIAS_JANELA = 30;
+const DIAS_RECENTES = 3, DIAS_JANELA = 60;
 const CODIGOS = {'0':'Em aberto','1':'Faturado','2':'Cancelado','3':'Aprovado','4':'Preparando envio',
   '5':'Enviado','6':'Entregue','7':'Pronto para envio','8':'Dados incompletos','9':'Nao entregue'};
 
