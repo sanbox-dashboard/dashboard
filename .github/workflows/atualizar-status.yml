@@ -1,9 +1,9 @@
 name: Atualizar Status dos Pedidos
 
-# Uma vez por dia, 06:00 de Brasília (09:00 UTC).
+# Desde 18/12/2026 a rotina diária roda no Apps Script (projeto "GE Finance Sync - Sanbox",
+# função sincronizarStatusPedidos, todo dia 06:00 de Brasília), que cumpre o horário.
+# Aqui fica só o disparo manual, como reserva.
 on:
-  schedule:
-    - cron: '0 9 * * *'
   workflow_dispatch:
 
 permissions:
