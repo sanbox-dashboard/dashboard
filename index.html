@@ -325,6 +325,8 @@ tfoot td:first-child{text-align:left;}
   [id^="vMG"] > div[style*="grid-template-columns:repeat(4"],
   [id^="vSH"] > div[style*="grid-template-columns:repeat(4"],
   [id^="vAMZ"] > div[style*="grid-template-columns:repeat(4"],
+  [id^="vCF"] > div[style*="grid-template-columns:repeat(4"],
+  [id^="vTK"] > div[style*="grid-template-columns:repeat(4"],
   [id^="vML"] > div[style*="grid-template-columns:repeat(5"] {
     grid-template-columns: 1fr 1fr !important;
   }
@@ -804,6 +806,8 @@ body:not(.tv-on) #tvSair{display:none;}
     <button class="tab"     onclick="aba('vMG',this)">🟣 Magazine Luiza</button>
     <button class="tab"     onclick="aba('vSH',this)">🟠 Shopee</button>
     <button class="tab"     onclick="aba('vAMZ',this)">🟤 Amazon</button>
+    <button class="tab"     onclick="aba('vCF',this)">🔷 Carrefour</button>
+    <button class="tab"     onclick="aba('vTK',this)">⚫ TikTok Shop</button>
     <button class="tab"     onclick="aba('vComissao',this);renderComissao()">💰 Comissões</button>
     <button class="tab"     onclick="aba('vFrete',this);renderFrete()">🚚 Frete</button>
   </div>
@@ -1498,6 +1502,98 @@ body:not(.tv-on) #tvSair{display:none;}
         <div class="tscroll"><div id="vAMZTop5Wrap"><div class="lt" style="padding:16px;text-align:center">Carregando...</div></div></div>
       </div>
     </div><!-- /vAMZ -->
+    <div class="panel" id="vCF">
+      <div class="canal-kpis-grid">
+        <div class="kpi" style="--kc:#1E5BC6"><div class="kl">Dia A (raiz)</div><div class="kv" id="vCFFatA" style="font-size:1.6rem">R$ --</div><div class="ks" id="vCFQtdA">--</div></div>
+        <div class="kpi" style="--kc:#1E5BC6"><div class="kl">Dia B (comparação)</div><div class="kv" id="vCFFatB" style="font-size:1.6rem">R$ --</div><div class="ks" id="vCFQtdB">--</div></div>
+        <div class="kpi" style="--kc:#1E5BC6"><div class="kl">Mês Atual</div><div class="kv" id="vCFFatMes" style="font-size:1.6rem">R$ --</div><div class="ks" id="vCFProjMes">--</div></div>
+        <div class="kpi" style="--kc:#1E5BC6"><div class="kl">Vendas Hoje</div><div class="kv" id="vCFFatHoje" style="font-size:1.6rem">R$ --</div><div class="ks" id="vCFQtdHoje">--</div></div>
+      </div>
+      <div class="card">
+        <div class="atitle" style="flex-wrap:wrap;gap:10px;">
+          <div class="atit"><div class="pdot"></div><span id="vCFCompTit">Comparativo — Top 5 mês anterior + Top 10 mês atual</span></div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="flbl">Dia A:</span>
+            <input type="date" id="vCFDiaA" style="border:1px solid var(--bd);border-radius:6px;padding:3px 7px;font:.65rem 'Nunito';">
+            <span class="flbl">vs Dia B:</span>
+            <input type="date" id="vCFDiaB" style="border:1px solid var(--bd);border-radius:6px;padding:3px 7px;font:.65rem 'Nunito';">
+            <button class="faply" onclick="aplicarCanalComp('Carrefour','vCF')">Aplicar</button>
+            <button class="faply" style="background:var(--bg);color:var(--tx);border:1px solid var(--bd)" onclick="canalAtalho('vCF',7)">7d</button>
+            <button class="faply" style="background:var(--bg);color:var(--tx);border:1px solid var(--bd)" onclick="canalAtalho('vCF',30)">30d</button>
+            <div style="width:1px;height:20px;background:var(--bd);margin:0 2px;"></div>
+            <button class="abtn on"  id="vCFFAll" onclick="setCanalFilt('Carrefour','vCF','all',this)"  style="background:#1E5BC6;border-color:#1E5BC6;color:#fff">Todos</button>
+            <button class="abtn"     id="vCFFUp"  onclick="setCanalFilt('Carrefour','vCF','up',this)">▲ Subiram</button>
+            <button class="abtn"     id="vCFFDn"  onclick="setCanalFilt('Carrefour','vCF','dn',this)">▼ Caíram</button>
+            <button class="abtn" title="Descarta os SKUs fixados e volta ao Top automático" onclick="compUndoAll('vCF')">↺ Lista auto</button>
+          </div>
+        </div>
+        <datalist id="vCFSkuList"></datalist>
+        <div class="tscroll" style="overflow-x:auto"><div id="vCFCompWrap" style="min-width:1180px"><div class="lt" style="padding:20px;text-align:center">Carregando...</div></div></div>
+      </div>
+      <div class="card">
+        <div class="atitle" style="flex-wrap:wrap;gap:10px;">
+          <div class="atit"><div class="pdot"></div><span id="vCFListaTit">Todos Produtos</span></div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="flbl">De:</span>
+            <input type="date" id="vCFDiaLIni" style="border:1px solid var(--bd);border-radius:6px;padding:3px 7px;font:.65rem 'Nunito';">
+            <span class="flbl">até:</span>
+            <input type="date" id="vCFDiaLFim" style="border:1px solid var(--bd);border-radius:6px;padding:3px 7px;font:.65rem 'Nunito';">
+            <button class="faply" onclick="aplicarCanalLista('Carrefour','vCF')">Aplicar</button>
+          </div>
+        </div>
+        <div class="tscroll"><div id="vCFListaWrap"><div class="lt" style="padding:20px;text-align:center">Carregando...</div></div></div>
+      </div>
+      <div class="card">
+        <div class="atitle"><div class="atit"><div class="pdot"></div><span id="vCFTop5Tit">Top 5 Mês Anterior vs Projeção</span></div></div>
+        <div class="tscroll"><div id="vCFTop5Wrap"><div class="lt" style="padding:16px;text-align:center">Carregando...</div></div></div>
+      </div>
+    </div><!-- /vCF -->
+    <div class="panel" id="vTK">
+      <div class="canal-kpis-grid">
+        <div class="kpi" style="--kc:#111111"><div class="kl">Dia A (raiz)</div><div class="kv" id="vTKFatA" style="font-size:1.6rem">R$ --</div><div class="ks" id="vTKQtdA">--</div></div>
+        <div class="kpi" style="--kc:#111111"><div class="kl">Dia B (comparação)</div><div class="kv" id="vTKFatB" style="font-size:1.6rem">R$ --</div><div class="ks" id="vTKQtdB">--</div></div>
+        <div class="kpi" style="--kc:#111111"><div class="kl">Mês Atual</div><div class="kv" id="vTKFatMes" style="font-size:1.6rem">R$ --</div><div class="ks" id="vTKProjMes">--</div></div>
+        <div class="kpi" style="--kc:#111111"><div class="kl">Vendas Hoje</div><div class="kv" id="vTKFatHoje" style="font-size:1.6rem">R$ --</div><div class="ks" id="vTKQtdHoje">--</div></div>
+      </div>
+      <div class="card">
+        <div class="atitle" style="flex-wrap:wrap;gap:10px;">
+          <div class="atit"><div class="pdot"></div><span id="vTKCompTit">Comparativo — Top 5 mês anterior + Top 10 mês atual</span></div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="flbl">Dia A:</span>
+            <input type="date" id="vTKDiaA" style="border:1px solid var(--bd);border-radius:6px;padding:3px 7px;font:.65rem 'Nunito';">
+            <span class="flbl">vs Dia B:</span>
+            <input type="date" id="vTKDiaB" style="border:1px solid var(--bd);border-radius:6px;padding:3px 7px;font:.65rem 'Nunito';">
+            <button class="faply" onclick="aplicarCanalComp('TikTok Shop','vTK')">Aplicar</button>
+            <button class="faply" style="background:var(--bg);color:var(--tx);border:1px solid var(--bd)" onclick="canalAtalho('vTK',7)">7d</button>
+            <button class="faply" style="background:var(--bg);color:var(--tx);border:1px solid var(--bd)" onclick="canalAtalho('vTK',30)">30d</button>
+            <div style="width:1px;height:20px;background:var(--bd);margin:0 2px;"></div>
+            <button class="abtn on"  id="vTKFAll" onclick="setCanalFilt('TikTok Shop','vTK','all',this)"  style="background:#111111;border-color:#111111;color:#fff">Todos</button>
+            <button class="abtn"     id="vTKFUp"  onclick="setCanalFilt('TikTok Shop','vTK','up',this)">▲ Subiram</button>
+            <button class="abtn"     id="vTKFDn"  onclick="setCanalFilt('TikTok Shop','vTK','dn',this)">▼ Caíram</button>
+            <button class="abtn" title="Descarta os SKUs fixados e volta ao Top automático" onclick="compUndoAll('vTK')">↺ Lista auto</button>
+          </div>
+        </div>
+        <datalist id="vTKSkuList"></datalist>
+        <div class="tscroll" style="overflow-x:auto"><div id="vTKCompWrap" style="min-width:1180px"><div class="lt" style="padding:20px;text-align:center">Carregando...</div></div></div>
+      </div>
+      <div class="card">
+        <div class="atitle" style="flex-wrap:wrap;gap:10px;">
+          <div class="atit"><div class="pdot"></div><span id="vTKListaTit">Todos Produtos</span></div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="flbl">De:</span>
+            <input type="date" id="vTKDiaLIni" style="border:1px solid var(--bd);border-radius:6px;padding:3px 7px;font:.65rem 'Nunito';">
+            <span class="flbl">até:</span>
+            <input type="date" id="vTKDiaLFim" style="border:1px solid var(--bd);border-radius:6px;padding:3px 7px;font:.65rem 'Nunito';">
+            <button class="faply" onclick="aplicarCanalLista('TikTok Shop','vTK')">Aplicar</button>
+          </div>
+        </div>
+        <div class="tscroll"><div id="vTKListaWrap"><div class="lt" style="padding:20px;text-align:center">Carregando...</div></div></div>
+      </div>
+      <div class="card">
+        <div class="atitle"><div class="atit"><div class="pdot"></div><span id="vTKTop5Tit">Top 5 Mês Anterior vs Projeção</span></div></div>
+        <div class="tscroll"><div id="vTKTop5Wrap"><div class="lt" style="padding:16px;text-align:center">Carregando...</div></div></div>
+      </div>
+    </div><!-- /vTK -->
     <!-- ══ CANCELAMENTOS POR MÊS × CANAL ═══════════════════════ -->
 
 
@@ -1704,7 +1800,7 @@ const HIST_URL='https://raw.githubusercontent.com/sanbox-dashboard/dashboard/mai
 let _histData=null;   // conteúdo do historico.json
 let _mesSelKey='';    // mês escolhido no dropdown, formato "M/YYYY" ('' = mês corrente ao vivo)
 const _canalCache={'Casas Bahia':null,'Magazine Luiza':null,'Shopee':null,'Amazon':null};
-const _canalVidMap={'vCB':'Casas Bahia','vMG':'Magazine Luiza','vSH':'Shopee','vAMZ':'Amazon','vML':'Mercado Livre'};
+const _canalVidMap={'vCB':'Casas Bahia','vMG':'Magazine Luiza','vSH':'Shopee','vAMZ':'Amazon','vML':'Mercado Livre','vCF':'Carrefour','vTK':'TikTok Shop'};
 const SKUS_EXCLUIR_PROJ=new Set(['TI287','TI287-1','TI287-2','TI287-3','TI287-4','TI287-5','TI287-6','TI1287','TI733-3','TI733-4','TI733-5']);
 // SKUs de desmembramento de kit (pedido desmembrado = não contar no frete)
 const SKUS_KIT_DESM=new Set(['TI733','TI733-1','TI733-2','TI733-3','TI287','TI287-1','TI287-2','TI287-3','TI287-4','TI287-5']);
@@ -3332,6 +3428,8 @@ function aba(id,btn){
   if(id==='vMG')loadCanal('Magazine Luiza','vMG');
   if(id==='vSH')loadCanal('Shopee','vSH');
   if(id==='vAMZ')loadCanal('Amazon','vAMZ');
+  if(id==='vCF')loadCanal('Carrefour','vCF');
+  if(id==='vTK')loadCanal('TikTok Shop','vTK');
 }
 
 // ── LOAD PRINCIPAL ───────────────────────────────────────────
@@ -4225,6 +4323,8 @@ function isCanal(eNome, eNum, canalNome){
   if(c==='shopee')          return n.includes('shopee');
   if(c==='amazon fulfillment') return n.includes('amazon fulfillment');
   if(c==='amazon')          return n.includes('amazon'); // inclui fulfillment
+  if(c==='carrefour')       return n.includes('carrefour');
+  if(c==='tiktok shop')     return n.includes('tiktok')||n.includes('tik tok');
   return false;
 }
 
@@ -7618,7 +7718,7 @@ function ajSoma(canal,ini,fim){
 // Amazon = Amazon + Amazon Fulfillment. Vendas Outlet fica fora.
 // ══════════════════════════════════════════════════════════════
 const CMG_ALVOS=[['Mercado Livre','mlProjMes','mlQtdHoje'],['Casas Bahia','vCBProjMes','vCBQtdHoje'],
-  ['Magazine Luiza','vMGProjMes','vMGQtdHoje'],['Shopee','vSHProjMes','vSHQtdHoje'],['Amazon','vAMZProjMes','vAMZQtdHoje']];
+  ['Magazine Luiza','vMGProjMes','vMGQtdHoje'],['Shopee','vSHProjMes','vSHQtdHoje'],['Amazon','vAMZProjMes','vAMZQtdHoje'],['Carrefour','vCFProjMes','vCFQtdHoje'],['TikTok Shop','vTKProjMes','vTKQtdHoje']];
 const CMG_GE={'Amazon':['Amazon','Amazon Fulfillment']};
 function cmgSoma(canal,ini,fim){
   const D=(_mgData&&_mgData.dias)||{},nomes=CMG_GE[canal]||[canal];let f=0,m=0;
