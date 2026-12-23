@@ -1,44 +1,44 @@
 {
-  "gerado_em": "2026-12-23T01:00:54.027Z",
-  "gerado_em_br": "22/12/2026, 22:00:54",
-  "dia_referencia": "22/12/2026",
-  "dia_ontem": "21/12/2026",
+  "gerado_em": "2026-12-23T08:18:36.264Z",
+  "gerado_em_br": "23/12/2026, 05:18:36",
+  "dia_referencia": "23/12/2026",
+  "dia_ontem": "22/12/2026",
   "resumo_dia": {
-    "faturamento": 9246569,
-    "pedidos": 126,
-    "ticket_medio": 73385.47,
+    "faturamento": 369339,
+    "pedidos": 6,
+    "ticket_medio": 61556.5,
     "meta_total": 228352,
-    "pct_meta": 4049.3,
+    "pct_meta": 161.7,
     "por_canal": {
       "Mercado Livre": {
-        "faturamento": 2335059,
-        "pedidos": 76,
+        "faturamento": 29368,
+        "pedidos": 2,
         "meta": 99517,
-        "pct_meta": 2346.4
+        "pct_meta": 29.5
       },
       "Casas Bahia": {
-        "faturamento": 515162,
-        "pedidos": 5,
+        "faturamento": 0,
+        "pedidos": 0,
         "meta": 17214,
-        "pct_meta": 2992.7
+        "pct_meta": 0
       },
       "Magazine Luiza": {
-        "faturamento": 1451446,
-        "pedidos": 8,
+        "faturamento": 104151,
+        "pedidos": 1,
         "meta": 18828,
-        "pct_meta": 7709
+        "pct_meta": 553.2
       },
       "Shopee": {
-        "faturamento": 1899488,
-        "pedidos": 16,
+        "faturamento": 92617,
+        "pedidos": 2,
         "meta": 25552,
-        "pct_meta": 7433.8
+        "pct_meta": 362.5
       },
       "Amazon": {
-        "faturamento": 2977762,
-        "pedidos": 19,
+        "faturamento": 143203,
+        "pedidos": 1,
         "meta": 72621,
-        "pct_meta": 4100.4
+        "pct_meta": 197.2
       },
       "Amazon Fulfillment": {
         "faturamento": 0,
@@ -47,50 +47,50 @@
         "pct_meta": null
       },
       "Carrefour": {
-        "faturamento": 63568,
-        "pedidos": 1,
+        "faturamento": 0,
+        "pedidos": 0,
         "meta": 0,
         "pct_meta": null
       },
       "TikTok Shop": {
-        "faturamento": 4084,
-        "pedidos": 1,
+        "faturamento": 0,
+        "pedidos": 0,
         "meta": 0,
         "pct_meta": null
       }
     }
   },
   "ontem": {
-    "faturamento": 9899662,
-    "pedidos": 161
+    "faturamento": 10564978,
+    "pedidos": 146
   },
   "resumo_mes": {
     "mes": "12/2026",
-    "faturamento": 326739125,
-    "pedidos": 4757,
+    "faturamento": 328426873,
+    "pedidos": 4783,
     "meta_mensal": 8490000,
-    "pct_meta": 3848.5,
-    "projecao_final": 440387516.3,
+    "pct_meta": 3868.4,
+    "projecao_final": 442662307.09,
     "por_canal": {
       "Mercado Livre": {
-        "faturamento": 101853565,
-        "pedidos": 2340
+        "faturamento": 102074733,
+        "pedidos": 2349
       },
       "Casas Bahia": {
-        "faturamento": 34335541,
-        "pedidos": 248
+        "faturamento": 34753933,
+        "pedidos": 251
       },
       "Magazine Luiza": {
-        "faturamento": 40520439,
-        "pedidos": 316
+        "faturamento": 40624590,
+        "pedidos": 317
       },
       "Shopee": {
-        "faturamento": 93322702,
-        "pedidos": 1042
+        "faturamento": 93616984,
+        "pedidos": 1047
       },
       "Amazon": {
-        "faturamento": 54930605,
-        "pedidos": 783
+        "faturamento": 55580360,
+        "pedidos": 791
       },
       "Amazon Fulfillment": {
         "faturamento": 0,
@@ -110,12 +110,12 @@
     {
       "sku": "TI1571",
       "desc": "Fogao a Gas Mueller MFI5BC 5 Bocas Preto Fosco Mesa Esmaltado - Bivolt",
-      "qtd": 919,
-      "fat": 10996411,
+      "qtd": 910,
+      "fat": 11133429,
       "canais": {
-        "Shopee": 120,
-        "Amazon": 161,
         "Casas Bahia": 51,
+        "Shopee": 120,
+        "Amazon": 152,
         "Mercado Livre": 571,
         "Magazine Luiza": 10,
         "Outros": 6
@@ -124,12 +124,12 @@
     {
       "sku": "TI1667",
       "desc": "Fogao a Gas Mueller MFI5BC 5 Bocas Titanio Mesa Esmaltado - Bivolt",
-      "qtd": 895,
-      "fat": 17904774,
+      "qtd": 887,
+      "fat": 17476442,
       "canais": {
-        "Mercado Livre": 248,
-        "Magazine Luiza": 13,
-        "Amazon": 440,
+        "Magazine Luiza": 14,
+        "Mercado Livre": 244,
+        "Amazon": 435,
         "Shopee": 189,
         "Casas Bahia": 4,
         "Outros": 1
@@ -138,10 +138,10 @@
     {
       "sku": "TI1881",
       "desc": "Maquina de Lavar Midea Wave Agitador 14kg  Funcao Turbo & Timer MA512W140A/WK  - 127v",
-      "qtd": 846,
-      "fat": 67648249,
+      "qtd": 830,
+      "fat": 67622665,
       "canais": {
-        "Amazon": 820,
+        "Amazon": 804,
         "Mercado Livre": 14,
         "Casas Bahia": 9,
         "Outros": 1,
@@ -151,22 +151,22 @@
     {
       "sku": "TI1690",
       "desc": "Maquina de Lavar Midea Wave Agitator Branca 13Kg Funcao Turbo-127v",
-      "qtd": 528,
-      "fat": 15093176,
+      "qtd": 450,
+      "fat": 10183773,
       "canais": {
-        "Amazon": 516,
+        "Amazon": 441,
         "Outros": 3,
-        "Mercado Livre": 3,
-        "Casas Bahia": 6
+        "Mercado Livre": 2,
+        "Casas Bahia": 4
       }
     },
     {
       "sku": "TI1562",
       "desc": "Fogao a Gas Mueller 5 bocas Decorato Vetro Inox Sem Timer - Bivolt",
-      "qtd": 393,
-      "fat": 14780298,
+      "qtd": 390,
+      "fat": 14775909,
       "canais": {
-        "Amazon": 133,
+        "Amazon": 130,
         "Mercado Livre": 148,
         "Magazine Luiza": 12,
         "Shopee": 72,
@@ -177,13 +177,13 @@
     {
       "sku": "TI1529",
       "desc": "Maquina De Lavar Mueller Energy Ciclo Rapido 8kg Branco-127v 127v Branco",
-      "qtd": 383,
-      "fat": 20597724,
+      "qtd": 377,
+      "fat": 20516660,
       "canais": {
-        "Mercado Livre": 106,
-        "Shopee": 20,
+        "Mercado Livre": 105,
         "Casas Bahia": 27,
-        "Amazon": 225,
+        "Shopee": 20,
+        "Amazon": 220,
         "Magazine Luiza": 2,
         "Outros": 3
       }
@@ -191,11 +191,11 @@
     {
       "sku": "TI1602",
       "desc": "Fogao a Gas Dako Magister Inox Style 4 Bocas Mesa Inox - Bivolt",
-      "qtd": 354,
-      "fat": 6127701,
+      "qtd": 351,
+      "fat": 5983514,
       "canais": {
-        "Mercado Livre": 148,
-        "Amazon": 181,
+        "Amazon": 179,
+        "Mercado Livre": 147,
         "Casas Bahia": 6,
         "Shopee": 10,
         "Magazine Luiza": 8,
@@ -206,11 +206,11 @@
       "sku": "TI1565",
       "desc": "Cooktop a Gas Mueller 5 bocas Ultra Chama Mesa Vidro Preto - Bivolt",
       "qtd": 311,
-      "fat": 4670829,
+      "fat": 4671939,
       "canais": {
-        "Mercado Livre": 161,
-        "Shopee": 109,
-        "Amazon": 17,
+        "Mercado Livre": 163,
+        "Shopee": 108,
+        "Amazon": 16,
         "Magazine Luiza": 23,
         "Casas Bahia": 1
       }
@@ -218,25 +218,25 @@
     {
       "sku": "TI1514",
       "desc": "Fogao a Gas Mueller 5 bocas Decorato Vetro Inox com Timer-Bivolt",
-      "qtd": 256,
-      "fat": 10746723,
+      "qtd": 244,
+      "fat": 10077677,
       "canais": {
         "Shopee": 13,
-        "Mercado Livre": 164,
+        "Mercado Livre": 156,
         "Casas Bahia": 8,
-        "Magazine Luiza": 27,
+        "Magazine Luiza": 26,
         "Outros": 1,
-        "Amazon": 43
+        "Amazon": 40
       }
     },
     {
       "sku": "SS002",
       "desc": "Mini System SS-002 SSOUND 330W CD/MP3 Bluetooth Radio - Bivolt",
-      "qtd": 240,
-      "fat": 6539360,
+      "qtd": 238,
+      "fat": 6249122,
       "canais": {
-        "Amazon": 78,
-        "Shopee": 84,
+        "Shopee": 85,
+        "Amazon": 75,
         "Magazine Luiza": 25,
         "Mercado Livre": 48,
         "Casas Bahia": 3,
@@ -246,10 +246,10 @@
     {
       "sku": "SS005",
       "desc": "Caixa de Som Ssound Vegas 2 Portatil Preto LED Bluetooth TWS - 700w",
-      "qtd": 207,
-      "fat": 2130395,
+      "qtd": 208,
+      "fat": 2134794,
       "canais": {
-        "Shopee": 170,
+        "Shopee": 171,
         "Mercado Livre": 25,
         "TikTok Shop": 1,
         "Magazine Luiza": 6,
@@ -257,26 +257,12 @@
       }
     },
     {
-      "sku": "TI1524",
-      "desc": "Tanquinho de Lavar Roupa Mueller Plus 4,5kg 40 Litros Branco - 127v",
-      "qtd": 184,
-      "fat": 4939386,
-      "canais": {
-        "Mercado Livre": 79,
-        "Magazine Luiza": 23,
-        "Casas Bahia": 4,
-        "Shopee": 18,
-        "Amazon": 59,
-        "Outros": 1
-      }
-    },
-    {
       "sku": "TI1581",
       "desc": "Fogao a Gas Dako Supreme Glass 4 Bocas Sem Tampa Mesa Vidro-Preto",
-      "qtd": 183,
-      "fat": 15077871,
+      "qtd": 182,
+      "fat": 15065392,
       "canais": {
-        "Mercado Livre": 38,
+        "Mercado Livre": 37,
         "Amazon": 138,
         "Casas Bahia": 4,
         "Shopee": 1,
@@ -285,14 +271,28 @@
       }
     },
     {
+      "sku": "TI1524",
+      "desc": "Tanquinho de Lavar Roupa Mueller Plus 4,5kg 40 Litros Branco - 127v",
+      "qtd": 181,
+      "fat": 4784209,
+      "canais": {
+        "Mercado Livre": 79,
+        "Magazine Luiza": 22,
+        "Casas Bahia": 4,
+        "Shopee": 18,
+        "Amazon": 57,
+        "Outros": 1
+      }
+    },
+    {
       "sku": "TI1705",
       "desc": "Forno Eletrico de Embutir Mueller 70 Litros Espellho Funcao Fryer MFE70K - 220V",
-      "qtd": 163,
-      "fat": 7522530,
+      "qtd": 159,
+      "fat": 7108554,
       "canais": {
-        "Amazon": 49,
+        "Amazon": 47,
         "Magazine Luiza": 15,
-        "Mercado Livre": 92,
+        "Mercado Livre": 90,
         "Shopee": 7
       }
     },
@@ -312,11 +312,11 @@
     {
       "sku": "TI1633",
       "desc": "Fogao a Gas Mueller Decorato 5 Bocas Inox com Mesa de Inox-Bivolt",
-      "qtd": 127,
-      "fat": 9859291,
+      "qtd": 125,
+      "fat": 9579315,
       "canais": {
         "Mercado Livre": 33,
-        "Amazon": 78,
+        "Amazon": 76,
         "Shopee": 9,
         "Casas Bahia": 4,
         "Magazine Luiza": 3
@@ -325,12 +325,12 @@
     {
       "sku": "TI1563",
       "desc": "Cooktop a Gas Mueller 5 bocas Tripla Chama Mesa de Vidro - Bivolt",
-      "qtd": 126,
-      "fat": 2652774,
+      "qtd": 124,
+      "fat": 2641094,
       "canais": {
-        "Magazine Luiza": 48,
+        "Magazine Luiza": 47,
         "Casas Bahia": 34,
-        "Amazon": 4,
+        "Amazon": 3,
         "Mercado Livre": 4,
         "Carrefour": 1,
         "Shopee": 35
@@ -352,27 +352,14 @@
     {
       "sku": "TI1758",
       "desc": "Caixa de Som  Amplificada Torre Philco PCX39000 15\"pol Funcao Fumaca TWS 3900W-Bivolt",
-      "qtd": 110,
-      "fat": 12465270,
+      "qtd": 109,
+      "fat": 12430271,
       "canais": {
         "Mercado Livre": 59,
-        "Shopee": 19,
+        "Shopee": 18,
         "Casas Bahia": 22,
         "Magazine Luiza": 7,
         "Amazon": 3
-      }
-    },
-    {
-      "sku": "TI1580",
-      "desc": "Fogao a Gas Dako Supreme Glass 4 Bocas Sem Tampa Mesa Vidro Branco-Bivolt",
-      "qtd": 104,
-      "fat": 1268271,
-      "canais": {
-        "Magazine Luiza": 30,
-        "Mercado Livre": 18,
-        "Amazon": 54,
-        "Shopee": 1,
-        "Casas Bahia": 1
       }
     },
     {
@@ -389,48 +376,48 @@
       }
     },
     {
-      "sku": "TI1603",
-      "desc": "Fogao a Gas Dako Magister Inox Style 5 Bocas Mesa Inox - Bivolt",
-      "qtd": 101,
-      "fat": 3003920,
+      "sku": "TI1580",
+      "desc": "Fogao a Gas Dako Supreme Glass 4 Bocas Sem Tampa Mesa Vidro Branco-Bivolt",
+      "qtd": 102,
+      "fat": 1243973,
       "canais": {
-        "Magazine Luiza": 3,
-        "Mercado Livre": 32,
-        "Amazon": 60,
-        "Casas Bahia": 4,
-        "Shopee": 2
+        "Magazine Luiza": 29,
+        "Mercado Livre": 18,
+        "Amazon": 53,
+        "Shopee": 1,
+        "Casas Bahia": 1
       }
     },
     {
       "sku": "TI1789",
       "desc": "Cooktop de Inducao Midea 1 Boca Portatil Painel Digital Preto - 220v",
-      "qtd": 100,
-      "fat": 281400,
+      "qtd": 95,
+      "fat": 266895,
       "canais": {
-        "Mercado Livre": 99,
+        "Mercado Livre": 94,
         "Casas Bahia": 1
       }
     },
     {
       "sku": "TI1607",
       "desc": "Fogao a Gas Dako Supreme Glass 5 Bocas Titanium Timer Digital-Bivolt",
-      "qtd": 94,
-      "fat": 1881782,
+      "qtd": 93,
+      "fat": 1862123,
       "canais": {
         "Magazine Luiza": 9,
         "Amazon": 39,
         "Casas Bahia": 13,
-        "Mercado Livre": 32,
+        "Mercado Livre": 31,
         "Shopee": 1
       }
     },
     {
       "sku": "TI1890",
       "desc": "Purificador de Agua Gelada Mueller MPE08F  Filtragem Classe A Titanio - Bivolt",
-      "qtd": 90,
-      "fat": 557052,
+      "qtd": 91,
+      "fat": 562681,
       "canais": {
-        "Mercado Livre": 69,
+        "Mercado Livre": 70,
         "Shopee": 1,
         "Casas Bahia": 1,
         "Amazon": 15,
@@ -438,23 +425,47 @@
       }
     },
     {
+      "sku": "TI1603",
+      "desc": "Fogao a Gas Dako Magister Inox Style 5 Bocas Mesa Inox - Bivolt",
+      "qtd": 85,
+      "fat": 2752126,
+      "canais": {
+        "Magazine Luiza": 3,
+        "Mercado Livre": 31,
+        "Amazon": 46,
+        "Casas Bahia": 3,
+        "Shopee": 2
+      }
+    },
+    {
       "sku": "TI1454",
       "desc": "Cervejeira Vertical Imbera CCV355 Porta de Vidro Full Black 569L-220v",
-      "qtd": 81,
-      "fat": 4103220,
+      "qtd": 78,
+      "fat": 3950523,
       "canais": {
-        "Amazon": 79,
+        "Amazon": 76,
         "Outros": 1,
         "Magazine Luiza": 1
       }
     },
     {
+      "sku": "TI1456",
+      "desc": "Expositor Vertical Imbera VR08 Porta de Vidro Full Black 244L - Bivolt",
+      "qtd": 76,
+      "fat": 10845255,
+      "canais": {
+        "Amazon": 49,
+        "Mercado Livre": 26,
+        "Outros": 1
+      }
+    },
+    {
       "sku": "TI1090",
       "desc": "Forno de Bancada Eletrico  Philco PFE60I 60 Litros 1600W 127V - Preto e Cinza",
-      "qtd": 78,
-      "fat": 807837,
+      "qtd": 75,
+      "fat": 783240,
       "canais": {
-        "Mercado Livre": 51,
+        "Mercado Livre": 48,
         "Shopee": 7,
         "Amazon": 11,
         "Magazine Luiza": 6,
@@ -463,23 +474,12 @@
       }
     },
     {
-      "sku": "TI1456",
-      "desc": "Expositor Vertical Imbera VR08 Porta de Vidro Full Black 244L - Bivolt",
-      "qtd": 75,
-      "fat": 10810476,
-      "canais": {
-        "Amazon": 48,
-        "Mercado Livre": 26,
-        "Outros": 1
-      }
-    },
-    {
       "sku": "TI1568",
       "desc": "Fogao a Gas Mueller MFV5BF 5 Bocas Mesa de Vidro Preto Fosco - Bivolt",
-      "qtd": 68,
-      "fat": 7456472,
+      "qtd": 62,
+      "fat": 6697010,
       "canais": {
-        "Mercado Livre": 62,
+        "Mercado Livre": 56,
         "Shopee": 3,
         "Outros": 1,
         "Magazine Luiza": 1,
@@ -487,28 +487,43 @@
       }
     },
     {
-      "sku": "TI1550",
-      "desc": "Tanquinho de Lavar Roupa Mueller Big 20,1kg Sistema de Drenagem -127v",
-      "qtd": 66,
-      "fat": 2152324,
+      "sku": "TI1486",
+      "desc": "Expositor Vertical Imbera VRS16 485 L Porta Vidro Full Black-Bivolt",
+      "qtd": 59,
+      "fat": 12970840,
       "canais": {
-        "Amazon": 49,
-        "Mercado Livre": 12,
-        "Magazine Luiza": 2,
-        "Shopee": 3
+        "Outros": 1,
+        "Amazon": 33,
+        "Mercado Livre": 23,
+        "Magazine Luiza": 1,
+        "Shopee": 1
       }
     }
   ],
   "historico_por_dia": {
-    "22/12/2026": {
-      "fat": 9246569,
-      "peds": 126,
+    "23/12/2026": {
+      "fat": 369339,
+      "peds": 6,
       "canais": {
-        "Mercado Livre": 2335059,
-        "Casas Bahia": 515162,
+        "Mercado Livre": 29368,
+        "Casas Bahia": 0,
+        "Magazine Luiza": 104151,
+        "Shopee": 92617,
+        "Amazon": 143203,
+        "Amazon Fulfillment": 0,
+        "Carrefour": 0,
+        "TikTok Shop": 0
+      }
+    },
+    "22/12/2026": {
+      "fat": 10564978,
+      "peds": 146,
+      "canais": {
+        "Mercado Livre": 2526859,
+        "Casas Bahia": 933554,
         "Magazine Luiza": 1451446,
-        "Shopee": 1899488,
-        "Amazon": 2977762,
+        "Shopee": 2101153,
+        "Amazon": 3484314,
         "Amazon Fulfillment": 0,
         "Carrefour": 63568,
         "TikTok Shop": 4084
@@ -901,20 +916,6 @@
         "Magazine Luiza": 902752,
         "Shopee": 1197566,
         "Amazon": 6788836,
-        "Amazon Fulfillment": 0,
-        "Carrefour": 0,
-        "TikTok Shop": 0
-      }
-    },
-    "23/11/2026": {
-      "fat": 14665193,
-      "peds": 295,
-      "canais": {
-        "Mercado Livre": 2984677,
-        "Casas Bahia": 537947,
-        "Magazine Luiza": 1764712,
-        "Shopee": 1345826,
-        "Amazon": 8030041,
         "Amazon Fulfillment": 0,
         "Carrefour": 0,
         "TikTok Shop": 0
