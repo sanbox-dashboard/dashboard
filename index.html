@@ -1011,7 +1011,8 @@ body:not(.tv-on) #tvSair{display:none;}
         <div class="atitle">
           <div class="atit"><div class="pdot"></div>Marca × Mês</div>
           <div class="abtns">
-            <button class="abtn on" id="marcaAno26" onclick="setMarcaAno(2026,this)" style="background:var(--or);border-color:var(--or)">2026</button>
+            <button class="abtn on" id="marcaAno3m" onclick="setMarcaAno('3m',this)" style="background:var(--or);border-color:var(--or)">Últimos 3 meses</button>
+            <button class="abtn" id="marcaAno26" onclick="setMarcaAno(2026,this)">2026</button>
             <button class="abtn" id="marcaAno25" onclick="setMarcaAno(2025,this)">2025</button>
           </div>
         </div>
@@ -1820,7 +1821,7 @@ let _catMesLoading=false; // flag para evitar fetch duplicado da tabela CANAL ×
 let _marcaC=null;  // marcas cache
 let _estC=null;    // estoque cache
 let _catCanal='all',_catAno=2026;
-let _marcaCanal='all',_marcaAno=2026;
+let _marcaCanal='all',_marcaAno='3m';
 
 // ── HELPERS ─────────────────────────────────────────────────
 const R=v=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(v||0);
@@ -3086,22 +3087,81 @@ function renderMarcaTable(){
   }
 
   // Marca × Mês
-  const mesesAno=meses.filter(m=>+m.split('/')[1]===_marcaAno);
-  if(!mesesAno.length){document.getElementById('marcaMesTbWrap').innerHTML=`<div class="lt" style="padding:12px;text-align:center">Sem dados para ${_marcaAno}</div>`;return;}
+  const _tres=_marcaAno==='3m';
+  let mesesAno;
+  if(_tres){
+    const k=x=>{const p=x.split('/');return(+p[1])*12+(+p[0]);};const cur=n.getFullYear()*12+n.getMonth()+1;
+    mesesAno=meses.filter(m=>k(m)<=cur&&k(m)>cur-3).sort((a,b)=>k(a)-k(b));
+  }else mesesAno=meses.filter(m=>+m.split('/')[1]===_marcaAno);
+  if(!mesesAno.length){document.getElementById('marcaMesTbWrap').innerHTML=`<div class="lt" style="padding:12px;text-align:center">Sem dados para ${_tres?'os últimos 3 meses':_marcaAno}</div>`;return;}
   const NM=['','Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
-  let h2=`<table><thead><tr>${th('Marca','',true)}${mesesAno.map(m=>th(NM[+m.split('/')[0]])).join('')}${th('Total')}</tr></thead><tbody>`;
+  const mg=_tres?marcaMargens():null;
+  if(_tres&&!mg)marcaGarantirMargens();
+  else if(_tres&&!_aj)marcaGarantirMargens();
+  const thMg='<th style="text-align:right;border-right:2px solid var(--bd)">Margem</th>';
+  let h2=`<table><thead><tr>${th('Marca','',true)}${mesesAno.map(m=>th(NM[+m.split('/')[0]]+(_tres?'/'+m.split('/')[1].slice(2):''))+(_tres?thMg:'')).join('')}${th('Total')}${_tres?thMg:''}</tr></thead><tbody>`;
   const tots2={};mesesAno.forEach(m=>tots2[m]=0);let gT2=0;
   const mkOrd2=marcasDe(data).sort((a,b)=>mesesAno.reduce((s,m)=>s+CANAIS.reduce((ss,c)=>ss+(data[b]?.[c]?.[m]||0),0),0)-mesesAno.reduce((s,m)=>s+CANAIS.reduce((ss,c)=>ss+(data[a]?.[c]?.[m]||0),0),0));
   for(const mk of mkOrd2){
     let total=0;
-    const cells=mesesAno.map(m=>{const v=CANAIS.reduce((s,c)=>s+(data[mk]?.[c]?.[m]||0),0);tots2[m]+=v;total+=v;return tdZ(v);}).join('');
+    const cells=mesesAno.map(m=>{const v=CANAIS.reduce((s,c)=>s+(data[mk]?.[c]?.[m]||0),0);tots2[m]+=v;total+=v;return tdZ(v)+(_tres?mkMgCel(mg,mk,m):'');}).join('');
     gT2+=total;if(total===0)continue;
-    h2+=`<tr>${td(mk,'',true,true)}${cells}${td(R(total),'var(--od)')}</tr>`;
+    h2+=`<tr>${td(mk,'',true,true)}${cells}${td(R(total),'var(--od)')}${_tres?mkMgTot(mg,mk,mesesAno):''}</tr>`;
   }
-  h2+=`</tbody><tfoot><tr>${td('TOTAL','',true,true)}${mesesAno.map(m=>td(R(tots2[m]))).join('')}${td(R(gT2))}</tr></tfoot></table>`;
+  const mgT=_tres&&mg?(()=>{const t={};Object.keys(mg).forEach(mk=>Object.keys(mg[mk]).forEach(k=>{const o=t[k]||(t[k]=[0,0]);o[0]+=mg[mk][k][0];o[1]+=mg[mk][k][1];}));return{'TOTAL':t};})():null;
+  h2+=`</tbody><tfoot><tr>${td('TOTAL','',true,true)}${mesesAno.map(m=>td(R(tots2[m]))+(_tres?mkMgCel(mgT,'TOTAL',m):'')).join('')}${td(R(gT2))}${_tres?mkMgTot(mgT,'TOTAL',mesesAno):''}</tr></tfoot></table>`;
+  if(_tres)h2+=`<div style="font-size:.66rem;color:var(--mu);font-weight:700;padding:8px 4px">Margem = % sobre a venda no Ge Finance (Enviado, Pronto para envio, Envio agendado e Entregue; sem custo faltante) + rebate estimado de frete Amazon + verbas aplicadas, a partir de out/26. O mês atual atualiza ao longo do dia. Verde a partir de 13%, laranja de 10,5% a 13%, vermelho abaixo de 10,5%.</div>`;
   document.getElementById('marcaMesTbWrap').innerHTML=h2;
 }
 
+
+// ══════════════════════════════════════════════════════════════
+// MARGEM % POR MARCA E MÊS (aba Marcas → Marca × Mês, visão "Últimos 3 meses")
+// Fonte: ge_margens.json (Ge Finance, por produto e por dia; mesmos filtros:
+// Enviado, Pronto para envio, Envio agendado, Entregue; sem custo faltante),
+// + rebate estimado de frete Amazon (dez/26 em diante) e verbas aplicadas,
+// por SKU. Margem % = (margem Ge + rebate + verba) ÷ venda Ge da marca no mês.
+// Marca do SKU = a mesma do resto do dashboard (marcaSku). Só a partir de out/26.
+// ══════════════════════════════════════════════════════════════
+const MM_MARGEM_DESDE='2026-10';
+let _mkMg=null,_mkMgChave='';
+function marcaMargens(){
+  if(typeof _mgData==='undefined'||!_mgData||!_mgData.dias)return null;
+  const chave=(_mgData.gerado_em||'')+'|'+(_aj?_ajChave:'');
+  if(_mkMg&&_mkMgChave===chave)return _mkMg;
+  const D=_mgData.dias,SK=_mgData.skus||{},ajS=(_aj&&_aj.__sku)||{},r={},mkDe={};
+  const nomeMk=sku=>{if(mkDe[sku])return mkDe[sku];let m='Outros';try{m=marcaSku(sku,(SK[sku]||[])[0]||'')||'Outros';}catch(e){}return(mkDe[sku]=m);};
+  Object.keys(D).forEach(d=>{
+    const mes=d.slice(0,7);if(mes<MM_MARGEM_DESDE)return;
+    (D[d].p||[]).forEach(a=>{const mk=nomeMk(a[0]);const o=((r[mk]||(r[mk]={}))[mes]||(r[mk][mes]=[0,0]));o[0]+=a[1];o[1]+=a[2];});
+  });
+  Object.keys(ajS).forEach(sku=>{const mk=nomeMk(sku);Object.keys(ajS[sku]).forEach(mes=>{if(mes<MM_MARGEM_DESDE)return;const o=((r[mk]||(r[mk]={}))[mes]||(r[mk][mes]=[0,0]));o[1]+=ajS[sku][mes];});});
+  _mkMg=r;_mkMgChave=chave;return r;
+}
+function mkMgCel(mg,mk,mesKey){
+  // mesKey no formato do dashboard: "M/AAAA"
+  const p=mesKey.split('/'),k=p[1]+'-'+p[0].padStart(2,'0');
+  if(k<MM_MARGEM_DESDE)return '<td style="text-align:center;color:var(--dm)">—</td>';
+  const o=mg&&mg[mk]&&mg[mk][k];
+  if(!o||!o[0])return '<td style="text-align:center;color:var(--dm)">—</td>';
+  const v=o[1]/o[0]*100;
+  const cor=v>=13?'#15803d':v>=10.5?'#b45309':'#b91c1c';
+  return `<td style="text-align:right;font-weight:900;color:${cor};white-space:nowrap;border-right:2px solid var(--bd)">${v.toFixed(1).replace('.',',')}%</td>`;
+}
+let _mkMgPedido=false;
+function marcaGarantirMargens(){
+  if(_mkMgPedido)return;_mkMgPedido=true;
+  Promise.all([mgCarregar().catch(()=>{}),ajCarregar().then(()=>ajCalcular()).catch(()=>{})]).then(()=>{_mkMgPedido=false;if(_marcaAno==='3m')renderMarcaTable();});
+}
+
+
+function mkMgTot(mg,mk,mesesAno){
+  if(!mg||!mg[mk])return '<td style="text-align:center;color:var(--dm)">—</td>';
+  let f=0,m=0;mesesAno.forEach(x=>{const p=x.split('/'),k=p[1]+'-'+p[0].padStart(2,'0');const o=mg[mk][k];if(o){f+=o[0];m+=o[1];}});
+  if(!f)return '<td style="text-align:center;color:var(--dm)">—</td>';
+  const v=m/f*100,cor=v>=13?'#15803d':v>=10.5?'#b45309':'#b91c1c';
+  return `<td style="text-align:right;font-weight:900;color:${cor};white-space:nowrap">${v.toFixed(1).replace('.',',')}%</td>`;
+}
 function setMarcaCanal(cn,btn){_marcaCanal=cn;btnOn(document.getElementById('marcaBtns'),btn,COR[cn]);renderMarcaTable();}
 function setMarcaAno(a,btn){_marcaAno=a;btnOn(btn.parentElement,btn);renderMarcaTable();}
 
@@ -7646,7 +7706,8 @@ function renderMesMes(){
 // ══════════════════════════════════════════════════════════════
 const AJ_REBATE_ID='1JW5DeVCJKEYQzGOcdHDplFMvjr_dI3JdtKCmUoFWj6g';
 const AJ_VERBA_ID='1qXc13_1Om1doX5exy6TCvAJxoRgELjxoTyd-mi_Hf8I';
-const AJ_DESDE='2026-12-01';
+const AJ_DESDE='2026-10-01';
+const AJ_REBATE_DESDE='2026-12-01'; // antes disso o Ge já tem o rebate da Amazon lançado
 const AJ_CANAL={'meli':'Mercado Livre','mercado livre':'Mercado Livre','ml':'Mercado Livre','amazon':'Amazon','casas bahia':'Casas Bahia','via varejo':'Casas Bahia','magalu':'Magazine Luiza','magazine luiza':'Magazine Luiza','shopee':'Shopee','carrefour':'Carrefour','tiktok':'TikTok Shop','tiktok shop':'TikTok Shop'};
 let _ajRegras=null,_ajVerbas=null,_ajEm=0,_ajBusy=null,_aj=null,_ajChave='';
 function ajNum(x){x=String(x==null?'':x).replace(/R\$/g,'').replace(/\s/g,'');if(!x)return 0;if(x.indexOf(',')>=0)x=x.replace(/\./g,'').replace(',','.');const v=parseFloat(x);return isNaN(v)?0:v;}
@@ -7687,21 +7748,23 @@ function ajCalcular(){
   }
   ped.sort((a,b)=>a.dia<b.dia?-1:a.dia>b.dia?1:0);
   const out={},add=(c,d,k,v)=>{const o=(out[c]||(out[c]={}));const x=(o[d]||(o[d]={reb:0,verba:0}));x[k]+=v;};
+  const porSku={},addS=(sku,d,v)=>{const m=d.slice(0,7);const o=(porSku[sku]||(porSku[sku]={}));o[m]=(o[m]||0)+v;};
   const usado=_ajVerbas.map(()=>0);
   ped.forEach(o=>{
     o.it.forEach(([sku,q])=>{
       // rebate Amazon (frete recebido = 0, fora FBA)
-      if(o.cn==='Amazon'&&!o.fbaa&&o.frete===0){
+      if(o.cn==='Amazon'&&!o.fbaa&&o.frete===0&&o.dia>=AJ_REBATE_DESDE){
         let v=0;_ajRegras.forEach(g=>{if(g.sku===sku&&g.ini<=o.dia&&o.dia<=g.fim&&g.uf[o.uf])v=g.uf[o.uf];});
-        if(v)add(o.cn,o.dia,'reb',v*q);
+        if(v){add(o.cn,o.dia,'reb',v*q);addS(sku,o.dia,v*q);}
       }
       // verbas
       _ajVerbas.forEach((vb,k)=>{
         if(vb.sku!==sku||(vb.canal&&vb.canal!==o.cn)||o.dia<vb.ini||(vb.fim&&o.dia>vb.fim))return;
-        const u=Math.min(q,vb.qtd-usado[k]);if(u<=0)return;usado[k]+=u;add(o.cn,o.dia,'verba',vb.vu*u);
+        const u=Math.min(q,vb.qtd-usado[k]);if(u<=0)return;usado[k]+=u;add(o.cn,o.dia,'verba',vb.vu*u);addS(sku,o.dia,vb.vu*u);
       });
     });
   });
+  Object.defineProperty(out,'__sku',{value:porSku,enumerable:false});
   _aj=out;_ajChave=chave;return out;
 }
 function ajSoma(canal,ini,fim){
