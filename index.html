@@ -752,6 +752,43 @@ body:not(.tv-on) #tvSair{display:none;}
 .mm-tag{font-size:.6rem;font-weight:800;padding:1px 6px;border-radius:4px;background:#fef3c7;color:#92400e;margin-left:6px;}
 .mm-mx td.c{text-align:right;white-space:nowrap;}
 .mm-mx td.c small{display:block;font-size:.66rem;font-weight:800;}
+/* ── RADAR DE SKUs ── */
+.rd-marca{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;cursor:pointer;user-select:none;}
+.rd-marca:hover{background:var(--bg);}
+.rd-marca h3{font-size:.82rem;font-weight:900;color:var(--tx);margin:0;min-width:130px;}
+.rd-marca h3 i{font-style:normal;color:var(--or);display:inline-block;width:16px;}
+.rd-marca span{font-size:.66rem;font-weight:700;color:var(--mu);}
+.rd-marca span b{color:var(--tx);font-weight:900;}
+.rd-tb{width:100%;border-collapse:collapse;border-top:1px solid var(--bd);}
+.rd-tb th{padding:6px 8px;text-align:center;}
+.rd-tb th:first-child{text-align:left;padding-left:14px;}
+.rd-tb td{padding:7px 8px;text-align:center;vertical-align:middle;}
+.rd-tb td:first-child{padding-left:14px;min-width:230px;max-width:330px;}
+.rd-tb tr.rd-l{cursor:pointer;}
+.rd-tb tr.rd-l.on td{background:#fffbf2;}
+.rd-tb small{display:block;font-size:.6rem;font-weight:700;color:var(--mu);line-height:1.35;}
+.rd-mg{font-size:.68rem;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.rd-nome{font-weight:700;font-size:.64rem;color:var(--mu);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;}
+.rd-tag{display:inline-block;font-size:.56rem;font-weight:900;padding:1px 6px;border-radius:4px;white-space:nowrap;margin:1px 2px 1px 0;}
+.rd-tag.r{background:#fee2e2;color:#991b1b;}.rd-tag.a{background:#fef3c7;color:#92400e;}.rd-tag.g{background:#dcfce7;color:#166534;}
+.rd-tag.z{background:var(--bg);color:var(--mu);}.rd-tag.v{background:#ede9fe;color:#5b21b6;}
+.rd-q{font-size:.8rem;font-weight:900;font-variant-numeric:tabular-nums;}
+.rd-q.z{color:#dc2626;}
+.rd-det td{background:#fffbf2;padding:4px 14px 14px!important;text-align:left;max-width:none!important;}
+.rd-det:hover,.rd-tb tr.rd-det:hover{background:none;}
+.rd-det table{width:100%;border-collapse:collapse;background:var(--wh);border:1px solid var(--bd);border-radius:8px;}
+.rd-det table td,.rd-det table th{background:var(--wh);padding:5px 10px!important;text-align:left;white-space:normal;min-width:0!important;}
+.rd-ac{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:8px;margin-top:8px;}
+.rd-ac>div{background:var(--wh);border:1px solid var(--bd);border-radius:8px;padding:9px 11px;}
+.rd-ac h4{font-size:.68rem;font-weight:900;margin:0 0 6px;}
+.rd-ac h4 span{color:var(--mu);font-weight:700;}
+.rd-f{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.rd-f select,.rd-f input[type=date],.rd-f input[type=text]{border:1px solid var(--bd);border-radius:6px;padding:4px 7px;font:700 .66rem 'Nunito';color:var(--tx);background:var(--wh);}
+.rd-f input[type=text]{flex:1;min-width:140px;}
+.rd-f label{font-size:.64rem;font-weight:800;color:var(--mu);display:flex;gap:4px;align-items:center;}
+.rd-msg{font-size:.62rem;font-weight:700;color:var(--mu);margin-top:5px;}
+.rd-not{font-size:.66rem;font-weight:700;color:var(--mu);line-height:1.6;}
+.rd-not b{color:var(--tx);}
 </style>
 </head>
 <body>
@@ -796,8 +833,8 @@ body:not(.tv-on) #tvSair{display:none;}
     <!-- Aba Margens oculta por ora (pedido do Davi em 08/12/2026). Para voltar, descomentar:
     <button class="tab"     onclick="aba('vMargem',this);renderMargem()">📈 Margens</button> -->
     <button class="tab"     onclick="aba('vMesMes',this);renderMesMes()">📅 Mês a Mês</button>
-    <button class="tab"     onclick="aba('vCat',this)">📦 Categorias</button>
     <button class="tab"     onclick="aba('vMarca',this)">🏷 Marcas</button>
+    <button class="tab"     onclick="aba('vRadar',this)">🔎 Radar de SKUs</button>
     <button class="tab"     onclick="aba('vEstoque',this)">📋 Estoque</button>
     <button class="tab"     onclick="aba('vGiro',this)">🐢 Giro x Parcelas</button>
     <button class="tab"     onclick="aba('vVG',this)">📊 Vendas Geral</button>
@@ -956,8 +993,35 @@ body:not(.tv-on) #tvSair{display:none;}
       </div>
     </div><!-- /vMetas -->
 
-    <!-- ══ CATEGORIAS ═════════════════════════════════════════ -->
-    <div class="panel" id="vCat">
+    <!-- ══ MARCAS ══════════════════════════════════════════════ -->
+    <div class="panel" id="vMarca">
+      <div class="card">
+        <div class="atitle">
+          <div class="atit"><div class="pdot"></div><span id="marcaTit">Marcas × Canal</span></div>
+          <div class="abtns" id="marcaBtns">
+            <button class="abtn on" onclick="setMarcaCanal('all',this)" style="background:var(--or);border-color:var(--or)">Todos</button>
+            <button class="abtn" onclick="setMarcaCanal('Mercado Livre',this)">Mercado Livre</button>
+            <button class="abtn" onclick="setMarcaCanal('Casas Bahia',this)">Casas Bahia</button>
+            <button class="abtn" onclick="setMarcaCanal('Magazine Luiza',this)">Magazine Luiza</button>
+            <button class="abtn" onclick="setMarcaCanal('Shopee',this)">Shopee</button>
+            <button class="abtn" onclick="setMarcaCanal('Amazon',this)">Amazon</button>
+          </div>
+        </div>
+        <div class="tscroll"><div id="marcaTbWrap"><div class="lt" style="padding:20px;text-align:center">Abrindo aba de Marcas...</div></div></div>
+      </div>
+      <div class="card">
+        <div class="atitle">
+          <div class="atit"><div class="pdot"></div>Marca × Mês</div>
+          <div class="abtns">
+            <button class="abtn on" id="marcaAno3m" onclick="setMarcaAno('3m',this)" style="background:var(--or);border-color:var(--or)">Últimos 3 meses</button>
+            <button class="abtn" id="marcaAno26" onclick="setMarcaAno(2026,this)">2026</button>
+            <button class="abtn" id="marcaAno25" onclick="setMarcaAno(2025,this)">2025</button>
+          </div>
+        </div>
+        <div class="tscroll"><div id="marcaMesTbWrap"><div class="lt" style="padding:16px;text-align:center">Aguardando...</div></div></div>
+      </div>
+
+      <!-- ══ CATEGORIAS (dentro da aba Marcas) ══ -->
       <!-- Categorias x Canal -->
       <div class="card">
         <div class="atitle">
@@ -988,37 +1052,47 @@ body:not(.tv-on) #tvSair{display:none;}
         </div>
         <div class="tscroll"><div id="catMesWrap"><div class="lt" style="padding:16px;text-align:center">Aguardando...</div></div></div>
       </div>
-
     </div>
 
-    <!-- ══ MARCAS ══════════════════════════════════════════════ -->
-    <div class="panel" id="vMarca">
-      <div class="card">
-        <div class="atitle">
-          <div class="atit"><div class="pdot"></div><span id="marcaTit">Marcas × Canal</span></div>
-          <div class="abtns" id="marcaBtns">
-            <button class="abtn on" onclick="setMarcaCanal('all',this)" style="background:var(--or);border-color:var(--or)">Todos</button>
-            <button class="abtn" onclick="setMarcaCanal('Mercado Livre',this)">Mercado Livre</button>
-            <button class="abtn" onclick="setMarcaCanal('Casas Bahia',this)">Casas Bahia</button>
-            <button class="abtn" onclick="setMarcaCanal('Magazine Luiza',this)">Magazine Luiza</button>
-            <button class="abtn" onclick="setMarcaCanal('Shopee',this)">Shopee</button>
-            <button class="abtn" onclick="setMarcaCanal('Amazon',this)">Amazon</button>
-          </div>
-        </div>
-        <div class="tscroll"><div id="marcaTbWrap"><div class="lt" style="padding:20px;text-align:center">Abrindo aba de Marcas...</div></div></div>
+    <!-- ══ RADAR DE SKUs ═════════════════════════════════════════ -->
+    <div class="panel" id="vRadar">
+      <div class="card fr-ctrl">
+        <label>Vendedora:</label>
+        <select id="rdVend" onchange="rdFiltrar()"><option value="">Todas</option></select>
+        <label>Marca:</label>
+        <select id="rdMarca" onchange="rdFiltrar()"><option value="">Todas</option></select>
+        <label>Mostrar:</label>
+        <select id="rdSit" onchange="rdFiltrar()">
+          <option value="">Todos do radar</option>
+          <option value="top">10 mais críticos</option>
+          <option value="zero">Sem venda em 30 dias</option>
+          <option value="pouca">De 1 a 5 pedidos</option>
+          <option value="semneg">Com canal sem negociação</option>
+          <option value="perde">Concorrente mais barato</option>
+          <option value="semacao">Sem ação definida</option>
+          <option value="atrasada">Ação atrasada</option>
+          <option value="novo">Recém-chegados (fora do radar)</option>
+          <option value="estoque">Todos com estoque</option>
+        </select>
+        <label>Margem:</label>
+        <select id="rdMg" onchange="rdFiltrar()">
+          <option value="">Todas</option>
+          <option value="cbaixa">Baixa em algum canal</option>
+          <option value="calta">Alta em algum canal</option>
+          <option value="mbaixa">Abaixo da marca</option>
+          <option value="malta">Acima da marca</option>
+        </select>
+        <label>SKU:</label>
+        <input type="text" id="rdQ" placeholder="SKU ou nome..." oninput="rdFiltrar()" style="border:1px solid var(--bd);border-radius:6px;padding:5px 9px;font:700 .7rem 'Nunito';width:150px">
+        <button class="btn-sm" onclick="rdAtualizar()" style="margin-left:auto">↻ Atualizar</button>
+        <span id="rdStatus" style="font-size:.62rem;color:var(--mu)"></span>
       </div>
-      <div class="card">
-        <div class="atitle">
-          <div class="atit"><div class="pdot"></div>Marca × Mês</div>
-          <div class="abtns">
-            <button class="abtn on" id="marcaAno3m" onclick="setMarcaAno('3m',this)" style="background:var(--or);border-color:var(--or)">Últimos 3 meses</button>
-            <button class="abtn" id="marcaAno26" onclick="setMarcaAno(2026,this)">2026</button>
-            <button class="abtn" id="marcaAno25" onclick="setMarcaAno(2025,this)">2025</button>
-          </div>
-        </div>
-        <div class="tscroll"><div id="marcaMesTbWrap"><div class="lt" style="padding:16px;text-align:center">Aguardando...</div></div></div>
+      <div class="fr-cards" id="rdKpis"></div>
+      <div id="rdWrap" style="display:flex;flex-direction:column;gap:8px;">
+        <div class="card lt" style="padding:30px;text-align:center">Abrindo o Radar de SKUs...</div>
       </div>
-    </div>
+      <div class="card rd-not" id="rdNotas"></div>
+    </div><!-- /vRadar -->
 
     <!-- ══ ESTOQUE ══════════════════════════════════════════════ -->
     <div class="panel" id="vEstoque">
@@ -3454,26 +3528,8 @@ function aba(id,btn){
   document.getElementById(id).classList.add('on');
   btn.classList.add('on');
 
-  if(id==='vCat'&&!_catC&&_cache){
-    document.getElementById('catTbWrap').innerHTML='<div class="lt" style="padding:20px;text-align:center">⏳ Processando categorias...</div>';
-    fetchCatalogo().then(pRows=>{
-      marcaRegistrar(pRows);
-      _catC=processarCat(_cache.pRows,_cache.iRows,pRows);
-      // Inicia inputs de mês com padrão: últimos 7 meses
-      const now=new Date();
-      const ini=new Date(now.getFullYear(),now.getMonth()-6,1);
-      const toYYYYMM=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
-      document.getElementById('catMesIni').value=toYYYYMM(ini);
-      document.getElementById('catMesFim').value=toYYYYMM(now);
-      renderCatTable();
-      renderCatMeses();
-    }).catch(e=>document.getElementById('catTbWrap').innerHTML=`<div style="color:var(--re);padding:12px">❌ ${e.message}</div>`);
-  } else if(id==='vCat'&&_catC){renderCatTable();renderCatMeses();}
-
-  if(id==='vMarca'&&!_marcaC&&_cache){
-    document.getElementById('marcaTbWrap').innerHTML='<div class="lt" style="padding:20px;text-align:center">⏳ Processando marcas...</div>';
-    garantirCadastroMarcas().then(()=>{_marcaC=processarMarcas(_cache.pRows,_cache.iRows);renderMarcaTable();});
-  } else if(id==='vMarca'&&_marcaC) renderMarcaTable();
+  if(id==='vMarca')marcasAbrir();
+  if(id==='vRadar')rdAbrir();
 
   if(id==='vEstoque'&&!_estC)loadEstoque();
   if(id==='vGiro'){
@@ -3490,6 +3546,31 @@ function aba(id,btn){
   if(id==='vAMZ')loadCanal('Amazon','vAMZ');
   if(id==='vCF')loadCanal('Carrefour','vCF');
   if(id==='vTK')loadCanal('TikTok Shop','vTK');
+}
+
+// Aba Marcas: marcas em cima e, embaixo, as tabelas de categorias
+function marcasAbrir(){
+  if(_marcaC)renderMarcaTable();
+  else if(_cache){
+    document.getElementById('marcaTbWrap').innerHTML='<div class="lt" style="padding:20px;text-align:center">⏳ Processando marcas...</div>';
+    garantirCadastroMarcas().then(()=>{_marcaC=processarMarcas(_cache.pRows,_cache.iRows);renderMarcaTable();});
+  }
+  if(_catC){renderCatTable();renderCatMeses();}
+  else if(_cache){
+    document.getElementById('catTbWrap').innerHTML='<div class="lt" style="padding:20px;text-align:center">⏳ Processando categorias...</div>';
+    fetchCatalogo().then(pRows=>{
+      marcaRegistrar(pRows);
+      _catC=processarCat(_cache.pRows,_cache.iRows,pRows);
+      // Inputs de mês com padrão: últimos 7 meses (mantém o período já escolhido)
+      const now=new Date(),ini=new Date(now.getFullYear(),now.getMonth()-6,1);
+      const toYYYYMM=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
+      const eI=document.getElementById('catMesIni'),eF=document.getElementById('catMesFim');
+      if(!eI.value)eI.value=toYYYYMM(ini);
+      if(!eF.value)eF.value=toYYYYMM(now);
+      renderCatTable();
+      renderCatMeses();
+    }).catch(e=>document.getElementById('catTbWrap').innerHTML=`<div style="color:var(--re);padding:12px">❌ ${e.message}</div>`);
+  }
 }
 
 // ── LOAD PRINCIPAL ───────────────────────────────────────────
@@ -3591,6 +3672,8 @@ async function load(){
     _ultimoLoadOk=Date.now();
     // abas que dependem dos pedidos e já estão abertas: atualiza junto
     try{if(document.getElementById('vMesMes').classList.contains('on'))renderMesMes();}catch(e){}
+    try{if(document.getElementById('vMarca').classList.contains('on'))marcasAbrir();}catch(e){}
+    try{rdSeAberto();}catch(e){}
     if(firstLoad && !usedCache) setLoad(100);
     console.log(`[OK] R$${d.tP.toFixed(2)} | Mês R$${d.tM.toFixed(2)}`);
 
@@ -3936,7 +4019,7 @@ async function loadMetas(){
         _catMesLoading = false;
       }).catch(e=>{
         console.warn('[CanalMes]',e);
-        document.getElementById('catMesTbWrap').innerHTML='<div class="lt" style="padding:16px;text-align:center;color:var(--re)">Erro ao carregar. Abra a aba Categorias para tentar novamente.</div>';
+        document.getElementById('catMesTbWrap').innerHTML='<div class="lt" style="padding:16px;text-align:center;color:var(--re)">Erro ao carregar. Abra a aba Marcas para tentar novamente.</div>';
         _catMesLoading = false;
       });
     }
@@ -7426,7 +7509,7 @@ function mgMarca(sku){
   }
   return m||'Sem marca';
 }
-// Mesma classificação da aba Categorias: catTiny() sobre a categoria do cadastro do Tiny.
+// Mesma classificação das tabelas de Categorias: catTiny() sobre a categoria do cadastro do Tiny.
 // Se o SKU não estiver no cadastro, usa a categoria que veio do Ge Finance, pela mesma regra.
 function mgCat(sku){
   const k=String(sku||'').trim().toUpperCase();
@@ -7819,6 +7902,339 @@ async function cmgRender(){
   const a=renderCanalKpis;renderCanalKpis=function(){const r=a.apply(this,arguments);try{cmgRender();}catch(e){}return r;};
   const b=renderMLKpis;renderMLKpis=function(){const r=b.apply(this,arguments);try{cmgRender();}catch(e){}return r;};
 })();
+// ══════════════════════════════════════════════════════════════
+// ABA RADAR DE SKUs — produtos com estoque que saíram do foco, por marca
+// Entra no radar o SKU pai (TI/SS) com estoque disponível que, nos últimos 30 dias,
+//  • não vendeu, ou vendeu em até RD_POUCO pedidos; ou
+//  • está fora da curva A e com margem RD_MARGEM p.p. ou mais acima da marca.
+// Quem recebeu nota de entrada há até RD_NOVO dias fica à parte ("Recém-chegados"):
+// ainda não teve tempo de vender.
+// Vendas e estoque: mesmas fontes e regras das abas Marcas e Estoque.
+// Variações somam no SKU pai: -1, -2... têm estoque próprio; -A, -ML e -V são
+// anúncios espelho, então somam a venda e não o estoque.
+// ══════════════════════════════════════════════════════════════
+const RD_DIAS=30, RD_POUCO=5, RD_MARGEM=5, RD_MARGEM_DIAS=90, RD_NOVO=15;
+const RD_FORA=new Set(['TI287','TI733','TI1287']);          // componentes de kit
+const RD_ACOES=['Negociar','Baixar preço','Corrigir anúncio','Queimar'];
+// Web app do sistema de Precificação: lê a aba Histórico do Meli (que não é aberta por link)
+// e guarda registros compartilhados. As ações do radar ficam em "radar/SKU/vendedora".
+const RD_API='https://script.google.com/macros/s/AKfycbzHTvmEAmbKqYummFWDLJLq5kU48OyrWsVQT2rIz3PDf7fFdz7PFMqA3pBSTks7GuI2/exec';
+const RD_PLAN={ml:'1K5K202hEHvFnVQKDy4TxpODCxEc8eUAajb9wUFAIjUQ',cb:'1q4DQm2Z0hJGr_FcA5Z7tuMdwkHQUjXUNftH0LyNy5hA',
+  amz:'1Yyrf-Si0KBe5vNJ0w0NuecEinODww74QulpZ6d4q9ZE',sh:'1b5x0y9dGNyxcn04QHuBr62LrMlbYBl74WKTrAF-0Q08',
+  mg:'1FmqySohhKUhZhOyPpVa3nfMroAF1NbSDeMSI9bcWWsg',queima:'1lWzSUhvUaBSs_R23bvPyCICjUuoAc73mUkSzprTGDi4'};
+const RD_COM_NEG=new Set(['Mercado Livre','Casas Bahia','Magazine Luiza','Shopee','Amazon']); // canais com planilha de negociação
+let _rdMc=null,_rdMcEm=0;
+let _rdF=null,_rdFEm=0,_rdBusy=null,_rdEnt=null,_rdEntEm=0,_rdEstEm=0;
+let _rdAc={},_rdAcOk=false,_rdAcEm=0,_rdBase=null,_rdAberto='',_rdSujo=false,_rdMarcas={};
+
+function rdPai(s){const m=/^(TI|SS)\d+/.exec(String(s||'').trim().toUpperCase());return m&&!RD_FORA.has(m[0])?m[0]:'';}
+function rdEspelho(s){return /-(A|ML|V)$/i.test(s);}
+function rdTemNeg(c){return RD_COM_NEG.has(c)&&!_rdF.semNeg[c];}   // canal com planilha e lida agora
+function rdN(v){return Math.round(v||0).toLocaleString('pt-BR');}
+function rdPct(v){return v==null?'—':v.toFixed(1).replace('.',',')+'%';}
+function rdDia(iso){return iso?iso.slice(8,10)+'/'+iso.slice(5,7):'—';}
+function rdCurto(cn){return cn==='Magazine Luiza'?'Magalu':cn==='Mercado Livre'?'Mercado Livre':cn;}
+
+// Cada fonte falha sozinha: a coluna correspondente fica sem dado e o rodapé avisa.
+async function rdFontes(forcar){
+  if(_rdF&&!forcar&&Date.now()-_rdFEm<10*60*1000)return _rdF;
+  if(_rdBusy)return _rdBusy;
+  _rdBusy=(async()=>{
+    const F={neg:{},conc:{},queima:{},falhas:[],semNeg:{},data:{}},hoje=mgIso(new Date());
+    const poe=(o,cn,sku,v)=>{const p=rdPai(sku);if(p){const x=o[cn]||(o[cn]={});(x[p]||(x[p]=[])).push(v);}};
+    const ult=(k,iso)=>{if(iso&&iso<=hoje&&(!F.data[k]||iso>F.data[k]))F.data[k]=iso;};
+    const vale=(a,b)=>a&&b&&a<=hoje&&hoje<=b;
+    const tenta=(nome,p,cn)=>p.catch(e=>{console.warn('[Radar] '+nome,e&&e.message||e);F.falhas.push(nome);if(cn)F.semNeg[cn]=1;});
+    const semRs=s=>String(s||'').replace(/R\$\s*/g,'').trim();
+    await Promise.all([
+      tenta('negociações do Mercado Livre',(async()=>{
+        const u=RD_API+'?a=lote&doc='+RD_PLAN.ml+'&ranges='+encodeURIComponent("'Histórico'!A2:X");
+        let j=await fetchJSON(u);
+        if(j.copia&&Date.now()-j.quando>2*3600*1000)j=await fetchJSON(u+'&fresco=1').catch(()=>j);
+        if(j.erro||!j.values)throw new Error(j.erro||'sem dados');
+        j.values[0].forEach(r=>{
+          const reg=ajDataBR(String(r[0]||'').split(' ')[0]);ult('ml',reg);
+          if(!vale(ajDataBR(r[10]),ajDataBR(r[11])))return;
+          if(/aderido/i.test(r[22]||''))poe(F.neg,'Mercado Livre',r[4],{nome:r[2]||'Campanha',fim:ajDataBR(r[11]),val:semRs(r[13]),tipo:r[7]});
+          const t=String(r[23]||'').trim();if(!t)return;
+          const st=/perde/i.test(t)?'perde':/n[ãa]o compete/i.test(t)?'fora':/pega a buybox/i.test(t)?'pode':/ganha/i.test(t)?'ganha':'';
+          if(st)poe(F.conc,'Mercado Livre',r[4],{st,txt:(r[7]?r[7]+': ':'')+t,em:reg});
+        });
+      })(),'Mercado Livre'),
+      tenta('negociações da Casas Bahia',fetchSheet(RD_PLAN.cb,'A2:H','Histórico').then(v=>v.forEach(r=>{
+        ult('cb',ajDataBR(String(r[0]||'').split(' ')[0]));
+        if(vale(ajDataBR(r[6]),ajDataBR(r[7])))poe(F.neg,'Casas Bahia',r[2],{nome:'Comissão '+r[5],fim:ajDataBR(r[7])});
+      })),'Casas Bahia'),
+      tenta('negociações da Amazon',fetchSheet(RD_PLAN.amz,'A2:I','Histórico').then(v=>v.forEach(r=>{
+        ult('amz',ajDataBR(r[0]));
+        if(vale(ajDataBR(r[0]),ajDataBR(r[1])))poe(F.neg,'Amazon',r[2],{nome:'Comissão '+r[7],fim:ajDataBR(r[1])});
+      })),'Amazon'),
+      tenta('negociações da Magalu',fetchSheet(RD_PLAN.mg,'A2:G','🤝 Negociações').then(v=>v.forEach(r=>{
+        if(ajNum(r[3])>0)poe(F.neg,'Magazine Luiza',r[0],{nome:r[2]||'Negociação',fim:'',val:semRs(r[3])});
+      })),'Magazine Luiza'),
+      // Shopee: vale o último ajuste de promoção de cada anúncio (mesma regra da Precificação)
+      tenta('promoções da Shopee',fetchSheet(RD_PLAN.sh,'A2:G','Histórico de Ajustes').then(v=>v.forEach(r=>{
+        const d=ajDataBR(r[0]);ult('sh',d);
+        if(/promo[cç][aã]o/i.test(r[4]||'')&&ajNum(r[6])>0)poe(F.neg,'Shopee',r[2],{nome:/minha promo/i.test(r[4])?'Minha promoção':'Promoção Shopee',fim:'',val:semRs(r[6]),em:d});
+      })),'Shopee'),
+      tenta('concorrência da Magalu',fetchSheet(RD_PLAN.mg,'A2:M','Concorrência').then(v=>v.forEach(r=>{
+        const d=ajDataBR(r[0]);ult('mg',d);const s=String(r[12]||'');
+        const st=/concorrente mais barato/i.test(s)?'perde':/menor pre[cç]o/i.test(s)?'ganha':'';
+        if(st)poe(F.conc,'Magazine Luiza',r[1],{st,em:d,txt:st==='perde'?`${r[6]} a ${semRs(r[8])} (nosso ${semRs(r[4])})`:'Somos o menor preço'});
+      }))),
+      tenta('concorrência da Shopee',fetchSheet(RD_PLAN.sh,'A2:M','Concorrência').then(v=>v.forEach(r=>{
+        const d=ajDataBR(r[0]),a=ajNum(r[4]),b=ajNum(r[10]);ult('shk',d);if(!a||!b)return;
+        poe(F.conc,'Shopee',r[2],{st:b<a?'perde':'ganha',em:d,txt:`${r[6]||'Concorrente'} a ${semRs(r[10])} (nosso ${semRs(r[4])})`});
+      }))),
+      tenta('lista de queima',fetchSheet(RD_PLAN.queima,'A2:F','Margem por SKU').then(v=>v.forEach(r=>{const p=rdPai(r[0]);if(p&&r[3])F.queima[p]=r[3];})))
+    ]);
+    _rdF=F;_rdFEm=Date.now();return F;
+  })();
+  try{return await _rdBusy;}finally{_rdBusy=null;}
+}
+// Última nota de entrada (compra) de cada SKU — mesma leitura da aba Giro × Parcelas
+async function rdEntradas(){
+  if(_rdEnt&&Date.now()-_rdEntEm<60*60*1000)return _rdEnt;
+  const[a,g]=await gpBatch(NOTAS_ID,['tinyerp_notas_detalhes!A:B','tinyerp_notas_detalhes!G:G']);
+  const[ia,ic,il]=await gpBatch(NOTAS_ID,['tinyerp_notas_detalhes_itens!A:A','tinyerp_notas_detalhes_itens!C:D','tinyerp_notas_detalhes_itens!L:L']);
+  const em={},r={};
+  for(let i=1;i<a.length;i++)if((a[i]||[])[1]==='E')em[a[i][0]]=toISO((g[i]||[])[0]||'');
+  for(let i=1;i<ia.length;i++){
+    const d=em[(ia[i]||[])[0]];if(!d||String((il[i]||[])[0]||'').trim())continue;   // natureza vazia = compra
+    const p=rdPai((ic[i]||[])[1]);if(p&&(!r[p]||d>r[p]))r[p]=d;
+  }
+  _rdEnt=r;_rdEntEm=Date.now();return r;
+}
+async function rdLerAcoes(forcar){
+  if(_rdAcOk&&!forcar&&Date.now()-_rdAcEm<5*60*1000)return;
+  try{
+    const j=await fetchJSON(RD_API+'?a=all&_='+Date.now());if(!j||!j.rows)throw new Error('sem resposta');
+    const m={};j.rows.forEach(r=>{const k=String(r[0]);if(k.indexOf('radar/')===0){try{m[k.slice(6)]=JSON.parse(r[1]);}catch(e){}}});
+    _rdAc=m;_rdAcOk=true;_rdAcEm=Date.now();
+  }catch(e){_rdAcOk=false;console.warn('[Radar] ações indisponíveis',e&&e.message||e);}
+}
+// Margem do Ge por SKU pai e canal, 90 dias (ge_margem_canal.json): [venda, margem, pedidos].
+// Fora: Vendas Outlet, pedido sem custo, imposto ou frete pago, e pedido com dois SKUs diferentes.
+async function rdMargemCanal(forcar){
+  if(_rdMc&&!forcar&&Date.now()-_rdMcEm<60*60*1000)return;
+  const j=await fetchJSON(MG_URL.replace('ge_margens','ge_margem_canal')+'?_='+Date.now());if(!j||!j.skus||!j.canais)throw new Error('sem dados');
+  _rdMc=j;_rdMcEm=Date.now();
+}
+function rdMediaCanal(c){const a=_rdMc&&_rdMc.canais[c];return a&&a[0]>0?a[1]/a[0]*100:null;}
+// Margem do SKU no canal contra a média do canal: alta ou baixa a partir de RD_MARGEM p.p.
+function rdMgCanal(o,c){
+  const a=o.mgC&&o.mgC[c],md=rdMediaCanal(c);if(!a||!(a[0]>0)||md==null)return null;
+  const v=a[1]/a[0]*100,d=v-md;
+  return{v,md,n:a[2],st:d>=RD_MARGEM?'alta':d<=-RD_MARGEM?'baixa':'media',dif:(d>=0?'+':'−')+Math.abs(d).toFixed(1).replace('.',',')+' p.p.'};
+}
+const RD_MG={alta:['#5b21b6','▲','alta'],baixa:['#b91c1c','▼','baixa'],media:['var(--tx)','','na média']};
+// Margem somada por SKU pai: soma dos canais ou, sem esse arquivo, ge_margens.json (base da aba Marcas)
+function rdMargens(){
+  const r={};
+  if(_rdMc){Object.keys(_rdMc.skus).forEach(p=>{const s=_rdMc.skus[p];r[p]=Object.keys(s).reduce((x,c)=>[x[0]+s[c][0],x[1]+s[c][1]],[0,0]);});return r;}
+  if(!_mgData)return r;
+  const ini=mgAdd(mgIso(new Date()),-RD_MARGEM_DIAS);
+  Object.keys(_mgData.dias).forEach(d=>{if(d<ini)return;(_mgData.dias[d].p||[]).forEach(a=>{const p=rdPai(a[0]);if(!p)return;const o=r[p]||(r[p]=[0,0]);o[0]+=a[1];o[1]+=a[2];});});
+  return r;
+}
+
+function rdMontar(){
+  const{prodMap,estMap}=_estC,P=_cache.pRows,IT=_cache.iRows,hoje=mgIso(new Date()),ini=mgAdd(hoje,-RD_DIAS);
+  const S={},marcas=[..._mkTodas].filter(m=>m.length>3);
+  Object.keys(prodMap).forEach(id=>{
+    const p=prodMap[id],sku=p.sku.toUpperCase(),b=rdPai(sku);
+    if(!b||/OUT$/.test(sku)||MARCAS_EXCLUIR_GIRO.has(p.marca.toLowerCase()))return;
+    const o=S[b]||(S[b]={sku:b,nome:'',mk:'',est:0,val:0,vars:[],peds:new Set(),pc:{},ult:'',v:[]});
+    const q=rdEspelho(sku)?0:(estMap[id]||0);
+    if(q){o.est+=q;o.val+=q*((parseFloat(p.custo)||0)||(parseFloat(p.preco)||0));o.vars.push(sku+': '+rdN(q));}
+    if(sku===b||!o.nome){o.nome=p.nome||o.nome;o.mk=p.marca||o.mk;}
+  });
+  const can={};for(let i=1;i<P.length;i++){const id=String(P[i][C.ID]||'').trim();if(id)can[id]=canal(P[i][C.ENOME],P[i][C.ENUM]);}
+  for(let i=1;i<IT.length;i++){
+    const r=IT[i];if(!VALIDAS.has(String(r[I.SIT]||'').toLowerCase().trim()))continue;
+    const o=S[rdPai(r[1])];if(!o)continue;
+    const d=toISO(String(r[I.DATA]||'').trim());if(!d)continue;
+    const id=String(r[0]).trim(),cn=can[id]||'Outros',q=parseFloat(String(r[I.QTD]||'1').replace(',','.'))||1;
+    const c=o.pc[cn]||(o.pc[cn]={q:0,ult:''});if(d>c.ult)c.ult=d;if(d>o.ult)o.ult=d;
+    o.v.push([d,cn,q]);
+    if(d>ini){c.q+=q;o.peds.add(id);o.fat=(o.fat||0)+q*(parseFloat(String(r[I.VUNIT]||'0').replace(',','.'))||0);}
+  }
+  const todos=Object.values(S),mg=rdMargens(),mkS={};
+  todos.forEach(o=>{
+    if(!o.mk){const n=o.nome.toLowerCase();o.mk=marcas.find(m=>n.indexOf(m.toLowerCase())>=0)||'Sem marca';}
+    const m=mg[o.sku];if(m){const x=mkS[o.mk]||(mkS[o.mk]=[0,0]);x[0]+=m[0];x[1]+=m[1];o.mg=m[0]>0?m[1]/m[0]*100:null;}
+  });
+  // curva A: SKUs que somam os primeiros 80% do faturamento de 30 dias
+  const ord=todos.filter(o=>o.fat).sort((a,b)=>b.fat-a.fat),tot=ord.reduce((s,o)=>s+o.fat,0);let ac=0;
+  ord.forEach(o=>{o.curvaA=ac<tot*.8;ac+=o.fat;});
+  const ativos=todos.filter(o=>o.est>0);_rdMarcas={};
+  ativos.forEach(o=>{
+    const x=mkS[o.mk];o.mgMk=x&&x[0]?x[1]/x[0]*100:null;
+    o.n=o.peds.size;o.ent=(_rdEnt||{})[o.sku]||'';
+    o.novo=!!o.ent&&mgDif(o.ent,hoje)<=RD_NOVO;
+    o.mgAlta=!o.curvaA&&o.mg!=null&&o.mgMk!=null&&o.mg-o.mgMk>=RD_MARGEM;
+    o.sinal=o.n<=RD_POUCO||o.mgAlta;o.radar=o.sinal&&!o.novo;
+    o.neg={};o.conc={};o.mgC=_rdMc?_rdMc.skus[o.sku]||{}:null;
+    CANAIS.forEach(cn=>{
+      o.neg[cn]=((_rdF.neg[cn]||{})[o.sku]||[]);
+      const l=((_rdF.conc[cn]||{})[o.sku]||[]).slice().sort((a,b)=>a.em<b.em?1:-1),em=l.length?l[0].em:'';
+      const f=l.filter(x=>x.em===em);   // leitura mais recente; ganhar em um anúncio basta
+      o.conc[cn]=f.length?{st:f.some(x=>x.st==='ganha')?'ganha':f.some(x=>x.st==='perde')?'perde':f.some(x=>x.st==='pode')?'pode':'fora',l:f,em}:null;
+    });
+    _rdMarcas[o.mk]=(_rdMarcas[o.mk]||0)+1;
+  });
+  return ativos;
+}
+
+function rdVends(){return comVendedores(comMesKey(new Date())).map(v=>({nome:v.nome,ini:v.ini,cor:v.cor,canais:v.canais.concat(v.semComissao||[])}));}
+function rdAcao(sku,ini){const a=_rdAc[sku+'/'+ini];return a&&a.acao?a:null;}
+function rdCanais(){const v=document.getElementById('rdVend').value,x=v&&rdVends().find(y=>y.ini===v);return CANAIS.filter(c=>!x||x.canais.indexOf(c)>=0);}
+// Crítico = estoque a custo × parte dos canais que não vendeu em 30 dias
+function rdCrit(o,cs){return o.val*cs.filter(c=>!(o.pc[c]&&o.pc[c].q)).length/(cs.length||1);}
+
+let _rdCarregando=false;
+async function rdAbrir(forcar){
+  if(_rdCarregando||!_cache)return;_rdCarregando=true;
+  const st=document.getElementById('rdStatus');st.textContent='⏳ carregando...';
+  if(!_rdBase)document.getElementById('rdWrap').innerHTML='<div class="card lt" style="padding:30px;text-align:center">⏳ Lendo estoque, vendas, margens e negociações...</div>';
+  try{
+    const vel=Date.now()-_rdEstEm>10*60*1000||forcar;
+    await Promise.all([
+      (!_estC||vel)?loadEstoque().then(()=>{_rdEstEm=Date.now();}):0,
+      garantirCadastroMarcas(),rdFontes(forcar),rdLerAcoes(forcar),
+      rdMargemCanal(forcar).catch(e=>console.warn('[Radar] margem por canal',e&&e.message||e)),
+      mgCarregar(forcar).catch(e=>console.warn('[Radar] margens',e)),
+      rdEntradas().catch(e=>console.warn('[Radar] notas de entrada',e))
+    ]);
+    if(!_estC)throw new Error('estoque indisponível');
+    _rdBase=rdMontar();rdSelects();rdRender();
+  }catch(e){
+    console.error('[Radar]',e);st.textContent='';
+    if(!_rdBase)document.getElementById('rdWrap').innerHTML='<div class="card" style="text-align:center;padding:30px;color:var(--re)">Não consegui montar o radar ('+mgEsc(e.message||e)+').<br><button class="btn-sm" style="margin-top:10px" onclick="rdAbrir()">Tentar de novo</button></div>';
+  }finally{_rdCarregando=false;}
+}
+function rdAtualizar(){rdAbrir(true);}
+// Chamado a cada recarga do dashboard (2 min). Não mexe na tela enquanto alguém preenche uma ação.
+function rdSeAberto(){if(document.getElementById('vRadar').classList.contains('on')&&!_rdSujo)rdAbrir();}
+
+function rdSelects(){
+  const v=document.getElementById('rdVend'),m=document.getElementById('rdMarca'),av=v.value,am=m.value;
+  v.innerHTML='<option value="">Todas</option>'+rdVends().map(x=>`<option value="${x.ini}">${mgEsc(x.nome)}</option>`).join('');v.value=av;
+  const l=[...new Set(_rdBase.map(o=>o.mk))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+  m.innerHTML='<option value="">Todas</option>'+l.map(x=>`<option>${mgEsc(x)}</option>`).join('');m.value=l.indexOf(am)>=0?am:'';
+}
+
+function rdRender(){
+  if(!_rdBase)return;
+  const cs=rdCanais(),sit=document.getElementById('rdSit').value,mk=document.getElementById('rdMarca').value;
+  const vd=document.getElementById('rdVend').value,q=document.getElementById('rdQ').value.trim().toLowerCase(),hoje=mgIso(new Date());
+  const vs=rdVends().filter(x=>!vd||x.ini===vd);
+  const abertas=o=>vs.map(x=>rdAcao(o.sku,x.ini)).filter(a=>a&&!a.feita);
+  const semNeg=(o,c)=>rdTemNeg(c)&&!o.neg[c].length;
+  const F={'':()=>1,top:()=>1,zero:o=>!o.n,pouca:o=>o.n>0&&o.n<=RD_POUCO,novo:()=>1,estoque:()=>1,semneg:o=>cs.some(c=>semNeg(o,c)),
+    perde:o=>cs.some(c=>o.conc[c]&&o.conc[c].st==='perde'),semacao:o=>!vs.some(x=>rdAcao(o.sku,x.ini)),atrasada:o=>abertas(o).some(a=>a.prazo&&a.prazo<hoje)}[sit];
+  // Filtro de margem: contra a média de cada canal ou contra a marca, RD_MARGEM p.p. ou mais
+  const mgF=document.getElementById('rdMg').value,noCanal=(o,st)=>cs.some(c=>(rdMgCanal(o,c)||{}).st===st),dMk=o=>o.mg==null||o.mgMk==null?0:o.mg-o.mgMk;
+  const M={'':()=>1,cbaixa:o=>noCanal(o,'baixa'),calta:o=>noCanal(o,'alta'),mbaixa:o=>dMk(o)<=-RD_MARGEM,malta:o=>dMk(o)>=RD_MARGEM}[mgF];
+  const radar=_rdBase.filter(o=>o.radar);
+  let l=(sit==='novo'?_rdBase.filter(o=>o.sinal&&o.novo):sit==='estoque'?_rdBase.slice():radar)
+    .filter(o=>(!mk||o.mk===mk)&&(!q||(o.sku+' '+o.nome).toLowerCase().indexOf(q)>=0)&&F(o)&&M(o));
+  l.sort((a,b)=>rdCrit(b,cs)-rdCrit(a,cs)||b.val-a.val);if(sit==='top')l=l.slice(0,10);
+
+  const soma=a=>a.reduce((s,o)=>s+o.val,0),z=radar.filter(o=>!o.n),p=radar.filter(o=>o.n&&o.n<=RD_POUCO);
+  const ab=radar.reduce((s,o)=>s.concat(abertas(o)),[]),atr=ab.filter(a=>a.prazo&&a.prazo<hoje).length;
+  const k=(lbl,val,sub,cor)=>`<div class="fr-kpi" style="border-left:3px solid ${cor}"><div class="fr-kpi-lbl">${lbl}</div><div class="fr-kpi-val">${val}</div><div class="fr-kpi-row"><span class="fr-kpi-sub">${sub}</span></div></div>`;
+  document.getElementById('rdKpis').innerHTML=
+    k('SKUs no radar',radar.length,'de '+_rdBase.length+' com estoque','var(--or)')
+    +k('Sem venda em 30 dias',z.length,'estoque a custo: '+rdN(soma(z)),'#dc2626')
+    +k('De 1 a 5 pedidos',p.length,'estoque a custo: '+rdN(soma(p)),'#f59e0b')
+    +k('Margem acima do habitual',radar.filter(o=>o.mgAlta).length,RD_MARGEM+' p.p. ou mais acima da marca','#7c3aed')
+    +k('Recém-chegados',_rdBase.filter(o=>o.sinal&&o.novo).length,'entrada há até '+RD_NOVO+' dias, fora do radar','#64748b')
+    +k('Ações abertas',_rdAcOk?ab.length:'—',_rdAcOk?(atr?atr+' atrasada'+(atr>1?'s':''):'nenhuma atrasada'):'sem conexão com as ações','#16a34a');
+
+  const g={};l.forEach(o=>(g[o.mk]||(g[o.mk]=[])).push(o));
+  const mks=Object.keys(g).sort((a,b)=>soma(g[b])-soma(g[a])),todos=!!(sit||mk||q||vd||mgF),ab1=rdRender.ab||(rdRender.ab={});
+  document.getElementById('rdWrap').innerHTML=mks.map((m,i)=>{
+    const a=g[m],on=ab1[m]!==undefined?ab1[m]:(todos||i===0),nz=a.filter(o=>!o.n).length;
+    return `<div class="card" style="padding:0;overflow:hidden"><div class="rd-marca" onclick="rdMarcaAbrir(${mgEsc(JSON.stringify(m))},${!on})">
+      <h3><i>${on?'▾':'▸'}</i>${mgEsc(m)}</h3><span><b>${a.length}</b> de ${_rdMarcas[m]} SKUs com estoque</span><span><b>${nz}</b> sem venda</span>
+      <span>estoque a custo <b>${rdN(soma(a))}</b></span><span>margem da marca <b>${rdPct(a[0].mgMk)}</b></span></div>
+      ${on?`<div class="tscroll"><table class="rd-tb"><thead><tr><th>SKU / produto</th><th>Estoque</th><th>Última venda</th>${cs.map(c=>`<th style="color:${COR[c]}">${rdCurto(c)}${rdMediaCanal(c)==null?'':`<small title="Margem média do canal em ${RD_MARGEM_DIAS} dias, todos os SKUs">média ${rdPct(rdMediaCanal(c))}</small>`}</th>`).join('')}<th>Margem</th><th>Ação da semana</th></tr></thead><tbody>${a.map(o=>rdLinha(o,cs,vs,hoje)).join('')}</tbody></table></div>`:''}</div>`;
+  }).join('')||'<div class="card lt" style="padding:26px;text-align:center">Nenhum SKU nesta seleção</div>';
+  rdNotas(todos?l.length+' SKU'+(l.length===1?'':'s')+' na seleção · ':'');
+}
+function rdFiltrar(){rdRender.ab={};rdRender();}
+function rdMarcaAbrir(m,on){rdRender.ab[m]=on;rdRender();}
+function rdLinhaAbrir(s){if(_rdSujo&&!confirm('Há uma ação sem salvar. Descartar?'))return;_rdSujo=false;_rdAberto=_rdAberto===s?'':s;rdRender();}
+
+function rdLinha(o,cs,vs,hoje){
+  const on=_rdAberto===o.sku,tg=[];
+  if(!o.n)tg.push('<span class="rd-tag r">Sem venda</span>');else if(o.n<=RD_POUCO)tg.push(`<span class="rd-tag a">${o.n} pedido${o.n>1?'s':''}</span>`);
+  if(o.mgAlta)tg.push('<span class="rd-tag v">Margem alta</span>');
+  if(o.novo)tg.push(`<span class="rd-tag g">Chegou ${rdDia(o.ent)}</span>`);
+  if(_rdF.queima[o.sku])tg.push(`<span class="rd-tag z" title="Lista de queima: margem aceitável ${mgEsc(_rdF.queima[o.sku])}">Em queima</span>`);
+  const cel=c=>{
+    const n=(o.pc[c]||{}).q||0,ng=o.neg[c],k=o.conc[c],mg=rdMgCanal(o,c),e=mg&&RD_MG[mg.st];
+    return `<td><span class="rd-q ${n?'':'z'}">${rdN(n)}</span><br>`
+      +(mg?`<span class="rd-mg" style="color:${e[0]}" title="Margem ${e[2]}: ${mg.dif} contra a média do canal (${rdPct(mg.md)}), em ${mg.n} pedido${mg.n>1?'s':''} de ${RD_MARGEM_DIAS} dias">${e[1]?e[1]+' ':''}${rdPct(mg.v)}</span><br>`:'')
+      +(rdTemNeg(c)?(ng.length?`<span class="rd-tag g" title="${mgEsc(ng.map(x=>x.nome+(x.val?' '+x.val:'')+(x.fim?' até '+rdDia(x.fim):'')).join(' | '))}">${c==='Shopee'?'em promoção':'negociado'}</span>`:`<span class="rd-tag z">${c==='Shopee'?'sem promoção':'sem negoc.'}</span>`):'')
+      +(k?`<br><span class="rd-tag ${k.st==='ganha'?'g':k.st==='perde'?'r':'a'}" title="${mgEsc(k.l.map(x=>x.txt).join(' | '))} (${rdDia(k.em)})">${k.st==='ganha'?'preço ok':k.st==='perde'?'perde preço':k.st==='pode'?'ganha c/ rebate':'não compete'}</span>`:'')+'</td>';
+  };
+  const ac=vs.map(x=>{const a=rdAcao(o.sku,x.ini);if(!a)return'';const at=!a.feita&&a.prazo&&a.prazo<hoje;
+    return `<small style="color:${a.feita?'#166534':at?'#b91c1c':'var(--tx)'}"><b>${mgEsc(a.acao)}</b>${a.feita?' ✓':''} · ${mgEsc(x.nome)}${a.prazo?' · '+rdDia(a.prazo):''}</small>`;}).join('');
+  const d=o.ult?mgDif(o.ult,hoje):null;
+  return `<tr class="rd-l${on?' on':''}" onclick="rdLinhaAbrir('${o.sku}')"><td><b>${o.sku}</b> ${tg.join('')}<div class="rd-nome" title="${mgEsc(o.nome)}">${mgEsc(o.nome)}</div></td>
+    <td><b>${rdN(o.est)}</b><small>${rdN(o.val)}</small></td><td>${d==null?'<span class="rd-tag r">nenhuma</span>':rdDia(o.ult)+`<small>${d?'há '+d+' dia'+(d>1?'s':''):'hoje'}</small>`}</td>
+    ${cs.map(cel).join('')}<td><b style="color:${o.mgAlta?'#5b21b6':'var(--tx)'}">${rdPct(o.mg)}</b></td><td>${ac||'<span class="rd-tag z">definir</span>'}</td></tr>${on?rdDetalhe(o,cs,vs):''}`;
+}
+// Unidades vendidas nos canais da vendedora desde a ação, e nos mesmos dias antes dela
+function rdResultado(o,x,a){
+  const hoje=mgIso(new Date());if(a.em===hoje)return'Ação definida hoje. A partir de amanhã, a venda desde a ação aparece aqui.';
+  const n=mgDif(a.em,hoje),ant=mgAdd(a.em,-n);let d=0,e=0;
+  o.v.forEach(([dt,cn,q])=>{if(x.canais.indexOf(cn)<0)return;if(dt>=a.em)d+=q;else if(dt>=ant)e+=q;});
+  return `Desde ${rdDia(a.em)}: ${rdN(d)} un. vendida${d===1?'':'s'} (nos ${n} dia${n>1?'s':''} antes: ${rdN(e)})`;
+}
+function rdDetalhe(o,cs,vs){
+  const td=t=>`<td>${t}</td>`,dono=c=>{const x=rdVends().find(y=>y.canais.indexOf(c)>=0);return x?x.nome:'—';};
+  const rows=cs.map(c=>{const p=o.pc[c]||{},k=o.conc[c],ng=o.neg[c],mg=rdMgCanal(o,c),e=mg&&RD_MG[mg.st];return `<tr>${td(`<b style="color:${COR[c]}">${c}</b>`)}${td(mgEsc(dono(c)))}${td(rdN(p.q))}${td(p.ult?rdDia(p.ult):'nenhuma')}`
+    +td(mg?`<b style="color:${e[0]}">${rdPct(mg.v)}</b> ${e[2]}<small>canal ${rdPct(mg.md)} · ${mg.n} pedido${mg.n>1?'s':''}</small>`:`<span style="color:var(--mu)">${o.mgC?(p.q?'sem margem apurada':'sem venda'):'não consegui ler agora'}</span>`)
+    +td(ng.length?ng.map(x=>mgEsc((x.tipo?x.tipo+': ':'')+x.nome+(x.val?', '+x.val:''))+(x.fim?' (até '+rdDia(x.fim)+')':x.em?' ('+rdDia(x.em)+')':'')).filter((x,i,a)=>a.indexOf(x)===i).join('<br>'):_rdF.semNeg[c]?'não consegui ler agora':RD_COM_NEG.has(c)?`<span style="color:var(--re)">${c==='Shopee'?'sem promoção':'sem negociação'} ativa</span>`:'canal sem planilha')
+    +td(k?k.l.map(x=>mgEsc(x.txt)).join('<br>')+` <span style="color:var(--mu)">(${rdDia(k.em)})</span>`:'<span style="color:var(--mu)">sem leitura</span>')+'</tr>';}).join('');
+  const f=vs.map(x=>{
+    const a=rdAcao(o.sku,x.ini)||{},id=o.sku+x.ini;
+    return `<div><h4 style="color:${x.cor}">${mgEsc(x.nome)} <span>· ${x.canais.filter(c=>CANAIS.indexOf(c)>=0).map(rdCurto).join(', ')}</span></h4>
+      <div class="rd-f" oninput="_rdSujo=true"><select id="rdA${id}"><option value="">Sem ação</option>${RD_ACOES.map(t=>`<option ${a.acao===t?'selected':''}>${t}</option>`).join('')}</select>
+      <label>Prazo <input type="date" id="rdP${id}" value="${mgEsc(a.prazo||'')}"></label><input type="text" id="rdO${id}" maxlength="200" placeholder="Observação" value="${mgEsc(a.obs||'')}">
+      <label><input type="checkbox" id="rdF${id}" ${a.feita?'checked':''}> Feita</label><button class="faply" onclick="rdSalvar('${o.sku}','${x.ini}')" ${_rdAcOk?'':'disabled'}>Salvar</button></div>
+      <div class="rd-msg" id="rdM${id}">${!_rdAcOk?'Sem conexão com as ações agora: não dá para salvar.':a.acao&&a.em?rdResultado(o,x,a):'Nenhuma ação definida.'}</div></div>`;}).join('');
+  return `<tr class="rd-det"><td colspan="${cs.length+5}"><div class="rd-msg" style="margin:4px 0 8px">Estoque: ${mgEsc(o.vars.join(' · '))} · Última entrada: ${o.ent?mgBr(o.ent):'sem nota desde abr/26'} · Margem 90 dias: ${rdPct(o.mg)} (marca: ${rdPct(o.mgMk)})</div>
+    <div class="tscroll"><table><thead><tr><th>Canal</th><th>Vendedora</th><th>Unid. 30 d</th><th>Última venda</th><th>Margem 90 d</th><th>Negociação ativa</th><th>Competitividade</th></tr></thead><tbody>${rows}</tbody></table></div><div class="rd-ac">${f}</div></td></tr>`;
+}
+async function rdSalvar(sku,ini){
+  const g=k=>document.getElementById('rd'+k+sku+ini),m=g('M'),acao=g('A').value,ant=rdAcao(sku,ini);
+  if(!acao&&!ant){m.textContent='Escolha uma ação.';return;}
+  // a data da ação só recomeça quando a ação muda, para medir o resultado desde a decisão
+  const v={acao,prazo:g('P').value,obs:g('O').value.trim(),feita:g('F').checked,em:ant&&ant.acao===acao?ant.em:mgIso(new Date()),t:Date.now()};
+  m.textContent='Salvando...';
+  try{
+    const r=await fetch(RD_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({a:'set',p:'radar/'+sku+'/'+ini,v})}),j=await r.json();
+    if(!j||!j.ok)throw new Error((j&&j.erro)||'gravação recusada');
+    _rdAc[sku+'/'+ini]=v;_rdSujo=false;rdRender();
+  }catch(e){m.innerHTML='<span style="color:var(--re)">Não salvou ('+mgEsc(e.message||e)+'). Tente de novo.</span>';}
+}
+function rdNotas(sel){
+  const D=_rdF.data,ge=_mgData?new Date(_mgData.gerado_em):null,hm=d=>d.toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+  document.getElementById('rdStatus').textContent=(sel||'')+'Vendas lidas às '+new Date(_ultimoLoadOk||Date.now()).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+  document.getElementById('rdNotas').innerHTML=
+    (_rdF.falhas.length?`<div style="color:var(--re)">Não consegui ler agora: ${mgEsc(_rdF.falhas.join(', '))}.</div>`:'')
+    +`<b>Quem entra:</b> SKU com estoque disponível e até ${RD_POUCO} pedidos em ${RD_DIAS} dias, ou fora da curva A com margem ${RD_MARGEM} p.p. ou mais acima da marca. Variações somam no SKU pai.<br>`
+    +`<b>Em cada canal:</b> unidades vendidas em ${RD_DIAS} dias, se há negociação valendo hoje (na Shopee, se o anúncio está em promoção) e como está o preço contra o concorrente na última conferência.<br>`
+    +`<b>Ordem:</b> estoque a custo × parte dos canais sem venda. <b>Margem:</b> Ge Finance, últimos ${RD_MARGEM_DIAS} dias, sem rebate e verba. `
+    +(_rdMc?`Em cada canal ela só aparece onde o SKU vendeu: <span style="color:#5b21b6">▲ alta</span> ou <span style="color:#b91c1c">▼ baixa</span> quando está ${RD_MARGEM} p.p. ou mais longe da média do canal. O filtro de margem usa essa mesma distância, contra o canal ou contra a marca. Pedidos até ${rdDia(_rdMc.ate)}, sem Outlet.<br>`:'<span style="color:var(--re)">Não consegui ler a margem por canal agora.</span><br>')
+    +`<b>Atualização:</b> vendas a cada 2 minutos, conforme o Kondado grava; estoque a cada 10 minutos; ${_rdMc?'margem uma vez por dia':'margem de hora em hora'+(ge&&!isNaN(ge)?' (Ge '+hm(ge)+')':'')}. `
+    +`Negociações e preços seguem o último registro das planilhas: Mercado Livre ${rdDia(D.ml)}, Casas Bahia ${rdDia(D.cb)}, Magalu ${rdDia(D.mg)}, Shopee ${rdDia(D.sh)} (concorrência ${rdDia(D.shk)}), Amazon ${rdDia(D.amz)}.<br>`
+    +'<b>Sem leitura de concorrente:</b> Amazon, Casas Bahia, Carrefour e TikTok Shop.';
+}
 </script>
 <div id="tvBox"></div>
 <button id="tvSair" onclick="tvSair()" title="Voltar ao modo normal (Esc)">✕ Sair do Modo TV</button>
