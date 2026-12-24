@@ -1,20 +1,20 @@
 {
-  "gerado_em": "2026-12-24T02:13:51.251Z",
-  "gerado_em_br": "23/12/2026, 23:13:51",
+  "gerado_em": "2026-12-24T09:49:34.743Z",
+  "gerado_em_br": "24/12/2026, 06:49:34",
   "dia_referencia": "24/12/2026",
   "dia_ontem": "23/12/2026",
   "resumo_dia": {
-    "faturamento": 74678,
-    "pedidos": 1,
-    "ticket_medio": 74678,
+    "faturamento": 247625,
+    "pedidos": 3,
+    "ticket_medio": 82541.67,
     "meta_total": 97865,
-    "pct_meta": 76.3,
+    "pct_meta": 253,
     "por_canal": {
       "Mercado Livre": {
-        "faturamento": 0,
-        "pedidos": 0,
+        "faturamento": 5339,
+        "pedidos": 1,
         "meta": 42650,
-        "pct_meta": 0
+        "pct_meta": 12.5
       },
       "Casas Bahia": {
         "faturamento": 0,
@@ -29,10 +29,10 @@
         "pct_meta": 925.5
       },
       "Shopee": {
-        "faturamento": 0,
-        "pedidos": 0,
+        "faturamento": 167608,
+        "pedidos": 1,
         "meta": 10951,
-        "pct_meta": 0
+        "pct_meta": 1530.5
       },
       "Amazon": {
         "faturamento": 0,
@@ -61,20 +61,20 @@
     }
   },
   "ontem": {
-    "faturamento": 10143313,
-    "pedidos": 140
+    "faturamento": 10346087,
+    "pedidos": 145
   },
   "resumo_mes": {
     "mes": "12/2026",
-    "faturamento": 339448526,
-    "pedidos": 4921,
+    "faturamento": 339824247,
+    "pedidos": 4928,
     "meta_mensal": 8490000,
-    "pct_meta": 3998.2,
-    "projecao_final": 438454346.08,
+    "pct_meta": 4002.6,
+    "projecao_final": 438939652.38,
     "por_canal": {
       "Mercado Livre": {
-        "faturamento": 104490077,
-        "pedidos": 2412
+        "faturamento": 104508954,
+        "pedidos": 2415
       },
       "Casas Bahia": {
         "faturamento": 35474365,
@@ -85,12 +85,12 @@
         "pedidos": 324
       },
       "Shopee": {
-        "faturamento": 96635294,
-        "pedidos": 1078
+        "faturamento": 96890462,
+        "pedidos": 1081
       },
       "Amazon": {
-        "faturamento": 59303743,
-        "pedidos": 817
+        "faturamento": 59405419,
+        "pedidos": 818
       },
       "Amazon Fulfillment": {
         "faturamento": 0,
@@ -124,10 +124,10 @@
     {
       "sku": "TI1667",
       "desc": "Fogao a Gas Mueller MFI5BC 5 Bocas Titanio Mesa Esmaltado - Bivolt",
-      "qtd": 883,
-      "fat": 17510197,
+      "qtd": 884,
+      "fat": 17517896,
       "canais": {
-        "Amazon": 434,
+        "Amazon": 435,
         "Mercado Livre": 243,
         "Shopee": 187,
         "Magazine Luiza": 14,
@@ -151,11 +151,11 @@
     {
       "sku": "TI1562",
       "desc": "Fogao a Gas Mueller 5 bocas Decorato Vetro Inox Sem Timer - Bivolt",
-      "qtd": 384,
-      "fat": 15021195,
+      "qtd": 385,
+      "fat": 15038094,
       "canais": {
+        "Shopee": 73,
         "Mercado Livre": 146,
-        "Shopee": 72,
         "Casas Bahia": 24,
         "Amazon": 124,
         "Magazine Luiza": 12,
@@ -205,10 +205,10 @@
     {
       "sku": "TI1565",
       "desc": "Cooktop a Gas Mueller 5 bocas Ultra Chama Mesa Vidro Preto - Bivolt",
-      "qtd": 316,
-      "fat": 4698284,
+      "qtd": 318,
+      "fat": 4708962,
       "canais": {
-        "Mercado Livre": 167,
+        "Mercado Livre": 169,
         "Shopee": 111,
         "Amazon": 16,
         "Magazine Luiza": 21,
@@ -247,10 +247,10 @@
     {
       "sku": "SS005",
       "desc": "Caixa de Som Ssound Vegas 2 Portatil Preto LED Bluetooth TWS - 700w",
-      "qtd": 210,
-      "fat": 2284248,
+      "qtd": 213,
+      "fat": 2297445,
       "canais": {
-        "Shopee": 172,
+        "Shopee": 175,
         "TikTok Shop": 2,
         "Casas Bahia": 6,
         "Magazine Luiza": 7,
@@ -504,13 +504,13 @@
   ],
   "historico_por_dia": {
     "24/12/2026": {
-      "fat": 74678,
-      "peds": 1,
+      "fat": 247625,
+      "peds": 3,
       "canais": {
-        "Mercado Livre": 0,
+        "Mercado Livre": 5339,
         "Casas Bahia": 0,
         "Magazine Luiza": 74678,
-        "Shopee": 0,
+        "Shopee": 167608,
         "Amazon": 0,
         "Amazon Fulfillment": 0,
         "Carrefour": 0,
@@ -518,14 +518,14 @@
       }
     },
     "23/12/2026": {
-      "fat": 10143313,
-      "peds": 140,
+      "fat": 10346087,
+      "peds": 145,
       "canais": {
-        "Mercado Livre": 1595193,
+        "Mercado Livre": 1608731,
         "Casas Bahia": 575475,
         "Magazine Luiza": 1080389,
-        "Shopee": 2932402,
-        "Amazon": 3866586,
+        "Shopee": 3019962,
+        "Amazon": 3968262,
         "Amazon Fulfillment": 0,
         "Carrefour": 84618,
         "TikTok Shop": 3575
