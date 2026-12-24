@@ -759,6 +759,9 @@ body:not(.tv-on) #tvSair{display:none;}
 .rd-marca h3 i{font-style:normal;color:var(--or);display:inline-block;width:16px;}
 .rd-marca span{font-size:.66rem;font-weight:700;color:var(--mu);}
 .rd-marca span b{color:var(--tx);font-weight:900;}
+#rdKpis .fr-kpi{cursor:pointer;}
+#rdKpis .fr-kpi:hover,#rdKpis .fr-kpi:focus-visible{box-shadow:0 0 0 2px var(--bd);outline:none;}
+#rdKpis .fr-kpi.on{background:#fffbf2;box-shadow:0 0 0 2px var(--or);}
 .rd-marca .rd-al{margin-left:auto;display:flex;align-items:center;flex-wrap:wrap;gap:3px;color:#b91c1c;}
 .rd-marca .rd-al em{font-style:normal;font-size:.6rem;margin:0;padding:2px 7px;}.rd-marca .rd-al em b{color:inherit;}
 .rd-tb{width:100%;border-collapse:collapse;border-top:1px solid var(--bd);}
@@ -1064,18 +1067,20 @@ body:not(.tv-on) #tvSair{display:none;}
         <label>Marca:</label>
         <select id="rdMarca" onchange="rdFiltrar()"><option value="">Todas</option></select>
         <label>Mostrar:</label>
-        <select id="rdSit" onchange="rdFiltrar()">
+        <select id="rdSit" onchange="_rdNegAuto=false;rdFiltrar()">
           <option value="">Todos do radar</option>
           <option value="top">10 mais críticos</option>
           <option value="zero">Sem venda em 30 dias</option>
           <option value="pouca">De 1 a 5 pedidos</option>
-          <option value="semneg">Com canal sem negociação</option>
           <option value="perde">Concorrente mais barato</option>
           <option value="semacao">Sem ação definida</option>
+          <option value="abertas">Com ação aberta</option>
           <option value="atrasada">Ação atrasada</option>
           <option value="novo">Recém-chegados (fora do radar)</option>
           <option value="estoque">Todos com estoque</option>
         </select>
+        <label>Sem negociação:</label>
+        <select id="rdNeg" onchange="rdNegMudou()"><option value="">Escolher canal</option></select>
         <label>Margem:</label>
         <select id="rdMg" onchange="rdFiltrar()">
           <option value="">Todas</option>
@@ -7927,7 +7932,7 @@ const RD_PLAN={ml:'1K5K202hEHvFnVQKDy4TxpODCxEc8eUAajb9wUFAIjUQ',cb:'1q4DQm2Z0hJ
 const RD_COM_NEG=new Set(['Mercado Livre','Casas Bahia','Magazine Luiza','Shopee','Amazon']); // canais com planilha de negociação
 let _rdMc=null,_rdMcEm=0;
 let _rdF=null,_rdFEm=0,_rdBusy=null,_rdEnt=null,_rdEntEm=0,_rdEstEm=0;
-let _rdAc={},_rdAcOk=false,_rdAcEm=0,_rdBase=null,_rdAberto='',_rdSujo=false,_rdMarcas={};
+let _rdAc={},_rdAcOk=false,_rdAcEm=0,_rdBase=null,_rdAberto='',_rdSujo=false,_rdMarcas={},_rdNegAuto=false;
 
 function rdPai(s){const m=/^(TI|SS)\d+/.exec(String(s||'').trim().toUpperCase());return m&&!RD_FORA.has(m[0])?m[0]:'';}
 function rdEspelho(s){return /-(A|ML|V)$/i.test(s);}
@@ -8128,41 +8133,42 @@ function rdSelects(){
 
 function rdRender(){
   if(!_rdBase)return;
-  const cs=rdCanais(),sit=document.getElementById('rdSit').value,mk=document.getElementById('rdMarca').value;
+  const cs=rdCanais(),nc=rdSelNeg(cs),sit=document.getElementById('rdSit').value,mk=document.getElementById('rdMarca').value;
   const vd=document.getElementById('rdVend').value,q=document.getElementById('rdQ').value.trim().toLowerCase(),hoje=mgIso(new Date());
   const vs=rdVends().filter(x=>!vd||x.ini===vd);
   const abertas=o=>vs.map(x=>rdAcao(o.sku,x.ini)).filter(a=>a&&!a.feita);
   const semNeg=(o,c)=>rdTemNeg(c)&&!o.neg[c].length;
-  const F={'':()=>1,top:()=>1,zero:o=>!o.n,pouca:o=>o.n>0&&o.n<=RD_POUCO,novo:()=>1,estoque:()=>1,semneg:o=>cs.some(c=>semNeg(o,c)),
+  const F={'':()=>1,top:()=>1,zero:o=>!o.n,pouca:o=>o.n>0&&o.n<=RD_POUCO,novo:()=>1,estoque:()=>1,abertas:o=>abertas(o).length>0,
     perde:o=>cs.some(c=>o.conc[c]&&o.conc[c].st==='perde'),semacao:o=>!vs.some(x=>rdAcao(o.sku,x.ini)),atrasada:o=>abertas(o).some(a=>a.prazo&&a.prazo<hoje)}[sit];
   // Filtro de margem: contra a média de cada canal ou contra a marca, RD_MARGEM p.p. ou mais
   const mgF=document.getElementById('rdMg').value,noCanal=(o,st)=>cs.some(c=>(rdMgCanal(o,c)||{}).st===st),dMk=o=>o.mg==null||o.mgMk==null?0:o.mg-o.mgMk;
   const M={'':()=>1,cbaixa:o=>noCanal(o,'baixa'),calta:o=>noCanal(o,'alta'),mbaixa:o=>dMk(o)<=-RD_MARGEM,malta:o=>dMk(o)>=RD_MARGEM}[mgF];
-  const radar=_rdBase.filter(o=>o.radar);
-  let l=(sit==='novo'?_rdBase.filter(o=>o.sinal&&o.novo):sit==='estoque'?_rdBase.slice():radar)
-    .filter(o=>(!mk||o.mk===mk)&&(!q||(o.sku+' '+o.nome).toLowerCase().indexOf(q)>=0)&&F(o)&&M(o));
+  // Os cartões contam dentro da marca, do canal sem negociação e da busca escolhidos; clicar neles filtra a lista
+  const E=o=>(!mk||o.mk===mk)&&(!q||(o.sku+' '+o.nome).toLowerCase().indexOf(q)>=0)&&(!nc||(nc==='*'?cs.some(c=>semNeg(o,c)):semNeg(o,nc)));
+  const base=_rdBase.filter(E),radar=base.filter(o=>o.radar),novos=base.filter(o=>o.sinal&&o.novo);
+  let l=(sit==='novo'?novos:sit==='estoque'?base:radar).filter(o=>F(o)&&M(o));
   l.sort((a,b)=>rdCrit(b,cs)-rdCrit(a,cs)||b.val-a.val);if(sit==='top')l=l.slice(0,10);
 
   const soma=a=>a.reduce((s,o)=>s+o.val,0),z=radar.filter(o=>!o.n),p=radar.filter(o=>o.n&&o.n<=RD_POUCO);
   const ab=radar.reduce((s,o)=>s.concat(abertas(o)),[]),atr=ab.filter(a=>a.prazo&&a.prazo<hoje).length;
-  const k=(lbl,val,sub,cor)=>`<div class="fr-kpi" style="border-left:3px solid ${cor}"><div class="fr-kpi-lbl">${lbl}</div><div class="fr-kpi-val">${val}</div><div class="fr-kpi-row"><span class="fr-kpi-sub">${sub}</span></div></div>`;
+  const k=(lbl,val,sub,cor,s,m)=>`<div class="fr-kpi${(s||m)&&sit===s&&mgF===(m||'')?' on':''}" role="button" tabindex="0" title="Clique para ver só estes SKUs" onclick="rdCartao('${s}','${m||''}')" onkeydown="if(event.key==='Enter')this.click()" style="border-left:3px solid ${cor}"><div class="fr-kpi-lbl">${lbl}</div><div class="fr-kpi-val">${val}</div><div class="fr-kpi-row"><span class="fr-kpi-sub">${sub}</span></div></div>`;
   document.getElementById('rdKpis').innerHTML=
-    k('SKUs no radar',radar.length,'de '+_rdBase.length+' com estoque','var(--or)')
-    +k('Sem venda em 30 dias',z.length,'estoque a custo: '+rdN(soma(z)),'#dc2626')
-    +k('De 1 a 5 pedidos',p.length,'estoque a custo: '+rdN(soma(p)),'#f59e0b')
-    +k('Margem acima do habitual',radar.filter(o=>o.mgAlta).length,RD_MARGEM+' p.p. ou mais acima da marca','#7c3aed')
-    +k('Recém-chegados',_rdBase.filter(o=>o.sinal&&o.novo).length,'entrada há até '+RD_NOVO+' dias, fora do radar','#64748b')
-    +k('Ações abertas',_rdAcOk?ab.length:'—',_rdAcOk?(atr?atr+' atrasada'+(atr>1?'s':''):'nenhuma atrasada'):'sem conexão com as ações','#16a34a');
+    k('SKUs no radar',radar.length,'de '+base.length+' com estoque','var(--or)','')
+    +k('Sem venda em 30 dias',z.length,'estoque a custo: '+rdN(soma(z)),'#dc2626','zero')
+    +k('De 1 a 5 pedidos',p.length,'estoque a custo: '+rdN(soma(p)),'#f59e0b','pouca')
+    +k('Margem acima do habitual',radar.filter(o=>dMk(o)>=RD_MARGEM).length,RD_MARGEM+' p.p. ou mais acima da marca','#7c3aed','','malta')
+    +k('Recém-chegados',novos.length,'entrada há até '+RD_NOVO+' dias, fora do radar','#64748b','novo')
+    +k('Ações abertas',_rdAcOk?ab.length:'—',_rdAcOk?(atr?atr+' atrasada'+(atr>1?'s':''):'nenhuma atrasada'):'sem conexão com as ações','#16a34a','abertas');
 
   const g={};l.forEach(o=>(g[o.mk]||(g[o.mk]=[])).push(o));
-  const mks=Object.keys(g).sort((a,b)=>soma(g[b])-soma(g[a])),todos=!!(sit||mk||q||vd||mgF),ab1=rdRender.ab||(rdRender.ab={});
+  const mks=Object.keys(g).sort((a,b)=>soma(g[b])-soma(g[a])),todos=!!(sit||mk||q||vd||mgF||nc),ab1=rdRender.ab||(rdRender.ab={});
   document.getElementById('rdWrap').innerHTML=mks.map((m,i)=>{
     const a=g[m],on=ab1[m]!==undefined?ab1[m]:(todos||i===0),nz=a.filter(o=>!o.n).length;
     return `<div class="card" style="padding:0;overflow:hidden"><div class="rd-marca" onclick="rdMarcaAbrir(${mgEsc(JSON.stringify(m))},${!on})">
       <h3><i>${on?'▾':'▸'}</i>${mgEsc(m)}</h3><span><b>${a.length}</b> de ${_rdMarcas[m]} SKUs com estoque</span><span><b>${nz}</b> sem venda</span>
       <span>estoque a custo <b>${rdN(soma(a))}</b></span><span>margem da marca <b>${rdPct(a[0].mgMk)}</b></span>${on?'':rdAlertaNeg(a,cs)}</div>
       ${on?`<div class="tscroll"><table class="rd-tb"><thead><tr><th>SKU / produto</th><th>Estoque</th><th>Última venda</th>${cs.map(c=>`<th style="color:${COR[c]}">${rdCurto(c)}${rdMediaCanal(c)==null?'':`<small title="Margem média do canal em ${RD_MARGEM_DIAS} dias, todos os SKUs">média ${rdPct(rdMediaCanal(c))}</small>`}</th>`).join('')}<th>Margem</th><th>Ação da semana</th></tr></thead><tbody>${a.map(o=>rdLinha(o,cs,vs,hoje)).join('')}</tbody></table></div>`:''}</div>`;
-  }).join('')||'<div class="card lt" style="padding:26px;text-align:center">Nenhum SKU nesta seleção</div>';
+  }).join('')||'<div class="card lt" style="padding:26px;text-align:center">'+(nc&&nc!=='*'&&!rdTemNeg(nc)?'Não consegui ler as negociações deste canal agora':'Nenhum SKU nesta seleção')+'</div>';
   rdNotas(todos?l.length+' SKU'+(l.length===1?'':'s')+' na seleção · ':'');
 }
 // Marca fechada: canais com SKU sem negociação valendo hoje (na Shopee, sem promoção).
@@ -8174,6 +8180,25 @@ function rdAlertaNeg(a,cs){
     return `<em class="rd-tag ${tds?'r':'a'}" title="${s.length} de ${l.length} SKUs ${oq}: ${s.slice(0,12).map(o=>o.sku).join(', ')}${s.length>12?' e mais '+(s.length-12):''}">${rdCurto(c)}${c==='Shopee'?' sem promoção':''} <b>${tds?(s.length>1?'todos':s.length):s.length}</b></em>`;
   }).join('');
   return t?`<span class="rd-al">⚠ Não negociado: ${t}</span>`:'';
+}
+// Cartão do topo: filtra a lista por ele; clicar de novo volta para todos do radar
+function rdCartao(s,m){
+  const S=document.getElementById('rdSit'),G=document.getElementById('rdMg'),on=S.value===s&&G.value===m;
+  S.value=on?'':s;G.value=on?'':m;_rdNegAuto=false;rdFiltrar();
+}
+// Filtro "Sem negociação": só canais com planilha e, com vendedora escolhida, só os dela
+function rdSelNeg(cs){
+  const e=document.getElementById('rdNeg'),v=e.value,l=cs.filter(c=>RD_COM_NEG.has(c));
+  e.innerHTML='<option value="">Escolher canal</option>'+l.map(c=>`<option value="${c}">${rdCurto(c)}${c==='Shopee'?' (sem promoção)':''}</option>`).join('')+'<option value="*">Em qualquer canal</option>';
+  e.value=v==='*'||l.indexOf(v)>=0?v:'';
+  if(!e.value&&_rdNegAuto){document.getElementById('rdSit').value='';_rdNegAuto=false;}
+  return e.value;
+}
+// Escolher o canal abre a lista para todos com estoque; limpar volta para o radar
+function rdNegMudou(){
+  const S=document.getElementById('rdSit'),v=document.getElementById('rdNeg').value;
+  if(v&&!S.value&&!document.getElementById('rdMg').value){S.value='estoque';_rdNegAuto=true;}
+  rdFiltrar();
 }
 function rdFiltrar(){rdRender.ab={};rdRender();}
 function rdMarcaAbrir(m,on){rdRender.ab[m]=on;rdRender();}
@@ -8240,6 +8265,7 @@ function rdNotas(sel){
   document.getElementById('rdNotas').innerHTML=
     (_rdF.falhas.length?`<div style="color:var(--re)">Não consegui ler agora: ${mgEsc(_rdF.falhas.join(', '))}.</div>`:'')
     +`<b>Quem entra:</b> SKU com estoque disponível e até ${RD_POUCO} pedidos em ${RD_DIAS} dias, ou fora da curva A com margem ${RD_MARGEM} p.p. ou mais acima da marca. Variações somam no SKU pai.<br>`
+    +'<b>Cartões do topo:</b> clique para ver só aqueles SKUs e clique de novo para voltar. <b>Sem negociação:</b> escolha o canal para ver todos os SKUs com estoque sem negociação valendo nele; em Mostrar dá para ficar só com o radar.<br>'
     +'<b>Alerta na marca fechada:</b> quantos SKUs estão sem negociação em cada canal (na Shopee, sem promoção). Vermelho quando são todos. Recém-chegados, Carrefour e TikTok Shop não entram.<br>'
     +`<b>Em cada canal:</b> unidades vendidas em ${RD_DIAS} dias, se há negociação valendo hoje (na Shopee, se o anúncio está em promoção) e como está o preço contra o concorrente na última conferência.<br>`
     +`<b>Ordem:</b> estoque a custo × parte dos canais sem venda. <b>Margem:</b> Ge Finance, últimos ${RD_MARGEM_DIAS} dias, sem rebate e verba. `
