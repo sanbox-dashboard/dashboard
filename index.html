@@ -759,6 +759,8 @@ body:not(.tv-on) #tvSair{display:none;}
 .rd-marca h3 i{font-style:normal;color:var(--or);display:inline-block;width:16px;}
 .rd-marca span{font-size:.66rem;font-weight:700;color:var(--mu);}
 .rd-marca span b{color:var(--tx);font-weight:900;}
+.rd-marca .rd-al{margin-left:auto;display:flex;align-items:center;flex-wrap:wrap;gap:3px;color:#b91c1c;}
+.rd-marca .rd-al em{font-style:normal;font-size:.6rem;margin:0;padding:2px 7px;}.rd-marca .rd-al em b{color:inherit;}
 .rd-tb{width:100%;border-collapse:collapse;border-top:1px solid var(--bd);}
 .rd-tb th{padding:6px 8px;text-align:center;}
 .rd-tb th:first-child{text-align:left;padding-left:14px;}
@@ -8158,10 +8160,20 @@ function rdRender(){
     const a=g[m],on=ab1[m]!==undefined?ab1[m]:(todos||i===0),nz=a.filter(o=>!o.n).length;
     return `<div class="card" style="padding:0;overflow:hidden"><div class="rd-marca" onclick="rdMarcaAbrir(${mgEsc(JSON.stringify(m))},${!on})">
       <h3><i>${on?'▾':'▸'}</i>${mgEsc(m)}</h3><span><b>${a.length}</b> de ${_rdMarcas[m]} SKUs com estoque</span><span><b>${nz}</b> sem venda</span>
-      <span>estoque a custo <b>${rdN(soma(a))}</b></span><span>margem da marca <b>${rdPct(a[0].mgMk)}</b></span></div>
+      <span>estoque a custo <b>${rdN(soma(a))}</b></span><span>margem da marca <b>${rdPct(a[0].mgMk)}</b></span>${on?'':rdAlertaNeg(a,cs)}</div>
       ${on?`<div class="tscroll"><table class="rd-tb"><thead><tr><th>SKU / produto</th><th>Estoque</th><th>Última venda</th>${cs.map(c=>`<th style="color:${COR[c]}">${rdCurto(c)}${rdMediaCanal(c)==null?'':`<small title="Margem média do canal em ${RD_MARGEM_DIAS} dias, todos os SKUs">média ${rdPct(rdMediaCanal(c))}</small>`}</th>`).join('')}<th>Margem</th><th>Ação da semana</th></tr></thead><tbody>${a.map(o=>rdLinha(o,cs,vs,hoje)).join('')}</tbody></table></div>`:''}</div>`;
   }).join('')||'<div class="card lt" style="padding:26px;text-align:center">Nenhum SKU nesta seleção</div>';
   rdNotas(todos?l.length+' SKU'+(l.length===1?'':'s')+' na seleção · ':'');
+}
+// Marca fechada: canais com SKU sem negociação valendo hoje (na Shopee, sem promoção).
+// Ficam fora os recém-chegados e os canais sem planilha de negociação ou que não deu para ler agora.
+function rdAlertaNeg(a,cs){
+  const l=a.filter(o=>!o.novo),t=cs.map(c=>{
+    const s=rdTemNeg(c)?l.filter(o=>!o.neg[c].length):[];if(!s.length)return'';
+    const oq=c==='Shopee'?'sem promoção':'sem negociação ativa',tds=s.length===l.length;
+    return `<em class="rd-tag ${tds?'r':'a'}" title="${s.length} de ${l.length} SKUs ${oq}: ${s.slice(0,12).map(o=>o.sku).join(', ')}${s.length>12?' e mais '+(s.length-12):''}">${rdCurto(c)}${c==='Shopee'?' sem promoção':''} <b>${tds?(s.length>1?'todos':s.length):s.length}</b></em>`;
+  }).join('');
+  return t?`<span class="rd-al">⚠ Não negociado: ${t}</span>`:'';
 }
 function rdFiltrar(){rdRender.ab={};rdRender();}
 function rdMarcaAbrir(m,on){rdRender.ab[m]=on;rdRender();}
@@ -8228,6 +8240,7 @@ function rdNotas(sel){
   document.getElementById('rdNotas').innerHTML=
     (_rdF.falhas.length?`<div style="color:var(--re)">Não consegui ler agora: ${mgEsc(_rdF.falhas.join(', '))}.</div>`:'')
     +`<b>Quem entra:</b> SKU com estoque disponível e até ${RD_POUCO} pedidos em ${RD_DIAS} dias, ou fora da curva A com margem ${RD_MARGEM} p.p. ou mais acima da marca. Variações somam no SKU pai.<br>`
+    +'<b>Alerta na marca fechada:</b> quantos SKUs estão sem negociação em cada canal (na Shopee, sem promoção). Vermelho quando são todos. Recém-chegados, Carrefour e TikTok Shop não entram.<br>'
     +`<b>Em cada canal:</b> unidades vendidas em ${RD_DIAS} dias, se há negociação valendo hoje (na Shopee, se o anúncio está em promoção) e como está o preço contra o concorrente na última conferência.<br>`
     +`<b>Ordem:</b> estoque a custo × parte dos canais sem venda. <b>Margem:</b> Ge Finance, últimos ${RD_MARGEM_DIAS} dias, sem rebate e verba. `
     +(_rdMc?`Em cada canal ela só aparece onde o SKU vendeu: <span style="color:#5b21b6">▲ alta</span> ou <span style="color:#b91c1c">▼ baixa</span> quando está ${RD_MARGEM} p.p. ou mais longe da média do canal. O filtro de margem usa essa mesma distância, contra o canal ou contra a marca. Pedidos até ${rdDia(_rdMc.ate)}, sem Outlet.<br>`:'<span style="color:var(--re)">Não consegui ler a margem por canal agora.</span><br>')
