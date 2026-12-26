@@ -1,20 +1,20 @@
 {
-  "gerado_em": "2026-12-26T02:44:51.994Z",
-  "gerado_em_br": "25/12/2026, 23:44:51",
+  "gerado_em": "2026-12-26T09:25:06.492Z",
+  "gerado_em_br": "26/12/2026, 06:25:06",
   "dia_referencia": "26/12/2026",
   "dia_ontem": "25/12/2026",
   "resumo_dia": {
-    "faturamento": 107715,
-    "pedidos": 2,
-    "ticket_medio": 53857.5,
+    "faturamento": 220801,
+    "pedidos": 5,
+    "ticket_medio": 44160.2,
     "meta_total": 146797,
-    "pct_meta": 73.4,
+    "pct_meta": 150.4,
     "por_canal": {
       "Mercado Livre": {
-        "faturamento": 0,
-        "pedidos": 0,
+        "faturamento": 33098,
+        "pedidos": 2,
         "meta": 63975,
-        "pct_meta": 0
+        "pct_meta": 51.7
       },
       "Casas Bahia": {
         "faturamento": 0,
@@ -29,10 +29,10 @@
         "pct_meta": 890
       },
       "Shopee": {
-        "faturamento": 0,
-        "pedidos": 0,
+        "faturamento": 79988,
+        "pedidos": 1,
         "meta": 16426,
-        "pct_meta": 0
+        "pct_meta": 487
       },
       "Amazon": {
         "faturamento": 0,
@@ -61,20 +61,20 @@
     }
   },
   "ontem": {
-    "faturamento": 6178509,
-    "pedidos": 103
+    "faturamento": 6186308,
+    "pedidos": 104
   },
   "resumo_mes": {
     "mes": "12/2026",
-    "faturamento": 345210207,
-    "pedidos": 5018,
+    "faturamento": 345331092,
+    "pedidos": 5022,
     "meta_mensal": 8490000,
-    "pct_meta": 4066.1,
-    "projecao_final": 411596785.27,
+    "pct_meta": 4067.5,
+    "projecao_final": 411740917.38,
     "por_canal": {
       "Mercado Livre": {
-        "faturamento": 106952644,
-        "pedidos": 2486
+        "faturamento": 106993541,
+        "pedidos": 2489
       },
       "Casas Bahia": {
         "faturamento": 36028209,
@@ -85,8 +85,8 @@
         "pedidos": 337
       },
       "Shopee": {
-        "faturamento": 94730139,
-        "pedidos": 1052
+        "faturamento": 94810127,
+        "pedidos": 1053
       },
       "Amazon": {
         "faturamento": 63160187,
@@ -234,10 +234,10 @@
     {
       "sku": "TI1514",
       "desc": "Fogao a Gas Mueller 5 bocas Decorato Vetro Inox com Timer-Bivolt",
-      "qtd": 221,
-      "fat": 8735990,
+      "qtd": 222,
+      "fat": 8755589,
       "canais": {
-        "Mercado Livre": 140,
+        "Mercado Livre": 141,
         "Casas Bahia": 9,
         "Shopee": 14,
         "Magazine Luiza": 24,
@@ -288,10 +288,10 @@
     {
       "sku": "TI1524",
       "desc": "Tanquinho de Lavar Roupa Mueller Plus 4,5kg 40 Litros Branco - 127v",
-      "qtd": 160,
-      "fat": 3631140,
+      "qtd": 161,
+      "fat": 3638939,
       "canais": {
-        "Mercado Livre": 77,
+        "Mercado Livre": 78,
         "Shopee": 19,
         "Magazine Luiza": 18,
         "Casas Bahia": 3,
@@ -504,13 +504,13 @@
   ],
   "historico_por_dia": {
     "26/12/2026": {
-      "fat": 107715,
-      "peds": 2,
+      "fat": 220801,
+      "peds": 5,
       "canais": {
-        "Mercado Livre": 0,
+        "Mercado Livre": 33098,
         "Casas Bahia": 0,
         "Magazine Luiza": 107715,
-        "Shopee": 0,
+        "Shopee": 79988,
         "Amazon": 0,
         "Amazon Fulfillment": 0,
         "Carrefour": 0,
@@ -518,10 +518,10 @@
       }
     },
     "25/12/2026": {
-      "fat": 6178509,
-      "peds": 103,
+      "fat": 6186308,
+      "peds": 104,
       "canais": {
-        "Mercado Livre": 1884164,
+        "Mercado Livre": 1891963,
         "Casas Bahia": 255823,
         "Magazine Luiza": 487069,
         "Shopee": 1258619,
