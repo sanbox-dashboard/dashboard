@@ -1,44 +1,44 @@
 {
-  "gerado_em": "2026-12-29T05:54:17.196Z",
-  "gerado_em_br": "29/12/2026, 02:54:17",
+  "gerado_em": "2026-12-29T14:31:29.618Z",
+  "gerado_em_br": "29/12/2026, 11:31:29",
   "dia_referencia": "29/12/2026",
   "dia_ontem": "28/12/2026",
   "resumo_dia": {
-    "faturamento": 362232,
-    "pedidos": 5,
-    "ticket_medio": 72446.4,
+    "faturamento": 3893473,
+    "pedidos": 51,
+    "ticket_medio": 76342.61,
     "meta_total": 205720,
-    "pct_meta": 176.1,
+    "pct_meta": 1892.6,
     "por_canal": {
       "Mercado Livre": {
-        "faturamento": 19538,
-        "pedidos": 2,
+        "faturamento": 607375,
+        "pedidos": 28,
         "meta": 89654,
-        "pct_meta": 21.8
+        "pct_meta": 677.5
       },
       "Casas Bahia": {
-        "faturamento": 0,
-        "pedidos": 0,
+        "faturamento": 645614,
+        "pedidos": 4,
         "meta": 15508,
-        "pct_meta": 0
+        "pct_meta": 4163.1
       },
       "Magazine Luiza": {
-        "faturamento": 0,
-        "pedidos": 0,
+        "faturamento": 1152556,
+        "pedidos": 6,
         "meta": 16962,
-        "pct_meta": 0
+        "pct_meta": 6794.9
       },
       "Shopee": {
-        "faturamento": 164673,
-        "pedidos": 2,
+        "faturamento": 329530,
+        "pedidos": 6,
         "meta": 23019,
-        "pct_meta": 715.4
+        "pct_meta": 1431.6
       },
       "Amazon": {
-        "faturamento": 178021,
-        "pedidos": 1,
+        "faturamento": 1154198,
+        "pedidos": 6,
         "meta": 65423,
-        "pct_meta": 272.1
+        "pct_meta": 1764.2
       },
       "Amazon Fulfillment": {
         "faturamento": 0,
@@ -61,36 +61,36 @@
     }
   },
   "ontem": {
-    "faturamento": 13125403,
+    "faturamento": 13763318,
     "pedidos": 199
   },
   "resumo_mes": {
     "mes": "12/2026",
-    "faturamento": 381136199,
-    "pedidos": 5537,
-    "meta_mensal": 8490000,
-    "pct_meta": 4489.2,
-    "projecao_final": 407421454.1,
+    "faturamento": 385306343,
+    "pedidos": 5582,
+    "meta_mensal": 7000000,
+    "pct_meta": 5504.4,
+    "projecao_final": 411879194.24,
     "por_canal": {
       "Mercado Livre": {
-        "faturamento": 119484942,
-        "pedidos": 2790
+        "faturamento": 120618327,
+        "pedidos": 2814
       },
       "Casas Bahia": {
-        "faturamento": 40035040,
-        "pedidos": 297
+        "faturamento": 40680654,
+        "pedidos": 301
       },
       "Magazine Luiza": {
-        "faturamento": 45312986,
-        "pedidos": 360
+        "faturamento": 46558897,
+        "pedidos": 367
       },
       "Shopee": {
-        "faturamento": 99661047,
-        "pedidos": 1116
+        "faturamento": 99825904,
+        "pedidos": 1120
       },
       "Amazon": {
-        "faturamento": 73934305,
-        "pedidos": 931
+        "faturamento": 74910482,
+        "pedidos": 936
       },
       "Amazon Fulfillment": {
         "faturamento": 0,
@@ -110,11 +110,11 @@
     {
       "sku": "TI1667",
       "desc": "Fogao a Gas Mueller MFI5BC 5 Bocas Titanio Mesa Esmaltado - Bivolt",
-      "qtd": 654,
-      "fat": 13146176,
+      "qtd": 655,
+      "fat": 13154475,
       "canais": {
+        "Mercado Livre": 230,
         "Shopee": 174,
-        "Mercado Livre": 229,
         "Amazon": 230,
         "Magazine Luiza": 16,
         "Casas Bahia": 4,
@@ -124,38 +124,25 @@
     {
       "sku": "TI1571",
       "desc": "Fogao a Gas Mueller MFI5BC 5 Bocas Preto Fosco Mesa Esmaltado - Bivolt",
-      "qtd": 465,
-      "fat": 7133716,
+      "qtd": 467,
+      "fat": 7224996,
       "canais": {
+        "Casas Bahia": 50,
+        "Mercado Livre": 234,
         "Magazine Luiza": 8,
-        "Casas Bahia": 49,
-        "Mercado Livre": 233,
         "Shopee": 113,
         "Amazon": 56,
         "Outros": 6
       }
     },
     {
-      "sku": "TI1881",
-      "desc": "Maquina de Lavar Midea Wave Agitador 14kg  Funcao Turbo & Timer MA512W140A/WK  - 127v",
-      "qtd": 366,
-      "fat": 26656718,
-      "canais": {
-        "Amazon": 343,
-        "Casas Bahia": 10,
-        "Mercado Livre": 11,
-        "Outros": 1,
-        "Shopee": 1
-      }
-    },
-    {
       "sku": "TI1565",
       "desc": "Cooktop a Gas Mueller 5 bocas Ultra Chama Mesa Vidro Preto - Bivolt",
-      "qtd": 360,
-      "fat": 5016659,
+      "qtd": 369,
+      "fat": 5111356,
       "canais": {
-        "Shopee": 114,
-        "Mercado Livre": 213,
+        "Mercado Livre": 221,
+        "Shopee": 115,
         "TikTok Shop": 2,
         "Magazine Luiza": 21,
         "Amazon": 9,
@@ -163,27 +150,40 @@
       }
     },
     {
+      "sku": "TI1881",
+      "desc": "Maquina de Lavar Midea Wave Agitador 14kg  Funcao Turbo & Timer MA512W140A/WK  - 127v",
+      "qtd": 367,
+      "fat": 26804309,
+      "canais": {
+        "Casas Bahia": 11,
+        "Amazon": 343,
+        "Mercado Livre": 11,
+        "Outros": 1,
+        "Shopee": 1
+      }
+    },
+    {
       "sku": "TI1562",
       "desc": "Fogao a Gas Mueller 5 bocas Decorato Vetro Inox Sem Timer - Bivolt",
-      "qtd": 313,
-      "fat": 14654871,
+      "qtd": 314,
+      "fat": 14672270,
       "canais": {
+        "Magazine Luiza": 14,
         "Casas Bahia": 27,
         "Amazon": 56,
         "Mercado Livre": 143,
         "Shopee": 69,
-        "Magazine Luiza": 13,
         "Outros": 5
       }
     },
     {
       "sku": "TI1602",
       "desc": "Fogao a Gas Dako Magister Inox Style 4 Bocas Mesa Inox - Bivolt",
-      "qtd": 254,
-      "fat": 3795821,
+      "qtd": 257,
+      "fat": 3834218,
       "canais": {
-        "Amazon": 97,
-        "Mercado Livre": 132,
+        "Amazon": 99,
+        "Mercado Livre": 133,
         "Magazine Luiza": 6,
         "Casas Bahia": 7,
         "Shopee": 11,
@@ -208,12 +208,12 @@
       "sku": "TI1900",
       "desc": "Maquina de Lavar Electrolux Efficient 12kg Jet&Clean Branca LET12 -127V",
       "qtd": 215,
-      "fat": 4487153,
+      "fat": 4485503,
       "canais": {
-        "Mercado Livre": 179,
+        "Magazine Luiza": 10,
+        "Mercado Livre": 178,
         "Casas Bahia": 6,
         "Amazon": 17,
-        "Magazine Luiza": 9,
         "Shopee": 4
       }
     },
@@ -233,10 +233,10 @@
     {
       "sku": "SS002",
       "desc": "Mini System SS-002 SSOUND 330W CD/MP3 Bluetooth Radio - Bivolt",
-      "qtd": 208,
-      "fat": 3761208,
+      "qtd": 209,
+      "fat": 3771657,
       "canais": {
-        "Amazon": 57,
+        "Amazon": 58,
         "Shopee": 89,
         "Mercado Livre": 35,
         "Casas Bahia": 3,
@@ -262,14 +262,14 @@
     {
       "sku": "TI1524",
       "desc": "Tanquinho de Lavar Roupa Mueller Plus 4,5kg 40 Litros Branco - 127v",
-      "qtd": 150,
-      "fat": 2104722,
+      "qtd": 153,
+      "fat": 2131879,
       "canais": {
+        "Mercado Livre": 87,
+        "Shopee": 19,
         "Magazine Luiza": 18,
         "Casas Bahia": 6,
-        "Mercado Livre": 85,
         "Amazon": 22,
-        "Shopee": 18,
         "Outros": 1
       }
     },
@@ -301,10 +301,10 @@
     {
       "sku": "TI1563",
       "desc": "Cooktop a Gas Mueller 5 bocas Tripla Chama Mesa de Vidro - Bivolt",
-      "qtd": 111,
-      "fat": 2537041,
+      "qtd": 112,
+      "fat": 2543300,
       "canais": {
-        "Magazine Luiza": 42,
+        "Magazine Luiza": 43,
         "Casas Bahia": 30,
         "Mercado Livre": 4,
         "Amazon": 3,
@@ -315,13 +315,13 @@
     {
       "sku": "TI1607",
       "desc": "Fogao a Gas Dako Supreme Glass 5 Bocas Titanium Timer Digital-Bivolt",
-      "qtd": 99,
-      "fat": 2285471,
+      "qtd": 101,
+      "fat": 2323219,
       "canais": {
+        "Mercado Livre": 40,
+        "Amazon": 35,
         "Magazine Luiza": 12,
-        "Mercado Livre": 39,
         "Casas Bahia": 12,
-        "Amazon": 34,
         "Shopee": 2
       }
     },
@@ -369,10 +369,10 @@
     {
       "sku": "TI1581",
       "desc": "Fogao a Gas Dako Supreme Glass 4 Bocas Sem Tampa Mesa Vidro-Preto",
-      "qtd": 81,
-      "fat": 4344962,
+      "qtd": 82,
+      "fat": 4359041,
       "canais": {
-        "Mercado Livre": 33,
+        "Mercado Livre": 34,
         "Amazon": 43,
         "Casas Bahia": 2,
         "Shopee": 1,
@@ -410,9 +410,10 @@
     {
       "sku": "TI1456",
       "desc": "Expositor Vertical Imbera VR08 Porta de Vidro Full Black 244L - Bivolt",
-      "qtd": 62,
-      "fat": 3269012,
+      "qtd": 63,
+      "fat": 3271512,
       "canais": {
+        "Outros": 1,
         "Amazon": 33,
         "Mercado Livre": 28,
         "Shopee": 1
@@ -421,13 +422,13 @@
     {
       "sku": "TI1633",
       "desc": "Fogao a Gas Mueller Decorato 5 Bocas Inox com Mesa de Inox-Bivolt",
-      "qtd": 58,
-      "fat": 1416528,
+      "qtd": 59,
+      "fat": 1431527,
       "canais": {
+        "Casas Bahia": 3,
         "Amazon": 23,
         "Mercado Livre": 24,
         "Shopee": 6,
-        "Casas Bahia": 2,
         "Magazine Luiza": 3
       }
     },
@@ -469,15 +470,27 @@
     {
       "sku": "TI1739",
       "desc": "Caixa de Som Pulse X Boombox SP626 Bluetooth/Aux/Tws IPX6 - 220W",
-      "qtd": 46,
-      "fat": 2473082,
+      "qtd": 47,
+      "fat": 2484831,
       "canais": {
+        "Magazine Luiza": 5,
         "Shopee": 30,
         "Amazon": 4,
         "Mercado Livre": 5,
-        "Magazine Luiza": 4,
         "TikTok Shop": 1,
         "Casas Bahia": 2
+      }
+    },
+    {
+      "sku": "TI1603",
+      "desc": "Fogao a Gas Dako Magister Inox Style 5 Bocas Mesa Inox - Bivolt",
+      "qtd": 46,
+      "fat": 3291139,
+      "canais": {
+        "Casas Bahia": 4,
+        "Mercado Livre": 35,
+        "Amazon": 4,
+        "Magazine Luiza": 3
       }
     },
     {
@@ -491,42 +504,30 @@
         "Shopee": 1,
         "Amazon": 1
       }
-    },
-    {
-      "sku": "TI1603",
-      "desc": "Fogao a Gas Dako Magister Inox Style 5 Bocas Mesa Inox - Bivolt",
-      "qtd": 45,
-      "fat": 3133648,
-      "canais": {
-        "Mercado Livre": 35,
-        "Amazon": 4,
-        "Magazine Luiza": 3,
-        "Casas Bahia": 3
-      }
     }
   ],
   "historico_por_dia": {
     "29/12/2026": {
-      "fat": 362232,
-      "peds": 5,
+      "fat": 3893473,
+      "peds": 51,
       "canais": {
-        "Mercado Livre": 19538,
-        "Casas Bahia": 0,
-        "Magazine Luiza": 0,
-        "Shopee": 164673,
-        "Amazon": 178021,
+        "Mercado Livre": 607375,
+        "Casas Bahia": 645614,
+        "Magazine Luiza": 1152556,
+        "Shopee": 329530,
+        "Amazon": 1154198,
         "Amazon Fulfillment": 0,
         "Carrefour": 0,
         "TikTok Shop": 0
       }
     },
     "28/12/2026": {
-      "fat": 13125403,
+      "fat": 13763318,
       "peds": 199,
       "canais": {
-        "Mercado Livre": 3804999,
+        "Mercado Livre": 4349559,
         "Casas Bahia": 1917181,
-        "Magazine Luiza": 981651,
+        "Magazine Luiza": 1075006,
         "Shopee": 1785842,
         "Amazon": 4232477,
         "Amazon Fulfillment": 0,
@@ -535,10 +536,10 @@
       }
     },
     "27/12/2026": {
-      "fat": 12111674,
+      "fat": 12132651,
       "peds": 157,
       "canais": {
-        "Mercado Livre": 4729575,
+        "Mercado Livre": 4750552,
         "Casas Bahia": 976660,
         "Magazine Luiza": 1115529,
         "Shopee": 1212556,
@@ -549,10 +550,10 @@
       }
     },
     "26/12/2026": {
-      "fat": 10153679,
-      "peds": 160,
+      "fat": 10133690,
+      "peds": 159,
       "canais": {
-        "Mercado Livre": 3761558,
+        "Mercado Livre": 3741569,
         "Casas Bahia": 921647,
         "Magazine Luiza": 951635,
         "Shopee": 1895089,
@@ -3096,7 +3097,7 @@
     "742065620": 500
   },
   "metas": {
-    "mensal": 8490000,
+    "mensal": 7000000,
     "por_dia": {
       "04/01/2026": {
         "Mercado Livre": 109015.41,
@@ -5297,6 +5298,726 @@
         "Shopee": 10962,
         "Amazon": 31154,
         "total": 97963
+      },
+      "01/01/2027": {
+        "Mercado Livre": 54957,
+        "Casas Bahia": 5460,
+        "Magazine Luiza": 5583,
+        "Shopee": 23092,
+        "Amazon": 22980,
+        "total": 985
+      },
+      "01/02/2027": {
+        "Mercado Livre": 80805,
+        "Casas Bahia": 11540,
+        "Magazine Luiza": 12468,
+        "Shopee": 40963,
+        "Amazon": 38495,
+        "total": 1649
+      },
+      "01/03/2027": {
+        "Mercado Livre": 84642,
+        "Casas Bahia": 8918,
+        "Magazine Luiza": 9137,
+        "Shopee": 43038,
+        "Amazon": 52940,
+        "total": 1709
+      },
+      "01/04/2027": {
+        "Mercado Livre": 131015,
+        "Casas Bahia": 14639,
+        "Magazine Luiza": 13747,
+        "Shopee": 56819,
+        "Amazon": 49081,
+        "total": 2396
+      },
+      "01/05/2027": {
+        "Mercado Livre": 131991,
+        "Casas Bahia": 14061,
+        "Magazine Luiza": 15436,
+        "Shopee": 54157,
+        "Amazon": 59346,
+        "total": 2362
+      },
+      "01/06/2027": {
+        "Mercado Livre": 112306,
+        "Casas Bahia": 13783,
+        "Magazine Luiza": 17883,
+        "Shopee": 55365,
+        "Amazon": 56832,
+        "total": 2276
+      },
+      "01/07/2027": {
+        "Mercado Livre": 130590,
+        "Casas Bahia": 14186,
+        "Magazine Luiza": 26503,
+        "Shopee": 54466,
+        "Amazon": 65908,
+        "total": 2465
+      },
+      "01/08/2027": {
+        "Mercado Livre": 129045,
+        "Casas Bahia": 12821,
+        "Magazine Luiza": 29132,
+        "Shopee": 54223,
+        "Amazon": 53959,
+        "total": 2312
+      },
+      "01/09/2027": {
+        "Mercado Livre": 89794,
+        "Casas Bahia": 12823,
+        "Magazine Luiza": 24096,
+        "Shopee": 45520,
+        "Amazon": 42777,
+        "total": 1833
+      },
+      "01/10/2027": {
+        "Mercado Livre": 85879,
+        "Casas Bahia": 9048,
+        "Magazine Luiza": 13243,
+        "Shopee": 43667,
+        "Amazon": 53714,
+        "total": 1734
+      },
+      "01/11/2027": {
+        "Mercado Livre": 113940,
+        "Casas Bahia": 12731,
+        "Magazine Luiza": 11955,
+        "Shopee": 49414,
+        "Amazon": 42684,
+        "total": 2084
+      },
+      "01/12/2027": {
+        "Mercado Livre": 114788,
+        "Casas Bahia": 12228,
+        "Magazine Luiza": 13424,
+        "Shopee": 47099,
+        "Amazon": 51612,
+        "total": 2054
+      },
+      "01/13/2027": {
+        "Mercado Livre": 97669,
+        "Casas Bahia": 11987,
+        "Magazine Luiza": 15552,
+        "Shopee": 48149,
+        "Amazon": 49425,
+        "total": 1979
+      },
+      "01/14/2027": {
+        "Mercado Livre": 103245,
+        "Casas Bahia": 11215,
+        "Magazine Luiza": 12805,
+        "Shopee": 43061,
+        "Amazon": 52107,
+        "total": 1949
+      },
+      "01/15/2027": {
+        "Mercado Livre": 103845,
+        "Casas Bahia": 10317,
+        "Magazine Luiza": 10549,
+        "Shopee": 43635,
+        "Amazon": 43422,
+        "total": 1861
+      },
+      "01/16/2027": {
+        "Mercado Livre": 84826,
+        "Casas Bahia": 12114,
+        "Magazine Luiza": 13089,
+        "Shopee": 43001,
+        "Amazon": 40411,
+        "total": 1731
+      },
+      "01/17/2027": {
+        "Mercado Livre": 88854,
+        "Casas Bahia": 9361,
+        "Magazine Luiza": 9592,
+        "Shopee": 45179,
+        "Amazon": 55575,
+        "total": 1794
+      },
+      "01/18/2027": {
+        "Mercado Livre": 123781,
+        "Casas Bahia": 13831,
+        "Magazine Luiza": 12988,
+        "Shopee": 53682,
+        "Amazon": 46371,
+        "total": 2264
+      },
+      "01/19/2027": {
+        "Mercado Livre": 124703,
+        "Casas Bahia": 13284,
+        "Magazine Luiza": 14583,
+        "Shopee": 51167,
+        "Amazon": 56069,
+        "total": 2232
+      },
+      "01/20/2027": {
+        "Mercado Livre": 106105,
+        "Casas Bahia": 13022,
+        "Magazine Luiza": 16896,
+        "Shopee": 52308,
+        "Amazon": 53694,
+        "total": 2150
+      },
+      "01/21/2027": {
+        "Mercado Livre": 112163,
+        "Casas Bahia": 12184,
+        "Magazine Luiza": 13911,
+        "Shopee": 46780,
+        "Amazon": 56608,
+        "total": 2117
+      },
+      "01/22/2027": {
+        "Mercado Livre": 97847,
+        "Casas Bahia": 9721,
+        "Magazine Luiza": 9940,
+        "Shopee": 41114,
+        "Amazon": 40914,
+        "total": 1753
+      },
+      "01/23/2027": {
+        "Mercado Livre": 79927,
+        "Casas Bahia": 11414,
+        "Magazine Luiza": 12333,
+        "Shopee": 40517,
+        "Amazon": 38076,
+        "total": 1631
+      },
+      "01/24/2027": {
+        "Mercado Livre": 83722,
+        "Casas Bahia": 8821,
+        "Magazine Luiza": 9038,
+        "Shopee": 42570,
+        "Amazon": 52365,
+        "total": 1691
+      },
+      "01/25/2027": {
+        "Mercado Livre": 116631,
+        "Casas Bahia": 13032,
+        "Magazine Luiza": 12237,
+        "Shopee": 50581,
+        "Amazon": 43693,
+        "total": 2133
+      },
+      "01/26/2027": {
+        "Mercado Livre": 117500,
+        "Casas Bahia": 12517,
+        "Magazine Luiza": 13741,
+        "Shopee": 48211,
+        "Amazon": 52831,
+        "total": 2103
+      },
+      "01/27/2027": {
+        "Mercado Livre": 99976,
+        "Casas Bahia": 12270,
+        "Magazine Luiza": 15920,
+        "Shopee": 49287,
+        "Amazon": 50593,
+        "total": 2026
+      },
+      "01/28/2027": {
+        "Mercado Livre": 105684,
+        "Casas Bahia": 11480,
+        "Magazine Luiza": 13108,
+        "Shopee": 44078,
+        "Amazon": 53338,
+        "total": 1995
+      },
+      "01/29/2027": {
+        "Mercado Livre": 91213,
+        "Casas Bahia": 9062,
+        "Magazine Luiza": 9266,
+        "Shopee": 38327,
+        "Amazon": 38140,
+        "total": 1634
+      },
+      "01/30/2027": {
+        "Mercado Livre": 74508,
+        "Casas Bahia": 10640,
+        "Magazine Luiza": 11497,
+        "Shopee": 37770,
+        "Amazon": 35495,
+        "total": 1521
+      },
+      "01/31/2027": {
+        "Mercado Livre": 78049,
+        "Casas Bahia": 8221,
+        "Magazine Luiza": 8425,
+        "Shopee": 39683,
+        "Amazon": 48814,
+        "total": 1577
+      },
+      "02/01/2027": {
+        "Mercado Livre": 133117,
+        "Casas Bahia": 14884,
+        "Magazine Luiza": 15378,
+        "Shopee": 57551,
+        "Amazon": 49983,
+        "total": 2454
+      },
+      "02/02/2027": {
+        "Mercado Livre": 160930,
+        "Casas Bahia": 15011,
+        "Magazine Luiza": 18131,
+        "Shopee": 65825,
+        "Amazon": 63459,
+        "total": 2541
+      },
+      "02/03/2027": {
+        "Mercado Livre": 114108,
+        "Casas Bahia": 14014,
+        "Magazine Luiza": 20006,
+        "Shopee": 56078,
+        "Amazon": 57877,
+        "total": 2331
+      },
+      "02/04/2027": {
+        "Mercado Livre": 120622,
+        "Casas Bahia": 13112,
+        "Magazine Luiza": 16472,
+        "Shopee": 50152,
+        "Amazon": 61017,
+        "total": 2295
+      },
+      "02/05/2027": {
+        "Mercado Livre": 106093,
+        "Casas Bahia": 10548,
+        "Magazine Luiza": 11867,
+        "Shopee": 44440,
+        "Amazon": 44464,
+        "total": 1917
+      },
+      "02/06/2027": {
+        "Mercado Livre": 72979,
+        "Casas Bahia": 10429,
+        "Magazine Luiza": 12399,
+        "Shopee": 36880,
+        "Amazon": 34847,
+        "total": 1502
+      },
+      "02/07/2027": {
+        "Mercado Livre": 71666,
+        "Casas Bahia": 7556,
+        "Magazine Luiza": 8518,
+        "Shopee": 36327,
+        "Amazon": 44928,
+        "total": 1459
+      },
+      "02/08/2027": {
+        "Mercado Livre": 105226,
+        "Casas Bahia": 11766,
+        "Magazine Luiza": 12156,
+        "Shopee": 45493,
+        "Amazon": 39511,
+        "total": 1940
+      },
+      "02/09/2027": {
+        "Mercado Livre": 106010,
+        "Casas Bahia": 11301,
+        "Magazine Luiza": 13650,
+        "Shopee": 43361,
+        "Amazon": 47774,
+        "total": 1913
+      },
+      "02/10/2027": {
+        "Mercado Livre": 114254,
+        "Casas Bahia": 14032,
+        "Magazine Luiza": 20031,
+        "Shopee": 56150,
+        "Amazon": 57951,
+        "total": 2334
+      },
+      "02/11/2027": {
+        "Mercado Livre": 139847,
+        "Casas Bahia": 15202,
+        "Magazine Luiza": 19097,
+        "Shopee": 58145,
+        "Amazon": 70742,
+        "total": 2661
+      },
+      "02/12/2027": {
+        "Mercado Livre": 129476,
+        "Casas Bahia": 12872,
+        "Magazine Luiza": 14482,
+        "Shopee": 54235,
+        "Amazon": 54264,
+        "total": 2339
+      },
+      "02/13/2027": {
+        "Mercado Livre": 105763,
+        "Casas Bahia": 15114,
+        "Magazine Luiza": 17968,
+        "Shopee": 53447,
+        "Amazon": 50500,
+        "total": 2176
+      },
+      "02/14/2027": {
+        "Mercado Livre": 110784,
+        "Casas Bahia": 11680,
+        "Magazine Luiza": 13167,
+        "Shopee": 56155,
+        "Amazon": 69451,
+        "total": 2255
+      },
+      "02/15/2027": {
+        "Mercado Livre": 138244,
+        "Casas Bahia": 15458,
+        "Magazine Luiza": 15971,
+        "Shopee": 59768,
+        "Amazon": 51908,
+        "total": 2549
+      },
+      "02/16/2027": {
+        "Mercado Livre": 139274,
+        "Casas Bahia": 14847,
+        "Magazine Luiza": 17933,
+        "Shopee": 56967,
+        "Amazon": 62765,
+        "total": 2513
+      },
+      "02/17/2027": {
+        "Mercado Livre": 118503,
+        "Casas Bahia": 14554,
+        "Magazine Luiza": 20777,
+        "Shopee": 58238,
+        "Amazon": 60106,
+        "total": 2421
+      },
+      "02/18/2027": {
+        "Mercado Livre": 125269,
+        "Casas Bahia": 13617,
+        "Magazine Luiza": 17106,
+        "Shopee": 52084,
+        "Amazon": 63368,
+        "total": 2383
+      },
+      "02/19/2027": {
+        "Mercado Livre": 115979,
+        "Casas Bahia": 11530,
+        "Magazine Luiza": 12973,
+        "Shopee": 48581,
+        "Amazon": 48607,
+        "total": 2095
+      },
+      "02/20/2027": {
+        "Mercado Livre": 94738,
+        "Casas Bahia": 13539,
+        "Magazine Luiza": 16095,
+        "Shopee": 47876,
+        "Amazon": 45236,
+        "total": 1949
+      },
+      "02/21/2027": {
+        "Mercado Livre": 99236,
+        "Casas Bahia": 10462,
+        "Magazine Luiza": 11795,
+        "Shopee": 50301,
+        "Amazon": 62211,
+        "total": 2020
+      },
+      "02/22/2027": {
+        "Mercado Livre": 121054,
+        "Casas Bahia": 13535,
+        "Magazine Luiza": 13985,
+        "Shopee": 52336,
+        "Amazon": 45454,
+        "total": 2232
+      },
+      "02/23/2027": {
+        "Mercado Livre": 121956,
+        "Casas Bahia": 13001,
+        "Magazine Luiza": 15703,
+        "Shopee": 49884,
+        "Amazon": 54961,
+        "total": 2201
+      },
+      "02/24/2027": {
+        "Mercado Livre": 103768,
+        "Casas Bahia": 12744,
+        "Magazine Luiza": 18193,
+        "Shopee": 50996,
+        "Amazon": 52632,
+        "total": 2120
+      },
+      "02/25/2027": {
+        "Mercado Livre": 109692,
+        "Casas Bahia": 11924,
+        "Magazine Luiza": 14979,
+        "Shopee": 45607,
+        "Amazon": 55488,
+        "total": 2087
+      },
+      "02/26/2027": {
+        "Mercado Livre": 101557,
+        "Casas Bahia": 10097,
+        "Magazine Luiza": 11360,
+        "Shopee": 42540,
+        "Amazon": 42563,
+        "total": 1835
+      },
+      "02/27/2027": {
+        "Mercado Livre": 82958,
+        "Casas Bahia": 11855,
+        "Magazine Luiza": 14094,
+        "Shopee": 41923,
+        "Amazon": 39611,
+        "total": 1707
+      },
+      "02/28/2027": {
+        "Mercado Livre": 86897,
+        "Casas Bahia": 9162,
+        "Magazine Luiza": 10329,
+        "Shopee": 44045,
+        "Amazon": 54476,
+        "total": 1771
+      },
+      "03/01/2027": {
+        "Mercado Livre": 115445,
+        "Casas Bahia": 12645,
+        "Magazine Luiza": 13048,
+        "Shopee": 48971,
+        "Amazon": 43160,
+        "total": 3117
+      },
+      "03/02/2027": {
+        "Mercado Livre": 127935,
+        "Casas Bahia": 13360,
+        "Magazine Luiza": 16117,
+        "Shopee": 51344,
+        "Amazon": 57406,
+        "total": 3380
+      },
+      "03/03/2027": {
+        "Mercado Livre": 158335,
+        "Casas Bahia": 15477,
+        "Magazine Luiza": 22067,
+        "Shopee": 76349,
+        "Amazon": 64969,
+        "total": 3849
+      },
+      "03/04/2027": {
+        "Mercado Livre": 115070,
+        "Casas Bahia": 12253,
+        "Magazine Luiza": 15374,
+        "Shopee": 46943,
+        "Amazon": 57957,
+        "total": 3206
+      },
+      "03/05/2027": {
+        "Mercado Livre": 96851,
+        "Casas Bahia": 9432,
+        "Magazine Luiza": 10599,
+        "Shopee": 39805,
+        "Amazon": 40415,
+        "total": 2562
+      },
+      "03/06/2027": {
+        "Mercado Livre": 79114,
+        "Casas Bahia": 11075,
+        "Magazine Luiza": 13150,
+        "Shopee": 39228,
+        "Amazon": 37612,
+        "total": 2384
+      },
+      "03/07/2027": {
+        "Mercado Livre": 82870,
+        "Casas Bahia": 8558,
+        "Magazine Luiza": 9636,
+        "Shopee": 41215,
+        "Amazon": 51727,
+        "total": 2471
+      },
+      "03/08/2027": {
+        "Mercado Livre": 113967,
+        "Casas Bahia": 12483,
+        "Magazine Luiza": 12881,
+        "Shopee": 48344,
+        "Amazon": 42608,
+        "total": 3077
+      },
+      "03/09/2027": {
+        "Mercado Livre": 114816,
+        "Casas Bahia": 11990,
+        "Magazine Luiza": 14464,
+        "Shopee": 46079,
+        "Amazon": 51519,
+        "total": 3034
+      },
+      "03/10/2027": {
+        "Mercado Livre": 117232,
+        "Casas Bahia": 14104,
+        "Magazine Luiza": 20109,
+        "Shopee": 56529,
+        "Amazon": 59204,
+        "total": 3508
+      },
+      "03/11/2027": {
+        "Mercado Livre": 123925,
+        "Casas Bahia": 13196,
+        "Magazine Luiza": 16557,
+        "Shopee": 50555,
+        "Amazon": 62417,
+        "total": 3453
+      },
+      "03/12/2027": {
+        "Mercado Livre": 114734,
+        "Casas Bahia": 11174,
+        "Magazine Luiza": 12556,
+        "Shopee": 47155,
+        "Amazon": 47878,
+        "total": 3035
+      },
+      "03/13/2027": {
+        "Mercado Livre": 93721,
+        "Casas Bahia": 13120,
+        "Magazine Luiza": 15578,
+        "Shopee": 46471,
+        "Amazon": 44557,
+        "total": 2824
+      },
+      "03/14/2027": {
+        "Mercado Livre": 98171,
+        "Casas Bahia": 10139,
+        "Magazine Luiza": 11416,
+        "Shopee": 48825,
+        "Amazon": 61278,
+        "total": 2927
+      },
+      "03/15/2027": {
+        "Mercado Livre": 226915,
+        "Casas Bahia": 24854,
+        "Magazine Luiza": 25647,
+        "Shopee": 96256,
+        "Amazon": 84834,
+        "total": 6126
+      },
+      "03/16/2027": {
+        "Mercado Livre": 148285,
+        "Casas Bahia": 15485,
+        "Magazine Luiza": 18680,
+        "Shopee": 59511,
+        "Amazon": 66537,
+        "total": 3918
+      },
+      "03/17/2027": {
+        "Mercado Livre": 126170,
+        "Casas Bahia": 15179,
+        "Magazine Luiza": 21642,
+        "Shopee": 60839,
+        "Amazon": 63718,
+        "total": 3775
+      },
+      "03/18/2027": {
+        "Mercado Livre": 133373,
+        "Casas Bahia": 14202,
+        "Magazine Luiza": 17819,
+        "Shopee": 54409,
+        "Amazon": 67176,
+        "total": 3716
+      },
+      "03/19/2027": {
+        "Mercado Livre": 123482,
+        "Casas Bahia": 12026,
+        "Magazine Luiza": 13513,
+        "Shopee": 50751,
+        "Amazon": 51528,
+        "total": 3267
+      },
+      "03/20/2027": {
+        "Mercado Livre": 100867,
+        "Casas Bahia": 14120,
+        "Magazine Luiza": 16766,
+        "Shopee": 50014,
+        "Amazon": 47955,
+        "total": 3039
+      },
+      "03/21/2027": {
+        "Mercado Livre": 88047,
+        "Casas Bahia": 9093,
+        "Magazine Luiza": 10238,
+        "Shopee": 43790,
+        "Amazon": 54958,
+        "total": 2625
+      },
+      "03/22/2027": {
+        "Mercado Livre": 131346,
+        "Casas Bahia": 14386,
+        "Magazine Luiza": 14846,
+        "Shopee": 55716,
+        "Amazon": 49105,
+        "total": 3546
+      },
+      "03/23/2027": {
+        "Mercado Livre": 132325,
+        "Casas Bahia": 13818,
+        "Magazine Luiza": 16670,
+        "Shopee": 53106,
+        "Amazon": 59375,
+        "total": 3496
+      },
+      "03/24/2027": {
+        "Mercado Livre": 112590,
+        "Casas Bahia": 13545,
+        "Magazine Luiza": 19313,
+        "Shopee": 54291,
+        "Amazon": 56860,
+        "total": 3369
+      },
+      "03/25/2027": {
+        "Mercado Livre": 119018,
+        "Casas Bahia": 12673,
+        "Magazine Luiza": 15901,
+        "Shopee": 48553,
+        "Amazon": 59945,
+        "total": 3316
+      },
+      "03/26/2027": {
+        "Mercado Livre": 82644,
+        "Casas Bahia": 8049,
+        "Magazine Luiza": 9044,
+        "Shopee": 33966,
+        "Amazon": 34487,
+        "total": 2186
+      },
+      "03/27/2027": {
+        "Mercado Livre": 76509,
+        "Casas Bahia": 10710,
+        "Magazine Luiza": 12717,
+        "Shopee": 37936,
+        "Amazon": 36374,
+        "total": 2305
+      },
+      "03/28/2027": {
+        "Mercado Livre": 65999,
+        "Casas Bahia": 6816,
+        "Magazine Luiza": 7675,
+        "Shopee": 32824,
+        "Amazon": 41196,
+        "total": 1968
+      },
+      "03/29/2027": {
+        "Mercado Livre": 132736,
+        "Casas Bahia": 14539,
+        "Magazine Luiza": 15003,
+        "Shopee": 56306,
+        "Amazon": 49625,
+        "total": 3584
+      },
+      "03/30/2027": {
+        "Mercado Livre": 133725,
+        "Casas Bahia": 13964,
+        "Magazine Luiza": 16846,
+        "Shopee": 53668,
+        "Amazon": 60004,
+        "total": 3533
+      },
+      "03/31/2027": {
+        "Mercado Livre": 113783,
+        "Casas Bahia": 13689,
+        "Magazine Luiza": 19513,
+        "Shopee": 54866,
+        "Amazon": 57462,
+        "total": 3404
       }
     }
   }
