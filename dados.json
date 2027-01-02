@@ -1,18 +1,18 @@
 {
-  "gerado_em": "2027-01-02T00:27:20.805Z",
-  "gerado_em_br": "01/01/2027, 21:27:20",
+  "gerado_em": "2027-01-02T07:29:09.471Z",
+  "gerado_em_br": "02/01/2027, 04:29:09",
   "dia_referencia": "02/01/2027",
   "dia_ontem": "01/01/2027",
   "resumo_dia": {
-    "faturamento": 144191,
-    "pedidos": 1,
-    "ticket_medio": 144191,
+    "faturamento": 516636,
+    "pedidos": 6,
+    "ticket_medio": 86106,
     "meta_total": 0,
     "pct_meta": null,
     "por_canal": {
       "Mercado Livre": {
-        "faturamento": 0,
-        "pedidos": 0,
+        "faturamento": 11398,
+        "pedidos": 2,
         "meta": 0,
         "pct_meta": null
       },
@@ -23,14 +23,14 @@
         "pct_meta": null
       },
       "Magazine Luiza": {
-        "faturamento": 144191,
-        "pedidos": 1,
+        "faturamento": 373539,
+        "pedidos": 3,
         "meta": 0,
         "pct_meta": null
       },
       "Shopee": {
-        "faturamento": 0,
-        "pedidos": 0,
+        "faturamento": 131699,
+        "pedidos": 1,
         "meta": 0,
         "pct_meta": null
       },
@@ -61,36 +61,36 @@
     }
   },
   "ontem": {
-    "faturamento": 5518278,
-    "pedidos": 88
+    "faturamento": 6184118,
+    "pedidos": 98
   },
   "resumo_mes": {
     "mes": "1/2027",
-    "faturamento": 5662469,
-    "pedidos": 89,
+    "faturamento": 6700754,
+    "pedidos": 104,
     "meta_mensal": 7000000,
-    "pct_meta": 80.9,
-    "projecao_final": 87768269.5,
+    "pct_meta": 95.7,
+    "projecao_final": 103861687,
     "por_canal": {
       "Mercado Livre": {
-        "faturamento": 1230631,
-        "pedidos": 39
+        "faturamento": 1325534,
+        "pedidos": 46
       },
       "Casas Bahia": {
-        "faturamento": 398750,
-        "pedidos": 3
+        "faturamento": 534718,
+        "pedidos": 4
       },
       "Magazine Luiza": {
-        "faturamento": 598504,
-        "pedidos": 5
+        "faturamento": 827852,
+        "pedidos": 7
       },
       "Shopee": {
-        "faturamento": 1286145,
-        "pedidos": 24
+        "faturamento": 1420553,
+        "pedidos": 26
       },
       "Amazon": {
-        "faturamento": 2128049,
-        "pedidos": 16
+        "faturamento": 2571707,
+        "pedidos": 19
       },
       "Amazon Fulfillment": {
         "faturamento": 0,
@@ -110,10 +110,10 @@
     {
       "sku": "TI1667",
       "desc": "Fogao a Gas Mueller MFI5BC 5 Bocas Titanio Mesa Esmaltado - Bivolt",
-      "qtd": 503,
-      "fat": 10967243,
+      "qtd": 504,
+      "fat": 10974942,
       "canais": {
-        "Amazon": 114,
+        "Amazon": 115,
         "Shopee": 156,
         "Mercado Livre": 213,
         "Carrefour": 1,
@@ -125,15 +125,29 @@
     {
       "sku": "TI1565",
       "desc": "Cooktop a Gas Mueller 5 bocas Ultra Chama Mesa Vidro Preto - Bivolt",
-      "qtd": 385,
-      "fat": 5062485,
+      "qtd": 386,
+      "fat": 5068254,
       "canais": {
+        "Mercado Livre": 247,
         "Shopee": 106,
-        "Mercado Livre": 246,
         "Magazine Luiza": 20,
         "TikTok Shop": 3,
         "Amazon": 9,
         "Casas Bahia": 1
+      }
+    },
+    {
+      "sku": "TI1562",
+      "desc": "Fogao a Gas Mueller 5 bocas Decorato Vetro Inox Sem Timer - Bivolt",
+      "qtd": 265,
+      "fat": 12969343,
+      "canais": {
+        "Mercado Livre": 129,
+        "Amazon": 33,
+        "Magazine Luiza": 15,
+        "Casas Bahia": 24,
+        "Shopee": 59,
+        "Outros": 5
       }
     },
     {
@@ -148,20 +162,6 @@
         "Casas Bahia": 43,
         "Magazine Luiza": 7,
         "Outros": 6
-      }
-    },
-    {
-      "sku": "TI1562",
-      "desc": "Fogao a Gas Mueller 5 bocas Decorato Vetro Inox Sem Timer - Bivolt",
-      "qtd": 263,
-      "fat": 12931365,
-      "canais": {
-        "Mercado Livre": 128,
-        "Magazine Luiza": 15,
-        "Casas Bahia": 24,
-        "Amazon": 32,
-        "Shopee": 59,
-        "Outros": 5
       }
     },
     {
@@ -235,11 +235,11 @@
     {
       "sku": "TI1514",
       "desc": "Fogao a Gas Mueller 5 bocas Decorato Vetro Inox com Timer-Bivolt",
-      "qtd": 143,
-      "fat": 3069292,
+      "qtd": 146,
+      "fat": 3129599,
       "canais": {
-        "Mercado Livre": 100,
-        "Magazine Luiza": 16,
+        "Magazine Luiza": 18,
+        "Mercado Livre": 101,
         "Shopee": 12,
         "Casas Bahia": 7,
         "Outros": 1,
@@ -313,6 +313,19 @@
       }
     },
     {
+      "sku": "TI1890",
+      "desc": "Purificador de Agua Gelada Mueller MPE08F  Filtragem Classe A Titanio - Bivolt",
+      "qtd": 93,
+      "fat": 709240,
+      "canais": {
+        "Mercado Livre": 77,
+        "Casas Bahia": 4,
+        "Shopee": 4,
+        "Amazon": 5,
+        "Magazine Luiza": 3
+      }
+    },
+    {
       "sku": "TI1607",
       "desc": "Fogao a Gas Dako Supreme Glass 5 Bocas Titanium Timer Digital-Bivolt",
       "qtd": 92,
@@ -323,19 +336,6 @@
         "Mercado Livre": 34,
         "Casas Bahia": 11,
         "Shopee": 2
-      }
-    },
-    {
-      "sku": "TI1890",
-      "desc": "Purificador de Agua Gelada Mueller MPE08F  Filtragem Classe A Titanio - Bivolt",
-      "qtd": 91,
-      "fat": 697982,
-      "canais": {
-        "Casas Bahia": 4,
-        "Mercado Livre": 75,
-        "Shopee": 4,
-        "Amazon": 5,
-        "Magazine Luiza": 3
       }
     },
     {
@@ -381,13 +381,13 @@
     {
       "sku": "TI1581",
       "desc": "Fogao a Gas Dako Supreme Glass 4 Bocas Sem Tampa Mesa Vidro-Preto",
-      "qtd": 56,
-      "fat": 793791,
+      "qtd": 58,
+      "fat": 913681,
       "canais": {
         "Magazine Luiza": 2,
-        "Amazon": 13,
+        "Amazon": 14,
+        "Casas Bahia": 2,
         "Mercado Livre": 38,
-        "Casas Bahia": 1,
         "Shopee": 1,
         "Outros": 1
       }
@@ -507,13 +507,13 @@
   ],
   "historico_por_dia": {
     "02/01/2027": {
-      "fat": 144191,
-      "peds": 1,
+      "fat": 516636,
+      "peds": 6,
       "canais": {
-        "Mercado Livre": 0,
+        "Mercado Livre": 11398,
         "Casas Bahia": 0,
-        "Magazine Luiza": 144191,
-        "Shopee": 0,
+        "Magazine Luiza": 373539,
+        "Shopee": 131699,
         "Amazon": 0,
         "Amazon Fulfillment": 0,
         "Carrefour": 0,
@@ -521,14 +521,14 @@
       }
     },
     "01/01/2027": {
-      "fat": 5518278,
-      "peds": 88,
+      "fat": 6184118,
+      "peds": 98,
       "canais": {
-        "Mercado Livre": 1230631,
-        "Casas Bahia": 398750,
+        "Mercado Livre": 1314136,
+        "Casas Bahia": 534718,
         "Magazine Luiza": 454313,
-        "Shopee": 1286145,
-        "Amazon": 2128049,
+        "Shopee": 1288854,
+        "Amazon": 2571707,
         "Amazon Fulfillment": 0,
         "Carrefour": 0,
         "TikTok Shop": 20390
